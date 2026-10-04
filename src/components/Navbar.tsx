@@ -91,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
               <div className="flex-shrink-0">
                 <span
-                  className={`block font-serif text-[15px] sm:text-lg lg:text-xl xl:text-2xl tracking-[0.08em] sm:tracking-[0.14em] xl:tracking-[0.18em] font-normal leading-tight transition-colors duration-300 whitespace-nowrap ${
+                  className={`block font-serif text-[15px] sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-[0.14em] font-normal leading-tight transition-colors duration-300 whitespace-nowrap ${
                     isScrolled ? 'text-burgundy' : 'text-white'
                   }`}
                 >
@@ -108,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-2.5 lg:space-x-3 xl:space-x-5 2xl:space-x-7 flex-shrink-0">
+            <nav className="hidden xl:flex items-center space-x-2.5 xl:space-x-5 flex-shrink-0">
               {navLinks.map((link) => (
                 <div key={link.id} className="relative group">
                   {link.hasDropdown ? (
@@ -119,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     >
                       <button
                         onClick={() => handleNavClick('services')}
-                        className={`flex items-center gap-1 text-[11px] xl:text-[12px] 2xl:text-[13px] uppercase tracking-[0.06em] xl:tracking-[0.12em] font-medium py-2 transition-all duration-300 whitespace-nowrap ${
+                        className={`flex items-center gap-1 text-[11px] xl:text-[12px] uppercase tracking-[0.06em] xl:tracking-[0.12em] font-medium py-2 transition-all duration-300 whitespace-nowrap ${
                           currentPage === 'services' || ['hair', 'beauty', 'nails', 'dressing'].includes(currentPage)
                             ? isScrolled ? 'text-burgundy font-semibold' : 'text-gold-light font-semibold'
                             : isScrolled ? 'text-charcoal hover:text-burgundy' : 'text-white/90 hover:text-gold-light'
@@ -158,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   ) : (
                     <button
                       onClick={() => handleNavClick(link.id)}
-                      className={`relative text-[11px] xl:text-[12px] 2xl:text-[13px] uppercase tracking-[0.06em] xl:tracking-[0.12em] font-medium py-2 transition-all duration-300 whitespace-nowrap ${
+                      className={`relative text-[11px] xl:text-[12px] uppercase tracking-[0.06em] xl:tracking-[0.12em] font-medium py-2 transition-all duration-300 whitespace-nowrap ${
                         currentPage === link.id
                           ? isScrolled ? 'text-burgundy font-semibold' : 'text-gold-light font-semibold'
                           : isScrolled ? 'text-charcoal hover:text-burgundy' : 'text-white/90 hover:text-gold-light'
@@ -175,10 +175,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             </nav>
 
             {/* Desktop Action Buttons */}
-            <div className="hidden lg:flex items-center space-x-2.5 xl:space-x-4 flex-shrink-0">
+            <div className="hidden xl:flex items-center space-x-2.5 xl:space-x-4 flex-shrink-0">
               <a
                 href="tel:+94112682981"
-                className={`hidden 2xl:flex items-center gap-1.5 text-xs tracking-wider transition-colors duration-300 whitespace-nowrap flex-shrink-0 ${
+                className={`hidden items-center gap-1.5 text-xs tracking-wider transition-colors duration-300 whitespace-nowrap flex-shrink-0 ${
                   isScrolled ? 'text-charcoal/80 hover:text-burgundy' : 'text-white/80 hover:text-gold-light'
                 }`}
                 title="Call Flagship Salon"
@@ -198,7 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Mobile Header Actions */}
-            <div className="flex items-center gap-2 sm:gap-3 lg:hidden flex-shrink-0">
+            <div className="flex items-center gap-2 sm:gap-3 xl:hidden flex-shrink-0">
               <button
                 onClick={() => onOpenBooking()}
                 className="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs uppercase tracking-wider font-semibold bg-burgundy text-white border border-gold flex items-center gap-1 shadow-sm active:scale-95 transition-transform flex-shrink-0 whitespace-nowrap"
