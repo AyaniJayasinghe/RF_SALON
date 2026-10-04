@@ -77,28 +77,28 @@ export const Navbar: React.FC<NavbarProps> = ({
             : 'bg-gradient-to-b from-[#181519]/85 via-[#181519]/50 to-transparent py-3 sm:py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-3 lg:gap-4 xl:gap-8">
             
             {/* Brand Logo */}
             <button
               onClick={() => handleNavClick('home')}
-              className="text-left group flex items-center gap-2 sm:gap-3 transition-transform duration-300 hover:scale-[1.01] max-w-[65%] sm:max-w-none"
+              className="text-left group flex items-center gap-2 sm:gap-3 transition-transform duration-300 hover:scale-[1.01] flex-shrink-0 mr-1 sm:mr-2 lg:mr-4"
               aria-label="Ramani Fernando Salons Home"
             >
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-burgundy border border-gold flex items-center justify-center text-gold shadow-md flex-shrink-0">
-                <span className="font-serif font-bold text-sm sm:text-lg">RF</span>
+                <span className="font-serif font-bold text-sm sm:text-base xl:text-lg">RF</span>
               </div>
-              <div className="truncate">
+              <div className="flex-shrink-0">
                 <span
-                  className={`block font-serif text-base sm:text-xl lg:text-2xl tracking-[0.12em] sm:tracking-[0.18em] font-normal leading-tight transition-colors duration-300 truncate ${
+                  className={`block font-serif text-[15px] sm:text-lg lg:text-xl xl:text-2xl tracking-[0.08em] sm:tracking-[0.14em] xl:tracking-[0.18em] font-normal leading-tight transition-colors duration-300 whitespace-nowrap ${
                     isScrolled ? 'text-burgundy' : 'text-white'
                   }`}
                 >
                   RAMANI FERNANDO
                 </span>
                 <span
-                  className={`block text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.3em] font-light transition-colors duration-300 truncate ${
+                  className={`block text-[7px] sm:text-[8px] xl:text-[9px] uppercase tracking-[0.18em] sm:tracking-[0.28em] font-light transition-colors duration-300 whitespace-nowrap ${
                     isScrolled ? 'text-charcoal/70' : 'text-gold-light'
                   }`}
                 >
@@ -108,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8">
+            <nav className="hidden lg:flex items-center space-x-2.5 lg:space-x-3 xl:space-x-5 2xl:space-x-7 flex-shrink-0">
               {navLinks.map((link) => (
                 <div key={link.id} className="relative group">
                   {link.hasDropdown ? (
@@ -119,14 +119,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                     >
                       <button
                         onClick={() => handleNavClick('services')}
-                        className={`flex items-center gap-1 text-[13px] uppercase tracking-[0.14em] font-medium py-2 transition-all duration-300 ${
+                        className={`flex items-center gap-1 text-[11px] xl:text-[12px] 2xl:text-[13px] uppercase tracking-[0.06em] xl:tracking-[0.12em] font-medium py-2 transition-all duration-300 whitespace-nowrap ${
                           currentPage === 'services' || ['hair', 'beauty', 'nails', 'dressing'].includes(currentPage)
                             ? isScrolled ? 'text-burgundy font-semibold' : 'text-gold-light font-semibold'
                             : isScrolled ? 'text-charcoal hover:text-burgundy' : 'text-white/90 hover:text-gold-light'
                         }`}
                       >
-                        {link.name}
-                        <ChevronDown className="w-3.5 h-3.5 opacity-70 group-hover:rotate-180 transition-transform duration-300" />
+                        <span>{link.name}</span>
+                        <ChevronDown className="w-3 h-3 xl:w-3.5 xl:h-3.5 opacity-70 group-hover:rotate-180 transition-transform duration-300" />
                       </button>
 
                       {/* Dropdown Menu */}
@@ -158,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   ) : (
                     <button
                       onClick={() => handleNavClick(link.id)}
-                      className={`relative text-[13px] uppercase tracking-[0.14em] font-medium py-2 transition-all duration-300 ${
+                      className={`relative text-[11px] xl:text-[12px] 2xl:text-[13px] uppercase tracking-[0.06em] xl:tracking-[0.12em] font-medium py-2 transition-all duration-300 whitespace-nowrap ${
                         currentPage === link.id
                           ? isScrolled ? 'text-burgundy font-semibold' : 'text-gold-light font-semibold'
                           : isScrolled ? 'text-charcoal hover:text-burgundy' : 'text-white/90 hover:text-gold-light'
@@ -175,41 +175,41 @@ export const Navbar: React.FC<NavbarProps> = ({
             </nav>
 
             {/* Desktop Action Buttons */}
-            <div className="hidden lg:flex items-center space-x-4">
+            <div className="hidden lg:flex items-center space-x-2.5 xl:space-x-4 flex-shrink-0">
               <a
                 href="tel:+94112682981"
-                className={`flex items-center gap-2 text-xs tracking-wider transition-colors duration-300 ${
+                className={`hidden 2xl:flex items-center gap-1.5 text-xs tracking-wider transition-colors duration-300 whitespace-nowrap flex-shrink-0 ${
                   isScrolled ? 'text-charcoal/80 hover:text-burgundy' : 'text-white/80 hover:text-gold-light'
                 }`}
                 title="Call Flagship Salon"
               >
-                <Phone className="w-3.5 h-3.5 text-gold" />
-                <span className="font-medium">+94 11 268 2981</span>
+                <Phone className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                <span className="font-medium whitespace-nowrap">+94 11 268 2981</span>
               </a>
 
               <button
                 onClick={() => onOpenBooking()}
                 id="navbar-book-btn"
-                className="relative px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold transition-all duration-300 bg-burgundy text-white border border-gold hover:bg-burgundy-800 hover:shadow-lg hover:shadow-burgundy/20 hover:scale-[1.02] flex items-center gap-2"
+                className="relative px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-full text-[11px] xl:text-xs uppercase tracking-[0.12em] xl:tracking-[0.18em] font-semibold transition-all duration-300 bg-burgundy text-white border border-gold hover:bg-burgundy-800 hover:shadow-lg hover:shadow-burgundy/20 hover:scale-[1.02] active:scale-95 flex items-center gap-1.5 xl:gap-2 flex-shrink-0 whitespace-nowrap"
               >
-                <Calendar className="w-3.5 h-3.5 text-gold" />
-                <span>Book Appointment</span>
+                <Calendar className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                <span className="whitespace-nowrap">Book Appointment</span>
               </button>
             </div>
 
             {/* Mobile Header Actions */}
-            <div className="flex items-center gap-2 sm:gap-3 lg:hidden">
+            <div className="flex items-center gap-2 sm:gap-3 lg:hidden flex-shrink-0">
               <button
                 onClick={() => onOpenBooking()}
-                className="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs uppercase tracking-wider font-semibold bg-burgundy text-white border border-gold flex items-center gap-1 shadow-sm active:scale-95 transition-transform"
+                className="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs uppercase tracking-wider font-semibold bg-burgundy text-white border border-gold flex items-center gap-1 shadow-sm active:scale-95 transition-transform flex-shrink-0 whitespace-nowrap"
               >
-                <Calendar className="w-3 h-3 text-gold" />
+                <Calendar className="w-3 h-3 text-gold flex-shrink-0" />
                 <span>Book</span>
               </button>
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className={`p-2 rounded-lg transition-colors active:scale-95 ${
+                className={`p-2 rounded-lg transition-colors active:scale-95 flex-shrink-0 ${
                   isScrolled ? 'text-charcoal' : 'text-white'
                 }`}
                 aria-label="Toggle menu"
