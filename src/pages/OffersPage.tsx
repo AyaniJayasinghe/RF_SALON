@@ -116,14 +116,9 @@ export const OffersPage: React.FC<OffersPageProps> = ({ onOpenBooking }) => {
 
                 <div className="p-5 sm:p-6 pt-0 border-t border-gray-100 flex items-center justify-between gap-3">
                   <div>
-                    <span className="block text-xl sm:text-2xl font-serif font-bold text-burgundy">
-                      {offer.price}
+                    <span className="inline-block text-xs font-semibold uppercase tracking-wider text-burgundy bg-rose-light px-3 py-1 rounded-full border border-burgundy/20">
+                      Curated Seasonal Package
                     </span>
-                    {offer.originalPrice && (
-                      <span className="text-[11px] text-charcoal/40 line-through">
-                        Value: {offer.originalPrice}
-                      </span>
-                    )}
                   </div>
 
                   <button

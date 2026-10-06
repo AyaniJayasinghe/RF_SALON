@@ -70,8 +70,7 @@ export const DressingPage: React.FC<DressingPageProps> = ({ onOpenBooking, onNav
                 </div>
                 <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 border-t border-white/15">
                   <div>
-                    <span className="text-xl sm:text-2xl font-serif font-bold text-gold-light">{bridalOffer.price}</span>
-                    <span className="text-xs text-white/50 line-through ml-2">{bridalOffer.originalPrice}</span>
+                    <span className="text-sm font-serif text-gold-light uppercase tracking-wider font-semibold">Bespoke Bridal Suite</span>
                   </div>
                   <button
                     onClick={() => onOpenBooking(bridalOffer.title)}
@@ -107,9 +106,6 @@ export const DressingPage: React.FC<DressingPageProps> = ({ onOpenBooking, onNav
                     <h3 className="font-serif text-xl sm:text-2xl text-charcoal font-medium leading-snug">
                       {service.name}
                     </h3>
-                    <span className="font-serif font-bold text-burgundy text-base sm:text-lg flex-shrink-0">
-                      {service.price}
-                    </span>
                   </div>
                   <p className="text-xs text-charcoal/60 mb-2.5">{service.duration}</p>
                   <p className="text-xs sm:text-sm text-charcoal/70 leading-relaxed mb-4">

@@ -37,7 +37,7 @@ export const ContactPage: React.FC = () => {
     },
     {
       q: 'Can I purchase luxury Salon Gift Vouchers?',
-      a: 'Yes, bespoke embossed gift vouchers are available in denominations starting from LKR 5,000, redeemable across all our 15+ salon locations for services and aftercare products.'
+      a: 'Yes, bespoke embossed gift vouchers are available in customizable denominations, redeemable across all our salon locations for services and aftercare products.'
     }
   ];
 

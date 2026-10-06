@@ -114,13 +114,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenBooking }) => 
                             {service.name}
                           </h3>
                         </div>
-                        {service.price && (
-                          <div className="text-right flex-shrink-0">
-                            <span className="block text-base sm:text-lg font-serif font-bold text-burgundy">
-                              {service.price}
-                            </span>
-                          </div>
-                        )}
                       </div>
 
                       <div className="flex items-center gap-2 text-xs text-charcoal/60 mb-3">

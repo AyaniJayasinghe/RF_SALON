@@ -57,9 +57,6 @@ export const NailsPage: React.FC<NailsPageProps> = ({ onOpenBooking, onNavigate 
                     <h3 className="font-serif text-xl sm:text-2xl text-charcoal font-medium leading-snug">
                       {service.name}
                     </h3>
-                    <span className="font-serif font-bold text-burgundy text-base sm:text-lg flex-shrink-0">
-                      {service.price}
-                    </span>
                   </div>
                   <p className="text-xs text-charcoal/60 mb-2.5">{service.duration}</p>
                   <p className="text-xs sm:text-sm text-charcoal/70 leading-relaxed mb-4">
