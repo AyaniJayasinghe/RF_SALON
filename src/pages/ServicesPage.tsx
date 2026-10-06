@@ -1,181 +1,311 @@
 import React, { useState } from 'react';
-import { SectionHeading } from '../components/SectionHeading';
-import { servicesData } from '../data/servicesData';
-import { Sparkles, Clock, Check, Calendar, ArrowRight, Shield } from 'lucide-react';
-import { CategoryId } from '../types';
+import { 
+  Scissors, 
+  Sparkles, 
+  ArrowRight, 
+  Calendar, 
+  ShieldCheck, 
+  CheckCircle2, 
+  HeartHandshake, 
+  MapPin, 
+  ChevronRight,
+  Droplets,
+  Layers
+} from 'lucide-react';
 
 interface ServicesPageProps {
-  onOpenBooking: (prefillService?: string) => void;
+  onOpenBooking: (prefillService?: string, prefillSalon?: string) => void;
+  onNavigate?: (page: string) => void;
 }
 
-export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenBooking }) => {
-  const [activeTab, setActiveTab] = useState<CategoryId | 'all'>('all');
+export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenBooking, onNavigate }) => {
+  const [activeTab, setActiveTab] = useState<'both' | 'hair' | 'beauty'>('both');
 
-  const displayedCategories = activeTab === 'all'
-    ? servicesData
-    : servicesData.filter((c) => c.id === activeTab);
+  const handleNavigate = (page: string) => {
+    if (onNavigate) {
+      onNavigate(page);
+    } else {
+      window.location.hash = page;
+    }
+  };
+
+  const hairHighlights = [
+    { name: 'Ladies & Gents Precision Cuts', desc: 'Bespoke architectural cutting, fringe framing & runway blowouts by senior stylists.' },
+    { name: 'Organic OWAY & Couture Colour', desc: 'Ammonia-free biodynamic Italian colours, custom toners & multi-dimensional balayage.' },
+    { name: 'Keratin & Nanoplasty Restructuring', desc: 'Formaldehyde-free smoothing therapy designed to eliminate humidity-induced frizz for months.' },
+    { name: 'Japanese Rebonding & Relaxing', desc: 'Permanent thermal alignment yielding ultra-smooth, pin-straight glass hair.' },
+    { name: 'Scalp Therapies & Hair Botox', desc: 'Ayurvedic hot-oil steam massage, high-frequency ozone therapy & intensive bond repair.' },
+  ];
+
+  const beautyHighlights = [
+    { name: 'Sothys Paris & Hydra Facials', desc: 'World-renowned French cellular renewal, 24K gold facials & deep hydro-dermabrasion.' },
+    { name: 'Gel Manicures & Spa Pedicures', desc: 'Autoclave sterile nail grooming, French tips, paraffin dips & long-lasting gel lacquers.' },
+    { name: 'Spa Massage & Body Rituals', desc: 'Full-body aromatherapy pressure relief, indigenous herbal scrubs & private steam suites.' },
+    { name: 'Organic Threading & Gentle Waxing', desc: 'Delicate facial threading and sterile hypoallergenic full-body strip waxing.' },
+    { name: 'Event Makeup & Saree Draping', desc: 'Photographic bridal and gala styling, Kandyan/Indian drape artistry & eye enhancement.' },
+  ];
 
   return (
-    <div className="pt-20 sm:pt-24 min-h-screen bg-[#FAF7F2] overflow-x-hidden">
+    <div className="pt-20 sm:pt-24 min-h-screen bg-[#FAF7F2] text-[#252126] font-sans overflow-x-hidden">
       
       {/* Editorial Header */}
-      <section className="py-16 sm:py-20 bg-burgundy text-white text-center relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-          <span className="text-xs uppercase tracking-[0.25em] text-gold-light font-semibold block mb-2">
-            Haute Coiffure & Bespoke Esthetics
-          </span>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-white mb-3 sm:mb-4">
-            Our Salon Treatment Menu
-          </h1>
-          <p className="text-white/80 text-xs sm:text-base max-w-2xl mx-auto font-light leading-relaxed px-2">
-            From precision haircutting and restorative keratin to clinical hydra facials, bridal dressing, and champagne spa pedicures.
-          </p>
+      <section className="py-16 sm:py-24 bg-[#181519] text-white text-center relative overflow-hidden">
+        <div className="absolute inset-0 opacity-15">
+          <img
+            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2000&q=80"
+            alt="Saloon Ramani Fernando Services"
+            className="w-full h-full object-cover"
+          />
         </div>
-      </section>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-[10px] sm:text-xs uppercase tracking-[0.25em] mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+            <span>Saloon Ramani Fernando</span>
+          </div>
+          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-white mb-4 leading-tight">
+            Our Two Signature Service Pillars
+          </h1>
+          <p className="text-white/80 text-xs sm:text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+            Sri Lanka’s standard of coiffure and beauty wellness. Explore our two comprehensive departments — refined over 40 years of international acclaim.
+          </p>
 
-      {/* Category Tabs (Smooth mobile horizontal flick) */}
-      <section className="py-4 sm:py-6 bg-white border-b border-gold/20 sticky top-14 sm:top-20 z-20 shadow-sm">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar gap-2 py-1 px-1">
+          {/* Quick Pillar Selector */}
+          <div className="flex items-center justify-center gap-3 mt-8">
             <button
-              onClick={() => setActiveTab('all')}
-              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-all ${
-                activeTab === 'all'
-                  ? 'bg-burgundy text-white border border-gold shadow-md'
-                  : 'bg-[#FAF7F2] text-charcoal/75 hover:bg-rose-light hover:text-burgundy border border-gold/20'
+              onClick={() => setActiveTab('both')}
+              className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-all ${
+                activeTab === 'both'
+                  ? 'bg-gold text-[#181519] shadow-lg'
+                  : 'bg-white/10 text-white hover:bg-white/20'
               }`}
             >
-              All Categories
+              Both Departments
             </button>
-            {servicesData.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveTab(cat.id)}
-                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-all ${
-                  activeTab === cat.id
-                    ? 'bg-burgundy text-white border border-gold shadow-md'
-                    : 'bg-[#FAF7F2] text-charcoal/75 hover:bg-rose-light hover:text-burgundy border border-gold/20'
-                }`}
-              >
-                {cat.id === 'skin' ? 'Skin & Aesthetics' : cat.id === 'makeup' ? 'Bridal & Makeup' : cat.id === 'hair' ? 'Haute Hair' : cat.title.split('&')[0]}
-              </button>
-            ))}
+            <button
+              onClick={() => setActiveTab('hair')}
+              className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-all ${
+                activeTab === 'hair'
+                  ? 'bg-gold text-[#181519] shadow-lg'
+                  : 'bg-white/10 text-white hover:bg-white/20'
+              }`}
+            >
+              Hair Services
+            </button>
+            <button
+              onClick={() => setActiveTab('beauty')}
+              className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-all ${
+                activeTab === 'beauty'
+                  ? 'bg-gold text-[#181519] shadow-lg'
+                  : 'bg-white/10 text-white hover:bg-white/20'
+              }`}
+            >
+              Beauty & Spa Services
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Services List Display */}
-      <section className="py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
-          {displayedCategories.map((category) => (
-            <div key={category.id} className="space-y-6 sm:space-y-8">
-              
-              {/* Category Header Banner */}
-              <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-10 border border-gold/25 shadow-luxury flex flex-col md:flex-row items-center gap-6 sm:gap-8">
-                <div className="w-full md:w-1/3 h-44 sm:h-52 rounded-xl sm:rounded-2xl overflow-hidden shadow-md flex-shrink-0">
-                  <img
-                    src={category.image}
-                    alt={category.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="w-full md:w-2/3">
-                  <span className="text-[9px] uppercase tracking-[0.25em] text-burgundy font-semibold block mb-1">
-                    Department Showcase
-                  </span>
-                  <h2 className="font-serif text-2xl sm:text-4xl text-charcoal font-normal mb-1 sm:mb-2">
-                    {category.title}
+      {/* Main Pillars Showcase */}
+      <section className="py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24">
+          
+          {/* Pillar 1: Hair Services */}
+          {(activeTab === 'both' || activeTab === 'hair') && (
+            <div className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-gold/25 shadow-luxury">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <div className="lg:col-span-5 space-y-5">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-light text-burgundy text-[11px] font-semibold uppercase tracking-wider border border-burgundy/20">
+                    <Scissors className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                    <span>Department 01</span>
+                  </div>
+
+                  <h2 className="font-serif text-3xl sm:text-4xl text-charcoal font-medium leading-tight">
+                    RF Salons — Haute Hair Services
                   </h2>
-                  <p className="font-serif italic text-gold text-base sm:text-lg mb-2 sm:mb-3">
-                    {category.subtitle}
+
+                  <p className="text-charcoal/75 text-sm sm:text-base leading-relaxed font-light">
+                    From precision face-framing cuts and sun-drenched balayage to climate-defying Nanoplasty smoothing and Japanese rebonding. Every appointment includes a dedicated stylist consultation.
                   </p>
-                  <p className="text-charcoal/70 text-xs sm:text-sm leading-relaxed">
-                    {category.description}
-                  </p>
-                </div>
-              </div>
 
-              {/* Service Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                {category.items.map((service) => (
-                  <div
-                    key={service.id}
-                    className="bg-white rounded-2xl p-5 sm:p-7 border border-gold/20 shadow-sm hover:shadow-luxury-hover transition-all duration-300 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-3 mb-2">
-                        <div>
-                          {service.popular && (
-                            <span className="inline-block text-[9px] uppercase tracking-wider font-semibold text-burgundy bg-rose-light px-2.5 py-0.5 rounded-full mb-1 border border-burgundy/20">
-                              Guest Favorite
-                            </span>
-                          )}
-                          <h3 className="font-serif text-xl sm:text-2xl text-charcoal font-medium leading-snug">
-                            {service.name}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 text-xs text-charcoal/60 mb-3">
-                        <Clock className="w-3.5 h-3.5 text-gold flex-shrink-0" />
-                        <span>Estimated Duration: {service.duration || '45 mins'}</span>
-                      </div>
-
-                      <p className="text-charcoal/75 text-xs sm:text-sm leading-relaxed mb-4 font-light">
-                        {service.description}
-                      </p>
-
-                      {service.features && (
-                        <div className="space-y-1.5 mb-5 pt-2 border-t border-gray-100">
-                          {service.features.map((feat, i) => (
-                            <div key={i} className="flex items-center gap-2 text-xs text-charcoal/80">
-                              <Check className="w-3.5 h-3.5 text-gold flex-shrink-0" />
-                              <span>{feat}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
+                  <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     <button
-                      onClick={() => onOpenBooking(service.name)}
-                      className="w-full py-3 rounded-full bg-[#FAF7F2] hover:bg-burgundy hover:text-white text-burgundy font-semibold text-xs uppercase tracking-wider border border-burgundy/20 transition-all flex items-center justify-center gap-2 active:scale-95"
+                      onClick={() => handleNavigate('hair')}
+                      className="px-6 py-3.5 rounded-full bg-burgundy hover:bg-burgundy-800 text-white font-semibold text-xs uppercase tracking-[0.16em] border border-gold shadow-md transition-all flex items-center justify-center gap-2 active:scale-95"
                     >
-                      <Calendar className="w-3.5 h-3.5 text-gold flex-shrink-0" />
-                      <span>Book This Service</span>
+                      <span>Explore Hair Services Menu</span>
+                      <ArrowRight className="w-4 h-4 text-gold flex-shrink-0" />
                     </button>
 
+                    <button
+                      onClick={() => onOpenBooking('Hair Consultation')}
+                      className="px-6 py-3.5 rounded-full bg-[#FAF7F2] hover:bg-gray-100 text-charcoal font-semibold text-xs uppercase tracking-[0.14em] border border-gold/30 transition-all flex items-center justify-center gap-2 active:scale-95"
+                    >
+                      <Calendar className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                      <span>Book Hair Service</span>
+                    </button>
                   </div>
-                ))}
-              </div>
+                </div>
 
+                <div className="lg:col-span-7 bg-[#FAF7F2] rounded-2xl p-6 sm:p-8 border border-gold/20">
+                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-gold/15">
+                    <span className="text-xs uppercase tracking-widest font-semibold text-burgundy">Hair Care Specialties</span>
+                    <span className="text-xs text-charcoal/50">14 Categories Available</span>
+                  </div>
+
+                  <div className="space-y-3.5">
+                    {hairHighlights.map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-3 group">
+                        <CheckCircle2 className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" />
+                        <div>
+                          <h4 className="text-sm font-serif font-medium text-charcoal group-hover:text-burgundy transition-colors">
+                            {item.name}
+                          </h4>
+                          <p className="text-xs text-charcoal/65 leading-relaxed mt-0.5 font-light">
+                            {item.desc}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between text-xs text-charcoal/70">
+                    <span className="italic font-serif">Includes Senior Stylist consultation</span>
+                    <button
+                      onClick={() => handleNavigate('hair')}
+                      className="text-burgundy font-semibold hover:underline flex items-center gap-1"
+                    >
+                      <span>View All 14 Hair Categories</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+              </div>
             </div>
-          ))}
+          )}
+
+          {/* Pillar 2: Beauty & Spa Services */}
+          {(activeTab === 'both' || activeTab === 'beauty') && (
+            <div className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-gold/25 shadow-luxury">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <div className="lg:col-span-5 space-y-5">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-light text-burgundy text-[11px] font-semibold uppercase tracking-wider border border-burgundy/20">
+                    <Sparkles className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                    <span>Department 02</span>
+                  </div>
+
+                  <h2 className="font-serif text-3xl sm:text-4xl text-charcoal font-medium leading-tight">
+                    RF Salons — Beauty & Spa Services
+                  </h2>
+
+                  <p className="text-charcoal/75 text-sm sm:text-base leading-relaxed font-light">
+                    Holistic rejuvenation, French dermatological Sothys facials, sterile medical-grade manicure & pedicure rituals, relaxation massage, and certified hygienic waxing.
+                  </p>
+
+                  <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <button
+                      onClick={() => handleNavigate('beauty')}
+                      className="px-6 py-3.5 rounded-full bg-burgundy hover:bg-burgundy-800 text-white font-semibold text-xs uppercase tracking-[0.16em] border border-gold shadow-md transition-all flex items-center justify-center gap-2 active:scale-95"
+                    >
+                      <span>Explore Beauty & Spa Menu</span>
+                      <ArrowRight className="w-4 h-4 text-gold flex-shrink-0" />
+                    </button>
+
+                    <button
+                      onClick={() => onOpenBooking('Beauty Consultation')}
+                      className="px-6 py-3.5 rounded-full bg-[#FAF7F2] hover:bg-gray-100 text-charcoal font-semibold text-xs uppercase tracking-[0.14em] border border-gold/30 transition-all flex items-center justify-center gap-2 active:scale-95"
+                    >
+                      <Calendar className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                      <span>Book Beauty Service</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 bg-[#FAF7F2] rounded-2xl p-6 sm:p-8 border border-gold/20">
+                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-gold/15">
+                    <span className="text-xs uppercase tracking-widest font-semibold text-burgundy">Beauty & Wellness Offerings</span>
+                    <span className="text-xs text-charcoal/50">14 Categories Available</span>
+                  </div>
+
+                  <div className="space-y-3.5">
+                    {beautyHighlights.map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-3 group">
+                        <CheckCircle2 className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" />
+                        <div>
+                          <h4 className="text-sm font-serif font-medium text-charcoal group-hover:text-burgundy transition-colors">
+                            {item.name}
+                          </h4>
+                          <p className="text-xs text-charcoal/65 leading-relaxed mt-0.5 font-light">
+                            {item.desc}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between text-xs text-charcoal/70">
+                    <span className="italic font-serif">Certified dermatological protocols</span>
+                    <button
+                      onClick={() => handleNavigate('beauty')}
+                      className="text-burgundy font-semibold hover:underline flex items-center gap-1"
+                    >
+                      <span>View All 14 Beauty Categories</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          )}
+
         </div>
       </section>
 
-      {/* Hygiene and Quality Assurance */}
-      <section className="py-14 sm:py-16 bg-white border-t border-gold/20">
-        <div className="max-w-5xl mx-auto px-4 text-center">
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-burgundy font-semibold mb-2">
-            <Shield className="w-4 h-4 text-gold flex-shrink-0" />
-            <span>Client Wellness Guarantee</span>
+      {/* Saloon Standards & Hygiene Assurance */}
+      <section className="py-12 sm:py-16 bg-white border-t border-gold/20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs uppercase tracking-[0.2em] text-burgundy font-semibold block mb-2">
+              The Ramani Fernando Standard
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-serif text-charcoal font-normal">
+              Why Discerning Clients Choose Saloon Ramani Fernando
+            </h3>
           </div>
-          <h3 className="font-serif text-2xl sm:text-3xl text-charcoal mb-3 sm:mb-4">
-            Certified Safety & Authentic Luxury Products
-          </h3>
-          <p className="text-xs sm:text-sm text-charcoal/70 leading-relaxed max-w-2xl mx-auto mb-6 px-2">
-            All services across our 15+ branches follow strict hospital-grade sterilization protocols. Tools undergo multi-stage ultrasonic and autoclave processing, and we only apply original certified imports from L'Oréal, Kérastase, and MAC Cosmetics.
-          </p>
-          <button
-            onClick={() => onOpenBooking()}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-burgundy text-white font-semibold text-xs uppercase tracking-widest border border-gold hover:bg-burgundy-800 transition-all shadow-md active:scale-95"
-          >
-            Reserve Your Experience Now
-          </button>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-gold/20">
+              <ShieldCheck className="w-8 h-8 text-gold mx-auto mb-3" />
+              <h4 className="font-serif text-lg text-charcoal mb-2 font-medium">Autoclave Sterilization</h4>
+              <p className="text-xs text-charcoal/70 leading-relaxed font-light">
+                Hospital-grade hygiene for all manicure, pedicure, and facial instruments to guarantee complete safety.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-gold/20">
+              <Sparkles className="w-8 h-8 text-gold mx-auto mb-3" />
+              <h4 className="font-serif text-lg text-charcoal mb-2 font-medium">World-Leading Formulations</h4>
+              <p className="text-xs text-charcoal/70 leading-relaxed font-light">
+                Direct partnerships with Sothys Paris, Keune Bond Fusion, and OWAY Organic for uncompromising results.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-gold/20">
+              <HeartHandshake className="w-8 h-8 text-gold mx-auto mb-3" />
+              <h4 className="font-serif text-lg text-charcoal mb-2 font-medium">Personalized Assessment</h4>
+              <p className="text-xs text-charcoal/70 leading-relaxed font-light">
+                Complimentary pre-service hair and skin evaluations to customize every cut, tone, and treatment.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
     </div>
   );
 };
+
+export default ServicesPage;

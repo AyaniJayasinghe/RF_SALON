@@ -48,11 +48,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       id: 'services',
       hasDropdown: true,
       subItems: [
-        { name: 'All Services Overview', id: 'services' },
-        { name: 'Haute Hair & Cuts', id: 'hair' },
-        { name: 'Skin & Aesthetics', id: 'beauty' },
-        { name: 'The Nail Bar', id: 'nails' },
-        { name: 'Bridal & Saree Draping', id: 'dressing' },
+        { name: 'Hair Services', id: 'hair' },
+        { name: 'Beauty & Spa Services', id: 'beauty' },
       ]
     },
     { name: 'Gallery', id: 'gallery' },
@@ -120,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <button
                         onClick={() => handleNavClick('services')}
                         className={`flex items-center gap-1 text-[11px] xl:text-[12px] uppercase tracking-[0.06em] xl:tracking-[0.12em] font-medium py-2 transition-all duration-300 whitespace-nowrap ${
-                          currentPage === 'services' || ['hair', 'beauty', 'nails', 'dressing'].includes(currentPage)
+                          currentPage === 'services' || ['hair', 'beauty'].includes(currentPage)
                             ? isScrolled ? 'text-burgundy font-semibold' : 'text-gold-light font-semibold'
                             : isScrolled ? 'text-charcoal hover:text-burgundy' : 'text-white/90 hover:text-gold-light'
                         }`}
@@ -131,9 +128,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                       {/* Dropdown Menu */}
                       {servicesDropdownOpen && (
-                        <div className="absolute top-full left-0 w-60 py-3 bg-[#FAF7F2] rounded-xl shadow-2xl border border-gold/30 animation-fade-in z-50">
+                        <div className="absolute top-full left-0 w-64 py-3 bg-[#FAF7F2] rounded-xl shadow-2xl border border-gold/30 animation-fade-in z-50">
                           <div className="px-4 py-1 text-[10px] uppercase tracking-[0.2em] text-burgundy font-semibold border-b border-gold/15 mb-2">
-                            Select Salon Department
+                            Saloon Ramani Fernando
                           </div>
                           {link.subItems?.map((sub) => (
                             <button

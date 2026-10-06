@@ -314,9 +314,9 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <SectionHeading
-            badge="Tailored Indulgence"
+            badge="Saloon Ramani Fernando"
             title="Our Signature Services"
-            subtitle="Explore our comprehensive repertoire of haute coiffure, dermatological skincare, luxury nail therapies, and bridal artistry."
+            subtitle="Explore our two definitive departments: Haute Hair Services and Beauty & Spa Services."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -363,15 +363,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0">
                   <button
                     onClick={() => {
-                      if (['hair', 'beauty', 'nails', 'dressing'].includes(category.id)) {
-                        onNavigate(category.id === 'skin' ? 'beauty' : category.id === 'makeup' ? 'dressing' : category.id);
+                      if (category.id === 'hair') {
+                        onNavigate('hair');
                       } else {
-                        onNavigate('services');
+                        onNavigate('beauty');
                       }
                     }}
                     className="w-full py-3 rounded-full bg-rose-light text-burgundy hover:bg-burgundy hover:text-white border border-burgundy/20 font-semibold text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em] transition-all flex items-center justify-center gap-2 group-hover:border-gold active:scale-95"
                   >
-                    <span>Explore {category.title.split(' ')[0]} Services</span>
+                    <span>{category.id === 'hair' ? 'View Hair Services' : 'View Beauty & Spa Services'}</span>
                     <ChevronRight className="w-4 h-4 text-gold flex-shrink-0" />
                   </button>
                 </div>

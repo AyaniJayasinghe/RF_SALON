@@ -140,41 +140,51 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => 
 
           {/* Service Categories */}
           <div>
-            <h4 className="font-serif text-base sm:text-lg text-gold-light mb-3 sm:mb-4 tracking-wider">Our Services</h4>
+            <h4 className="font-serif text-base sm:text-lg text-gold-light mb-3 sm:mb-4 tracking-wider">Saloon Ramani Services</h4>
             <ul className="space-y-2 text-xs sm:text-sm text-white/70">
               <li>
-                <button onClick={() => onNavigate('hair')} className="hover:text-gold transition-colors py-0.5">
-                  Haute Haircuts & Styling
+                <button onClick={() => onNavigate('hair')} className="hover:text-gold transition-colors py-0.5 text-left font-medium text-white/90">
+                  Haute Hair Services
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('hair')} className="hover:text-gold transition-colors py-0.5">
-                  Keratin & Japanese Rebonding
+                <button onClick={() => onNavigate('hair')} className="hover:text-gold transition-colors py-0.5 text-left pl-2 text-xs text-white/60">
+                  • Precision Cuts, Blowdries & Braids
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('beauty')} className="hover:text-gold transition-colors py-0.5">
-                  Hydra Glow & 24K Gold Facials
+                <button onClick={() => onNavigate('hair')} className="hover:text-gold transition-colors py-0.5 text-left pl-2 text-xs text-white/60">
+                  • OWAY & Botanical Hair Colours
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('nails')} className="hover:text-gold transition-colors py-0.5">
-                  The Nail Bar & Spa Pedicures
+                <button onClick={() => onNavigate('hair')} className="hover:text-gold transition-colors py-0.5 text-left pl-2 text-xs text-white/60">
+                  • Keratin, Nanoplasty & Rebonding
+                </button>
+              </li>
+              <li className="pt-1.5">
+                <button onClick={() => onNavigate('beauty')} className="hover:text-gold transition-colors py-0.5 text-left font-medium text-white/90">
+                  Beauty & Spa Services
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('dressing')} className="hover:text-gold transition-colors py-0.5">
-                  Bridal Dressing & Saree Draping
+                <button onClick={() => onNavigate('beauty')} className="hover:text-gold transition-colors py-0.5 text-left pl-2 text-xs text-white/60">
+                  • Sothys Paris & Hydra Facials
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('beauty')} className="hover:text-gold transition-colors py-0.5">
-                  Herbal Body Spa & Steam
+                <button onClick={() => onNavigate('beauty')} className="hover:text-gold transition-colors py-0.5 text-left pl-2 text-xs text-white/60">
+                  • Gel Manicures & Spa Pedicures
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('beauty')} className="hover:text-gold transition-colors py-0.5">
-                  Painless Waxing & Threading
+                <button onClick={() => onNavigate('beauty')} className="hover:text-gold transition-colors py-0.5 text-left pl-2 text-xs text-white/60">
+                  • Spa Massages, Body Scrubs & Steam
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('beauty')} className="hover:text-gold transition-colors py-0.5 text-left pl-2 text-xs text-white/60">
+                  • Threading, Waxing & Event Makeup
                 </button>
               </li>
             </ul>

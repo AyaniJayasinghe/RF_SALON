@@ -100,6 +100,7 @@ export const App: React.FC = () => {
         {currentPage === 'services' && (
           <ServicesPage
             onOpenBooking={handleOpenBooking}
+            onNavigate={handleNavigate}
           />
         )}
 
