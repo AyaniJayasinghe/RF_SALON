@@ -266,9 +266,9 @@ export const BeautyPage: React.FC<BeautyPageProps> = ({ onOpenBooking, onNavigat
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const handleBook = (serviceName: string) => {
+  const handleBook = (serviceName: string, salonName?: string) => {
     if (onOpenBooking) {
-      onOpenBooking(serviceName);
+      onOpenBooking(serviceName, salonName);
     } else {
       window.location.hash = 'booking';
     }

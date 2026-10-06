@@ -281,9 +281,9 @@ export const HairPage: React.FC<HairPageProps> = ({ onOpenBooking, onNavigate })
     setOpenCategories(updated);
   };
 
-  const handleBook = (serviceName: string) => {
+  const handleBook = (serviceName: string, salonName?: string) => {
     if (onOpenBooking) {
-      onOpenBooking(serviceName);
+      onOpenBooking(serviceName, salonName);
     } else {
       window.location.hash = 'booking';
     }
