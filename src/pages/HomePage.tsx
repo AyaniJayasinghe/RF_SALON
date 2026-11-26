@@ -116,7 +116,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
 
 
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-normal tracking-tight leading-[1.1] mb-2 sm:mb-3 text-white drop-shadow-md break-words">
+          <h1 className="font-futura text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-normal tracking-tight leading-[1.1] mb-2 sm:mb-3 text-white drop-shadow-md break-words">
             RAMANI FERNANDO SALONS.
           </h1>
 
@@ -195,11 +195,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             <span className="text-xs uppercase tracking-[0.25em] text-charcoal font-semibold block mb-2">
               PART OF YOUR STORY • SINCE 1976
             </span>
-            <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl text-charcoal font-normal">
+            <h2 className="font-Playfair Display text-2xl sm:text-4xl md:text-5xl text-charcoal font-Playfair Display">
               Built on Decades of Expertise, Trust & Connection
             </h2>
             <div className="w-16 sm:w-20 h-[2px] bg-black/20 mx-auto my-3 sm:my-4" />
-            <p className="text-charcoal/75 text-xs sm:text-base leading-relaxed px-2">
+            <p className="font-Proxima Nova text-charcoal/75 text-xs sm:text-base leading-relaxed px-2">
               What began as a small salon in Ramani Fernando’s home has grown into a recognised destination for professional hair and beauty, while staying true to the personal relationships at the heart of the experience. The direction balances quiet elegance with human warmth, creating a visual world that is premium yet welcoming.
             </p>
           </div>
@@ -213,34 +213,34 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-charcoal mb-1">
                 {statsAnimated ? '50+' : '0'}
               </div>
-              <div className="text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] font-semibold text-charcoal">
+              <div className="font-Proxima Nova text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] font-semibold text-charcoal">
                 Years of Excellence
               </div>
-              <p className="text-[10px] sm:text-[11px] text-charcoal/50 mt-1 hidden sm:block">Synonymous with South Asian beauty</p>
+
             </div>
 
             {/* Stat 2 */}
             <div className="bg-white p-4 sm:p-8 rounded-2xl border border-black/10 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
               <Building2 className="w-6 h-6 sm:w-8 sm:h-8 text-charcoal mx-auto mb-2 sm:mb-3" />
-              <div className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-charcoal mb-1">
+              <div className="font-serif text-3xl sm:text-4xl md:text-5xl font-Proxima Nova Black text-charcoal mb-1">
                 {statsAnimated ? '10' : '0'}
               </div>
-              <div className="text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] font-semibold text-charcoal">
+              <div className="font-Proxima Nova text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] font-semibold text-charcoal">
                 Branches
               </div>
-              <p className="text-[10px] sm:text-[11px] text-charcoal/50 mt-1 hidden sm:block">7 Salons & 3 Total Care Spas</p>
+
             </div>
 
             {/* Stat 3 */}
             <div className="bg-white p-4 sm:p-8 rounded-2xl border border-black/10 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
               <Users className="w-6 h-6 sm:w-8 sm:h-8 text-charcoal mx-auto mb-2 sm:mb-3" />
-              <div className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-charcoal mb-1">
+              <div className="font-serif text-3xl sm:text-4xl md:text-5xl font-Proxima Nova Black text-charcoal mb-1">
                 {statsAnimated ? '100+' : '0'}
               </div>
               <div className="text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] font-semibold text-charcoal">
                 Trained Professionals
               </div>
-              <p className="text-[10px] sm:text-[11px] text-charcoal/50 mt-1 hidden sm:block">Educated by the Sunsilk Academy</p>
+
             </div>
 
             {/* Stat 4 */}
@@ -252,7 +252,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] font-semibold text-charcoal">
                 Seasons with CFW
               </div>
-              <p className="text-[10px] sm:text-[11px] text-charcoal/50 mt-1 hidden sm:block">Official Colombo Fashion Week Stylist</p>
+
             </div>
 
           </div>
@@ -263,24 +263,39 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ========================================================= */}
       {/* MOVING BRAND LOGOS MARQUEE                                */}
       {/* ========================================================= */}
-      <section className="py-6 sm:py-9 bg-[#ECECEC] border-y border-black/10 overflow-hidden relative select-none">
+      <section className="py-8 sm:py-12 bg-[#ECECEC] border-y border-black/10 overflow-hidden relative select-none">
         {/* Soft edge gradient fades for smooth entry/exit */}
         <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-24 md:w-32 bg-gradient-to-r from-[#ECECEC] to-transparent z-10" />
         <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 sm:w-24 md:w-32 bg-gradient-to-l from-[#ECECEC] to-transparent z-10" />
 
         {/* Continuous moving ticker line */}
         <div className="animate-brands-marquee flex items-center">
-          {[...brandsData, ...brandsData, ...brandsData, ...brandsData, ...brandsData, ...brandsData].map((brand, idx) => (
+          {[0, 1].map((trackIdx) => (
             <div
-              key={`${brand.id}-${idx}`}
-              className="flex-shrink-0 px-8 sm:px-12 md:px-16 flex items-center justify-center transition-transform duration-300 hover:scale-105"
+              key={trackIdx}
+              className="flex items-center flex-shrink-0"
+              aria-hidden={trackIdx === 1}
             >
-              <img
-                src={brand.logo}
-                alt={brand.name}
-                className="h-12 sm:h-16 md:h-20 lg:h-22 w-auto object-contain filter contrast-125 opacity-90 hover:opacity-100 transition-opacity"
-                loading="lazy"
-              />
+              {[...brandsData, ...brandsData].map((brand, idx) => {
+                const sizeClass =
+                  brand.id === 'sothys'
+                    ? 'h-14 sm:h-16 md:h-20 lg:h-24'
+                    : brand.id === 'keune'
+                      ? 'h-11 sm:h-14 md:h-16 lg:h-[72px]'
+                      : 'h-12 sm:h-14 md:h-[72px] lg:h-[82px]';
+                return (
+                  <div
+                    key={`${trackIdx}-${brand.id}-${idx}`}
+                    className="flex-shrink-0 px-10 sm:px-14 md:px-20 lg:px-24 flex items-center justify-center transition-transform duration-300 hover:scale-105"
+                  >
+                    <img
+                      src={brand.logo}
+                      alt={trackIdx === 0 ? brand.name : ''}
+                      className={`${sizeClass} w-auto max-w-none object-contain opacity-95 hover:opacity-100 transition-opacity`}
+                    />
+                  </div>
+                );
+              })}
             </div>
           ))}
         </div>
@@ -882,10 +897,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
-                
+
                 {/* Subtle hover overlay and expand icon */}
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-300" />
-                
+
                 <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 bg-black/60 backdrop-blur-md p-2.5 rounded-full text-white transition-all duration-300 border border-white/20 transform scale-90 group-hover:scale-100">
                   <Maximize2 className="w-4 h-4" />
                 </div>
@@ -1068,11 +1083,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 key={tab.id}
                 onClick={() => setReviewBranchFilter(tab.id)}
-                className={`px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-all ${
-                  reviewBranchFilter === tab.id
-                    ? 'bg-[#0D0D0D] text-white border border-black shadow-sm'
-                    : 'bg-white text-charcoal/80 hover:bg-neutral-100 hover:text-black border border-black/10'
-                }`}
+                className={`px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-all ${reviewBranchFilter === tab.id
+                  ? 'bg-[#0D0D0D] text-white border border-black shadow-sm'
+                  : 'bg-white text-charcoal/80 hover:bg-neutral-100 hover:text-black border border-black/10'
+                  }`}
               >
                 {tab.label}
               </button>

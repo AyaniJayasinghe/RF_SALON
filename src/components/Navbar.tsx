@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Phone, Calendar } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
 import { MIO_SALON_BOOKING_URL } from '../config/booking';
 
 interface NavbarProps {
@@ -11,22 +11,8 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   currentPage,
   onNavigate,
-  onOpenBooking,
 }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Prevent background scroll when mobile menu is open
   useEffect(() => {
@@ -40,15 +26,20 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   }, [mobileMenuOpen]);
 
-  const navLinks = [
+  const leftNavLinks = [
     { name: 'Home', id: 'home' },
     { name: 'About', id: 'about' },
     { name: 'Services', id: 'services' },
+  ];
+
+  const rightNavLinks = [
     { name: 'Gallery', id: 'gallery' },
     { name: 'Locations', id: 'locations' },
     { name: 'Offers', id: 'offers' },
     { name: 'Contact', id: 'contact' },
   ];
+
+  const allNavLinks = [...leftNavLinks, ...rightNavLinks];
 
   const handleNavClick = (pageId: string) => {
     onNavigate(pageId);
@@ -56,105 +47,74 @@ export const Navbar: React.FC<NavbarProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-white/95 backdrop-blur-md py-2.5 sm:py-3 shadow-sm border-b border-black/10'
-            : 'bg-gradient-to-b from-[#0D0D0D]/90 via-[#0D0D0D]/50 to-transparent py-3 sm:py-5'
+  const renderNavLink = (link: { name: string; id: string }) => {
+    const isActive = currentPage === link.id;
+    return (
+      <button
+        key={link.id}
+        onClick={() => handleNavClick(link.id)}
+        className={`relative uppercase text-[10px] lg:text-[11px] xl:text-xs tracking-[0.14em] lg:tracking-[0.2em] xl:tracking-[0.22em] py-1.5 transition-colors duration-300 whitespace-nowrap ${
+          isActive
+            ? 'text-white font-medium'
+            : 'text-white/80 hover:text-white font-normal'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-3 lg:gap-4 xl:gap-8">
-            
-            {/* Brand Logo */}
-            <button
-              onClick={() => handleNavClick('home')}
-              className="text-left group flex items-center transition-transform duration-300 hover:opacity-90 flex-shrink-0 mr-1 sm:mr-2 lg:mr-4"
-              aria-label="Ramani Fernando Salons Home"
-            >
-              <img
-                src="/images/logo-white.png"
-                alt="Ramani Fernando Salons"
-                className={`h-7 sm:h-9 md:h-10 w-auto object-contain transition-opacity duration-300 ${
-                  isScrolled ? 'hidden' : 'block'
-                }`}
-              />
-              <img
-                src="/images/logo-black.png"
-                alt="Ramani Fernando Salons"
-                className={`h-7 sm:h-9 md:h-10 w-auto object-contain transition-opacity duration-300 ${
-                  isScrolled ? 'block' : 'hidden'
-                }`}
-              />
-            </button>
+        {link.name}
+        {isActive && (
+          <span className="absolute bottom-0 left-0 right-0 h-[1px] bg-white transition-all" />
+        )}
+      </button>
+    );
+  };
 
-            {/* Desktop Navigation */}
-            <nav className="hidden xl:flex items-center space-x-2.5 xl:space-x-5 flex-shrink-0">
-              {navLinks.map((link) => (
-                <button
-                  key={link.id}
-                  onClick={() => handleNavClick(link.id)}
-                  className={`relative text-[11px] xl:text-[12px] uppercase tracking-[0.06em] xl:tracking-[0.12em] font-medium py-2 transition-all duration-300 whitespace-nowrap ${
-                    currentPage === link.id
-                      ? isScrolled ? 'text-charcoal font-bold' : 'text-white font-bold'
-                      : isScrolled ? 'text-neutral-700 hover:text-charcoal' : 'text-white/80 hover:text-white'
-                  }`}
-                >
-                  {link.name}
-                  {currentPage === link.id && (
-                    <span className={`absolute bottom-0 left-0 right-0 h-[2px] rounded-full transition-all ${isScrolled ? 'bg-black' : 'bg-white'}`} />
-                  )}
-                </button>
-              ))}
-            </nav>
+  return (
+    <>
+      <header className="fixed top-0 left-0 right-0 z-40 bg-[#000000] h-16 sm:h-20 border-b border-white/10">
+        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-10">
+          {/* Symmetric 3-column grid keeps the RF monogram at exact 50% horizontal center */}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center h-full">
 
-            {/* Desktop Action Buttons */}
-            <div className="hidden xl:flex items-center space-x-2.5 xl:space-x-4 flex-shrink-0">
-              <a
-                href="tel:+94112682981"
-                className={`hidden items-center gap-1.5 text-xs tracking-wider transition-colors duration-300 whitespace-nowrap flex-shrink-0 ${
-                  isScrolled ? 'text-charcoal/80 hover:text-burgundy' : 'text-white/80 hover:text-gold-light'
-                }`}
-                title="Call Flagship Salon"
+            {/* Left Column: Mobile Spacer + Desktop/Tablet Left Links */}
+            <div className="flex items-center">
+              <div className="md:hidden" aria-hidden="true" />
+              <nav
+                className="hidden md:flex items-center justify-evenly w-full pr-4 lg:pr-8 xl:pr-12"
+                aria-label="Primary left navigation"
               >
-                <Phone className="w-3.5 h-3.5 text-gold flex-shrink-0" />
-                <span className="font-medium whitespace-nowrap">+94 11 268 2981</span>
-              </a>
-
-              <a
-                href={MIO_SALON_BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                id="navbar-book-btn"
-                className="relative px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-full text-[11px] xl:text-xs uppercase tracking-[0.12em] xl:tracking-[0.18em] font-semibold transition-all duration-300 bg-[#4A0404] text-white border border-[#4A0404] hover:bg-[#300202] hover:shadow-lg hover:shadow-black/20 hover:scale-[1.02] active:scale-95 flex items-center gap-1.5 xl:gap-2 flex-shrink-0 whitespace-nowrap"
-              >
-                <Calendar className="w-3.5 h-3.5 text-white flex-shrink-0" />
-                <span className="whitespace-nowrap">Book Appointment</span>
-              </a>
+                {leftNavLinks.map(renderNavLink)}
+              </nav>
             </div>
 
-            {/* Mobile Header Actions */}
-            <div className="flex items-center gap-2 sm:gap-3 xl:hidden flex-shrink-0">
-              <a
-                href={MIO_SALON_BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs uppercase tracking-wider font-semibold bg-[#4A0404] text-white border border-[#4A0404] hover:bg-[#300202] flex items-center gap-1 shadow-sm active:scale-95 transition-transform flex-shrink-0 whitespace-nowrap"
+            {/* Center Column: White RF Monogram Logo (Exact 50% Horizontal Center) */}
+            <div className="flex items-center justify-center">
+              <button
+                onClick={() => handleNavClick('home')}
+                className="flex items-center justify-center transition-opacity duration-300 hover:opacity-80 focus:outline-none"
+                aria-label="Ramani Fernando Salons Home"
               >
-                <Calendar className="w-3 h-3 text-white flex-shrink-0" />
-                <span>Book</span>
-              </a>
+                <img
+                  src="/images/rf-logo-white.png"
+                  alt="RF — Ramani Fernando Salons"
+                  className="h-9 sm:h-10 lg:h-11 w-auto object-contain select-none"
+                />
+              </button>
+            </div>
+
+            {/* Right Column: Desktop/Tablet Right Links + Mobile Hamburger */}
+            <div className="flex items-center justify-end">
+              <nav
+                className="hidden md:flex items-center justify-evenly w-full pl-4 lg:pl-8 xl:pl-12"
+                aria-label="Primary right navigation"
+              >
+                {rightNavLinks.map(renderNavLink)}
+              </nav>
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className={`p-2 rounded-lg transition-colors active:scale-95 flex-shrink-0 ${
-                  isScrolled ? 'text-charcoal' : 'text-white'
-                }`}
-                aria-label="Toggle menu"
+                className="md:hidden p-2 -mr-2 text-white hover:text-white/80 transition-colors active:scale-95"
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               >
-                {mobileMenuOpen ? <X className="w-6 h-6 text-gold" /> : <Menu className="w-6 h-6" />}
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
             </div>
 
@@ -162,50 +122,57 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </header>
 
-      {/* Elegant Mobile Fullscreen Menu */}
+      {/* Mobile Fullscreen Navigation Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0D0D0D] text-white flex flex-col justify-between pt-20 pb-28 px-6 overflow-y-auto lg:hidden animate-fade-in">
-          
-          {/* Header row in mobile menu */}
-          <div className="flex items-center justify-between pb-4 border-b border-white/10">
+        <div className="fixed inset-0 z-50 bg-[#000000] text-white flex flex-col justify-between pt-4 pb-24 px-6 overflow-y-auto md:hidden animate-fade-in">
+
+          {/* Mobile Drawer Top Bar with Centered RF Logo & Close Button */}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center h-12 pb-4 border-b border-white/10">
+            <div aria-hidden="true" />
             <button
               onClick={() => handleNavClick('home')}
-              className="text-left"
+              className="flex items-center justify-center"
               aria-label="Ramani Fernando Salons Home"
             >
               <img
-                src="/images/logo-white.png"
-                alt="Ramani Fernando Salons"
-                className="h-8 sm:h-9 w-auto object-contain"
+                src="/images/rf-logo-white.png"
+                alt="RF — Ramani Fernando Salons"
+                className="h-9 w-auto object-contain"
               />
             </button>
-            <button
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-2 text-white/80 hover:text-white rounded-full bg-white/10 active:scale-95"
-              aria-label="Close navigation menu"
-            >
-              <X className="w-5 h-5 text-gold" />
-            </button>
+            <div className="flex justify-end">
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 -mr-2 text-white/80 hover:text-white active:scale-95 transition-colors"
+                aria-label="Close navigation menu"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
           </div>
 
-          <div className="my-6">
-            <nav className="flex flex-col space-y-3 text-center">
-              {navLinks.map((link) => (
-                <div key={link.id} className="py-0.5">
-                  <button
-                    onClick={() => handleNavClick(link.id)}
-                    className={`font-serif text-xl sm:text-2xl py-1 tracking-wide transition-colors ${
-                      currentPage === link.id ? 'text-white font-bold underline underline-offset-8 decoration-white' : 'text-white/80 hover:text-white'
-                    }`}
-                  >
-                    {link.name}
-                  </button>
-                </div>
-              ))}
-            </nav>
-          </div>
+          {/* Mobile Nav Links */}
+          <nav className="my-8 flex flex-col space-y-5 text-center" aria-label="Mobile navigation">
+            {allNavLinks.map((link) => {
+              const isActive = currentPage === link.id;
+              return (
+                <button
+                  key={link.id}
+                  onClick={() => handleNavClick(link.id)}
+                  className={`uppercase text-sm tracking-[0.22em] py-1.5 transition-colors ${
+                    isActive
+                      ? 'text-white font-semibold underline underline-offset-8 decoration-white'
+                      : 'text-white/75 hover:text-white font-normal'
+                  }`}
+                >
+                  {link.name}
+                </button>
+              );
+            })}
+          </nav>
 
-          <div className="space-y-4 pt-4 border-t border-white/10 text-center">
+          {/* Mobile Drawer Footer Actions */}
+          <div className="space-y-4 pt-5 border-t border-white/10 text-center">
             <a
               href={MIO_SALON_BOOKING_URL}
               target="_blank"
@@ -217,12 +184,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
 
             <div className="flex justify-center items-center gap-3 text-xs text-white/75 flex-wrap">
-              <a href="tel:+94112682981" className="flex items-center gap-1.5 hover:text-gold-light py-1">
-                <Phone className="w-3.5 h-3.5 text-gold" />
+              <a href="tel:+94112682981" className="flex items-center gap-1.5 hover:text-white py-1">
+                <Phone className="w-3.5 h-3.5" />
                 <span>+94 11 268 2981</span>
               </a>
               <span>•</span>
-              <a href="https://wa.me/94777123456" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline py-1">
+              <a
+                href="https://wa.me/94777123456"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-400 hover:underline py-1"
+              >
                 WhatsApp Us
               </a>
             </div>

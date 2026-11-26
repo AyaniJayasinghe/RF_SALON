@@ -105,6 +105,7 @@ export default {
         }
       },
       fontFamily: {
+        futura: ['"Futura"', 'sans-serif'],
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
         sans: ['"Gotham"', '"Work Sans"', 'Montserrat', 'Inter', 'sans-serif'],
         gotham: ['"Gotham"', '"Work Sans"', 'Montserrat', 'sans-serif'],

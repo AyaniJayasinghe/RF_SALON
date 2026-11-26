@@ -46,7 +46,7 @@ export interface OfferItem {
   tag: string;
   category: string;
   description: string;
-  price: string;
+  price?: string;
   originalPrice?: string;
   validity: string;
   includes: string[];

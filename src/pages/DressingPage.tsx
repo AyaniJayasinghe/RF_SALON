@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
 import { servicesData } from '../data/servicesData';
-import { offersData } from '../data/offersData';
-import { Sparkles, Check, Calendar, ArrowRight, Heart, Crown, Flower2, Gem, ShieldCheck } from 'lucide-react';
+import { Check, Crown } from 'lucide-react';
 
 interface DressingPageProps {
   onOpenBooking: (prefillService?: string) => void;
@@ -11,7 +10,6 @@ interface DressingPageProps {
 
 export const DressingPage: React.FC<DressingPageProps> = ({ onOpenBooking, onNavigate }) => {
   const dressingCategory = servicesData.find((c) => c.id === 'makeup') || servicesData[4];
-  const bridalOffer = offersData.find((o) => o.id === 'offer-1');
   const [activeBridalTab, setActiveBridalTab] = useState<'western' | 'kandyan' | 'indian' | 'hindu'>('kandyan');
 
   const bridalTraditions = [
@@ -176,54 +174,6 @@ export const DressingPage: React.FC<DressingPageProps> = ({ onOpenBooking, onNav
 
         </div>
       </section>
-
-      {/* Featured Bridal Experience Box */}
-      {bridalOffer && (
-        <section className="py-12 sm:py-16 bg-neutral-50 border-t border-black/10">
-          <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div className="bg-[#0D0D0D] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 border border-white/20 shadow-2xl flex flex-col lg:flex-row items-center gap-6 sm:gap-10">
-              <div className="w-full lg:w-1/2 h-56 sm:h-72 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg border border-white/20 flex-shrink-0">
-                <img
-                  src={bridalOffer.image}
-                  alt={bridalOffer.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="w-full lg:w-1/2 space-y-3.5 sm:space-y-4">
-                <span className="text-[9px] uppercase tracking-[0.25em] text-white/90 font-semibold bg-white/10 px-3 py-1 rounded-full border border-white/20 inline-block">
-                  {bridalOffer.tag}
-                </span>
-                <h3 className="font-serif text-2xl sm:text-4xl text-white font-normal leading-snug">
-                  {bridalOffer.title}
-                </h3>
-                <p className="text-white/80 text-xs sm:text-sm leading-relaxed font-light">
-                  {bridalOffer.description}
-                </p>
-                <div className="space-y-1.5 py-1">
-                  {bridalOffer.includes.map((inc, i) => (
-                    <div key={i} className="flex items-center gap-2 text-xs text-white/90">
-                      <Check className="w-3.5 h-3.5 text-white flex-shrink-0" />
-                      <span>{inc}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 border-t border-white/15">
-                  <div>
-                    <span className="text-xl sm:text-2xl font-serif font-bold text-white">{bridalOffer.price}</span>
-                    <span className="text-xs text-white/50 line-through ml-2">{bridalOffer.originalPrice}</span>
-                  </div>
-                  <button
-                    onClick={() => onOpenBooking(bridalOffer.title)}
-                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#4A0404] hover:bg-[#300202] text-white font-semibold text-xs uppercase tracking-widest border border-[#4A0404] transition-all shadow-lg active:scale-95 text-center"
-                  >
-                    Reserve Bridal Suite
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Complete Bridal & Dressing Services Menu */}
       <section className="py-12 sm:py-20 bg-white border-t border-black/10">

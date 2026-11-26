@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { SectionHeading } from '../components/SectionHeading';
-import { Phone, Mail, MapPin, MessageCircle, Clock, Send, CheckCircle2, ChevronDown, Sparkles } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, Sparkles } from 'lucide-react';
 import { MIO_SALON_BOOKING_URL } from '../config/booking';
 
 export const ContactPage: React.FC = () => {
@@ -12,39 +11,15 @@ export const ContactPage: React.FC = () => {
     message: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitted(true);
   };
 
-  const faqs = [
-    {
-      q: 'How far in advance should I book my bridal dressing consultation?',
-      a: 'We strongly advise reserving your wedding date 4 to 9 months in advance, especially during the peak wedding auspicious months. This allows ample time for hair conditioning treatments, trials, and bridal suite allocations.'
-    },
-    {
-      q: 'Do I need a prior appointment for haircuts or blowouts?',
-      a: 'While we accommodate walk-ins subject to stylist availability, prior appointments are strongly recommended to guarantee your preferred senior stylist or master colorist without waiting.'
-    },
-    {
-      q: 'What brand of hair and skin products do you use?',
-      a: 'We strictly utilize certified authentic international brands, including L’Oréal Professionnel, Kérastase Paris, MAC Cosmetics, and clinical dermatological formulations.'
-    },
-    {
-      q: 'Is parking available at your Colombo salons?',
-      a: 'Yes. Our Colombo 07 Flagship features dedicated on-site parking with valet attendants. Our hotel branches (Hilton Colombo, Cinnamon Grand, Taj Samudra) provide complimentary 5-star hotel parking.'
-    },
-    {
-      q: 'Can I purchase luxury Salon Gift Vouchers?',
-      a: 'Yes, bespoke embossed gift vouchers are available in denominations starting from LKR 5,000, redeemable across all our 10 salon branches for services and aftercare products.'
-    }
-  ];
-
   return (
     <div className="pt-20 sm:pt-24 min-h-screen bg-white overflow-x-hidden">
-      
+
       {/* Header */}
       <section className="py-14 sm:py-20 bg-[#0D0D0D] text-white text-center relative overflow-hidden border-b border-white/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
@@ -52,7 +27,7 @@ export const ContactPage: React.FC = () => {
             We Are Here to Assist You
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-white mb-3 sm:mb-4 break-words">
-            Contact & Guest Concierge
+            Contact Us
           </h1>
           <p className="text-white/80 text-xs sm:text-base max-w-2xl mx-auto font-light leading-relaxed px-2">
             Reach out for bridal inquiries, salon consultations, press collaborations, or academy admissions across Sri Lanka.
@@ -64,10 +39,10 @@ export const ContactPage: React.FC = () => {
       <section className="py-10 sm:py-16 bg-neutral-50/50">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-            
+
             {/* Left: Contact Info Cards */}
             <div className="lg:col-span-5 space-y-6">
-              
+
               <div className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-black/10 shadow-sm space-y-5 sm:space-y-6">
                 <div>
                   <span className="text-[9px] uppercase tracking-[0.25em] text-neutral-500 font-semibold block mb-1">
@@ -263,45 +238,6 @@ export const ContactPage: React.FC = () => {
             </div>
 
           </div>
-        </div>
-      </section>
-
-      {/* Frequently Asked Questions */}
-      <section className="py-12 sm:py-20 bg-white border-t border-black/10">
-        <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8">
-          
-          <SectionHeading
-            badge="Common Inquiries"
-            title="Frequently Asked Questions"
-            subtitle="Everything you need to know about preparing for your luxury appointment."
-          />
-
-          <div className="space-y-3 sm:space-y-4">
-            {faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="rounded-xl sm:rounded-2xl border border-black/10 overflow-hidden bg-neutral-50 transition-all"
-              >
-                <button
-                  onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 font-serif text-base sm:text-lg text-charcoal hover:text-black transition-colors"
-                >
-                  <span className="font-medium leading-snug">{faq.q}</span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-neutral-400 flex-shrink-0 transition-transform duration-300 ${
-                      expandedFaq === index ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                {expandedFaq === index && (
-                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-0 text-xs sm:text-sm text-charcoal/70 leading-relaxed border-t border-black/5">
-                    <p className="pt-2.5 sm:pt-3">{faq.a}</p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
         </div>
       </section>
     </div>
