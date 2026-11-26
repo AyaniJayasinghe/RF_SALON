@@ -18,6 +18,7 @@ import { ContactPage } from './pages/ContactPage';
 import { BookingPage } from './pages/BookingPage';
 import { galleryData } from './data/galleryData';
 import { GalleryItem } from './types';
+import { openMioSalonBooking } from './config/booking';
 
 export const App: React.FC = () => {
   // Read initial page from hash or default to home
@@ -32,7 +33,7 @@ export const App: React.FC = () => {
 
   const [currentPage, setCurrentPage] = useState<string>(getInitialPage);
   
-  // Appointment modal state
+  // Appointment modal state (kept for backward compatibility)
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [bookingPrefillService, setBookingPrefillService] = useState<string | undefined>();
   const [bookingPrefillSalon, setBookingPrefillSalon] = useState<string | undefined>();
@@ -58,10 +59,8 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenBooking = (prefillService?: string, prefillSalon?: string) => {
-    setBookingPrefillService(prefillService);
-    setBookingPrefillSalon(prefillSalon);
-    setIsBookingModalOpen(true);
+  const handleOpenBooking = (_prefillService?: string, _prefillSalon?: string) => {
+    openMioSalonBooking();
   };
 
   const handleCloseBooking = () => {
@@ -71,7 +70,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF7F2] text-[#252126] font-sans">
+    <div className="flex flex-col min-h-screen bg-white text-charcoal font-sans">
       
       {/* Sticky Luxury Navbar */}
       <Navbar
@@ -100,20 +99,21 @@ export const App: React.FC = () => {
         {currentPage === 'services' && (
           <ServicesPage
             onOpenBooking={handleOpenBooking}
+            initialDepartment="all"
           />
         )}
 
         {currentPage === 'hair' && (
-          <HairPage
+          <ServicesPage
             onOpenBooking={handleOpenBooking}
-            onNavigate={handleNavigate}
+            initialDepartment="hair"
           />
         )}
 
         {currentPage === 'beauty' && (
-          <BeautyPage
+          <ServicesPage
             onOpenBooking={handleOpenBooking}
-            onNavigate={handleNavigate}
+            initialDepartment="beauty"
           />
         )}
 

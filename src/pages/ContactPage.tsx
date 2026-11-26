@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
 import { Phone, Mail, MapPin, MessageCircle, Clock, Send, CheckCircle2, ChevronDown, Sparkles } from 'lucide-react';
+import { MIO_SALON_BOOKING_URL } from '../config/booking';
 
 export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -37,17 +38,17 @@ export const ContactPage: React.FC = () => {
     },
     {
       q: 'Can I purchase luxury Salon Gift Vouchers?',
-      a: 'Yes, bespoke embossed gift vouchers are available in denominations starting from LKR 5,000, redeemable across all our 15+ salon locations for services and aftercare products.'
+      a: 'Yes, bespoke embossed gift vouchers are available in denominations starting from LKR 5,000, redeemable across all our 10 salon branches for services and aftercare products.'
     }
   ];
 
   return (
-    <div className="pt-20 sm:pt-24 min-h-screen bg-[#FAF7F2] overflow-x-hidden">
+    <div className="pt-20 sm:pt-24 min-h-screen bg-white overflow-x-hidden">
       
       {/* Header */}
-      <section className="py-14 sm:py-20 bg-burgundy text-white text-center relative overflow-hidden">
+      <section className="py-14 sm:py-20 bg-[#0D0D0D] text-white text-center relative overflow-hidden border-b border-white/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-gold-light font-semibold block mb-2">
+          <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-white/80 font-semibold block mb-2">
             We Are Here to Assist You
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-white mb-3 sm:mb-4 break-words">
@@ -60,65 +61,61 @@ export const ContactPage: React.FC = () => {
       </section>
 
       {/* Main Grid: Info + Contact Form */}
-      <section className="py-10 sm:py-16">
+      <section className="py-10 sm:py-16 bg-neutral-50/50">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             
             {/* Left: Contact Info Cards */}
             <div className="lg:col-span-5 space-y-6">
               
-              <div className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-gold/30 shadow-luxury space-y-5 sm:space-y-6">
+              <div className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-black/10 shadow-sm space-y-5 sm:space-y-6">
                 <div>
-                  <span className="text-[9px] uppercase tracking-[0.25em] text-burgundy font-semibold block mb-1">
-                    Central Headquarters
+                  <span className="text-[9px] uppercase tracking-[0.25em] text-neutral-500 font-semibold block mb-1">
+                    Central Corporate Office
                   </span>
                   <h3 className="font-serif text-xl sm:text-2xl text-charcoal">
-                    Colombo 07 Flagship
+                    Ramani Fernando Salons Head Office
                   </h3>
                 </div>
 
                 <div className="space-y-3.5 sm:space-y-4 text-xs sm:text-sm text-charcoal/80">
                   <div className="flex items-start gap-2.5 sm:gap-3">
-                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-burgundy flex-shrink-0 mt-0.5" />
-                    <span>65/2 Horton Place, Cinnamon Gardens, Colombo 07, Sri Lanka</span>
+                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-700 flex-shrink-0 mt-0.5" />
+                    <span>70-1/14H, 1st Floor, Lucky Plaza, St. Anthony’s Mawatha, Colombo 03, Sri Lanka</span>
                   </div>
 
                   <div className="flex items-center gap-2.5 sm:gap-3">
-                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-burgundy flex-shrink-0" />
+                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-700 flex-shrink-0" />
                     <div>
-                      <a href="tel:+94112682981" className="hover:text-burgundy font-medium block">
-                        +94 11 268 2981 / +94 11 268 2982
+                      <a href="tel:+94112576065" className="hover:text-black font-medium block">
+                        011 257 6065 / 011 257 7362 / 011 257 4141
                       </a>
-                      <a href="tel:+94112582176" className="text-charcoal/60 hover:text-burgundy text-xs">
-                        Elibank Branch: +94 11 258 2176
-                      </a>
+                      <span className="text-charcoal/60 text-xs block mt-0.5">
+                        Elibank: 2582176 • Taj: 2446622 • Cinnamon Grand: 2437437 • Hilton: 2544644 • Kandy: 0814933944 • Mt Lavinia: 2718830 • Kohuwala: 2815373
+                      </span>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2.5 sm:gap-3">
-                    <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 flex-shrink-0" />
-                    <a
-                      href="https://wa.me/94777123456"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-emerald-700 font-semibold hover:underline"
-                    >
-                      WhatsApp: +94 77 712 3456
-                    </a>
-                  </div>
-
-                  <div className="flex items-center gap-2.5 sm:gap-3">
-                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-gold flex-shrink-0" />
-                    <a href="mailto:info@ramanifernando.com" className="hover:text-burgundy">
-                      info@ramanifernando.com
-                    </a>
+                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-500 flex-shrink-0" />
+                    <div>
+                      <a href="mailto:info@ramanifernandosalons.com" className="hover:text-black block font-medium">
+                        info@ramanifernandosalons.com
+                      </a>
+                      <a href="mailto:ramanif@gmail.com" className="text-charcoal/60 hover:text-black text-xs block">
+                        ramanif@gmail.com
+                      </a>
+                      <a href="mailto:ramanif.academy@gmail.com" className="text-charcoal/60 hover:text-black text-xs block">
+                        Academy: ramanif.academy@gmail.com
+                      </a>
+                    </div>
                   </div>
 
                   <div className="flex items-start gap-2.5 sm:gap-3">
-                    <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-gold flex-shrink-0 mt-0.5" />
+                    <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-500 flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-medium text-charcoal block">Tuesday – Sunday</span>
-                      <span className="text-xs text-charcoal/60">9:00 AM – 7:00 PM (Hotel branches open Mon)</span>
+                      <span className="font-medium text-charcoal block">Monday – Saturday</span>
+                      <span className="text-xs text-charcoal/60">Office: 8:30 AM – 5:00 PM • Salons: 9:00 AM – 7:00 PM</span>
                     </div>
                   </div>
                 </div>
@@ -126,30 +123,28 @@ export const ContactPage: React.FC = () => {
               </div>
 
               {/* Direct Booking Reminder */}
-              <div className="bg-rose-light p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-burgundy/20 text-center">
-                <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-burgundy mx-auto mb-2" />
-                <h4 className="font-serif text-base sm:text-lg text-burgundy font-medium mb-1">
+              <div className="bg-neutral-100 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-black/10 text-center">
+                <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-700 mx-auto mb-2" />
+                <h4 className="font-serif text-base sm:text-lg text-[#0D0D0D] font-medium mb-1">
                   Need to Book an Appointment?
                 </h4>
                 <p className="text-xs text-charcoal/70 mb-3 sm:mb-4">
-                  Use our fast online reservation system with branch and stylist selection.
+                  Use our live MioSalon online booking platform with instant branch, stylist, and service selection.
                 </p>
                 <a
-                  href="#booking"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.location.hash = '#booking';
-                  }}
-                  className="inline-block px-6 py-2.5 rounded-full bg-burgundy text-white text-xs uppercase tracking-wider font-semibold hover:bg-burgundy-800 transition-colors active:scale-95"
+                  href={MIO_SALON_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block px-6 py-2.5 rounded-full bg-[#4A0404] hover:bg-[#300202] text-white text-xs uppercase tracking-wider font-semibold border border-[#4A0404] transition-colors active:scale-95 shadow-sm"
                 >
-                  Go to Booking Form
+                  Book Online on MioSalon
                 </a>
               </div>
 
             </div>
 
             {/* Right: Message Form */}
-            <div className="lg:col-span-7 bg-white p-4 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-gold/30 shadow-luxury">
+            <div className="lg:col-span-7 bg-white p-4 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-black/10 shadow-sm">
               {isSubmitted ? (
                 <div className="text-center py-8 sm:py-12 space-y-4">
                   <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
@@ -163,7 +158,7 @@ export const ContactPage: React.FC = () => {
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
-                    className="px-6 py-2.5 rounded-full bg-burgundy text-white text-xs uppercase tracking-wider font-medium active:scale-95 transition-transform"
+                    className="px-6 py-2.5 rounded-full bg-[#4A0404] hover:bg-[#300202] text-white text-xs uppercase tracking-wider font-medium active:scale-95 transition-transform"
                   >
                     Send Another Message
                   </button>
@@ -171,7 +166,7 @@ export const ContactPage: React.FC = () => {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div>
-                    <span className="text-[9px] uppercase tracking-[0.25em] text-burgundy font-semibold block mb-1">
+                    <span className="text-[9px] uppercase tracking-[0.25em] text-neutral-500 font-semibold block mb-1">
                       Online Inquiry
                     </span>
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal font-normal">
@@ -190,7 +185,7 @@ export const ContactPage: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Amanda De Silva"
-                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-gold/30 bg-[#FAF7F2] text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-burgundy/30"
+                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
                       />
                     </div>
 
@@ -204,7 +199,7 @@ export const ContactPage: React.FC = () => {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="e.g. +94 77 123 4567"
-                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-gold/30 bg-[#FAF7F2] text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-burgundy/30"
+                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
                       />
                     </div>
                   </div>
@@ -220,7 +215,7 @@ export const ContactPage: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. amanda@gmail.com"
-                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-gold/30 bg-[#FAF7F2] text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-burgundy/30"
+                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
                       />
                     </div>
 
@@ -231,7 +226,7 @@ export const ContactPage: React.FC = () => {
                       <select
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-gold/30 bg-[#FAF7F2] text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-burgundy/30"
+                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
                       >
                         <option value="General Inquiry">General Salon Inquiry</option>
                         <option value="Bridal Dressing">Bridal Dressing & Trials</option>
@@ -252,15 +247,15 @@ export const ContactPage: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Please share any questions or specific details regarding your inquiry..."
-                      className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-gold/30 bg-[#FAF7F2] text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-burgundy/30"
+                      className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 sm:py-4 rounded-full bg-burgundy hover:bg-burgundy-800 text-white font-semibold text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] border border-gold shadow-md transition-all flex items-center justify-center gap-2 active:scale-95"
+                    className="w-full py-3.5 sm:py-4 rounded-full bg-[#4A0404] hover:bg-[#300202] text-white font-semibold text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] border border-[#4A0404] shadow-md transition-all flex items-center justify-center gap-2 active:scale-95"
                   >
-                    <Send className="w-4 h-4 text-gold flex-shrink-0" />
+                    <Send className="w-4 h-4 text-white flex-shrink-0" />
                     <span>Submit Inquiry</span>
                   </button>
                 </form>
@@ -272,7 +267,7 @@ export const ContactPage: React.FC = () => {
       </section>
 
       {/* Frequently Asked Questions */}
-      <section className="py-12 sm:py-20 bg-white border-t border-gold/20">
+      <section className="py-12 sm:py-20 bg-white border-t border-black/10">
         <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8">
           
           <SectionHeading
@@ -285,21 +280,21 @@ export const ContactPage: React.FC = () => {
             {faqs.map((faq, index) => (
               <div
                 key={index}
-                className="rounded-xl sm:rounded-2xl border border-gold/20 overflow-hidden bg-[#FAF7F2] transition-all"
+                className="rounded-xl sm:rounded-2xl border border-black/10 overflow-hidden bg-neutral-50 transition-all"
               >
                 <button
                   onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 font-serif text-base sm:text-lg text-charcoal hover:text-burgundy transition-colors"
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 font-serif text-base sm:text-lg text-charcoal hover:text-black transition-colors"
                 >
                   <span className="font-medium leading-snug">{faq.q}</span>
                   <ChevronDown
-                    className={`w-5 h-5 text-gold flex-shrink-0 transition-transform duration-300 ${
+                    className={`w-5 h-5 text-neutral-400 flex-shrink-0 transition-transform duration-300 ${
                       expandedFaq === index ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
                 {expandedFaq === index && (
-                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-0 text-xs sm:text-sm text-charcoal/70 leading-relaxed border-t border-gold/10">
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-0 text-xs sm:text-sm text-charcoal/70 leading-relaxed border-t border-black/5">
                     <p className="pt-2.5 sm:pt-3">{faq.a}</p>
                   </div>
                 )}
@@ -309,7 +304,8 @@ export const ContactPage: React.FC = () => {
 
         </div>
       </section>
-
     </div>
   );
 };
+
+export default ContactPage;

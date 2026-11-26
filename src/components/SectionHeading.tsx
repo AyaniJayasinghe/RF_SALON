@@ -20,8 +20,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       {badge && (
         <span className={`inline-block text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] font-semibold px-3 py-1 rounded-full mb-2.5 sm:mb-3 border ${
           light 
-            ? 'text-gold-light border-gold-light/30 bg-gold-light/10' 
-            : 'text-burgundy border-burgundy/20 bg-burgundy/5'
+            ? 'text-white/90 border-white/20 bg-white/10' 
+            : 'text-charcoal border-black/15 bg-black/5'
         }`}>
           {badge}
         </span>
@@ -33,11 +33,11 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         {title}
       </h2>
 
-      {/* Subtle Champagne Gold Accent Line */}
+      {/* Subtle Minimal Accent Line */}
       <div className={`mt-3 sm:mt-4 mb-3 sm:mb-4 flex items-center ${align === 'center' ? 'justify-center' : 'justify-start'}`}>
-        <div className="w-8 sm:w-12 h-[2px] bg-gold" />
-        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rotate-45 bg-gold mx-2" />
-        <div className="w-8 sm:w-12 h-[2px] bg-gold" />
+        <div className={`w-8 sm:w-12 h-[1px] ${light ? 'bg-white/40' : 'bg-black/20'}`} />
+        <div className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rotate-45 mx-2 ${light ? 'bg-white/60' : 'bg-black'}`} />
+        <div className={`w-8 sm:w-12 h-[1px] ${light ? 'bg-white/40' : 'bg-black/20'}`} />
       </div>
 
       {subtitle && (

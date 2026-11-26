@@ -3,6 +3,7 @@ import { X, Calendar, Clock, MapPin, Sparkles, CheckCircle2, MessageCircle, Phon
 import { locationsData } from '../data/locationsData';
 import { servicesData } from '../data/servicesData';
 import { AppointmentFormData, BookingConfirmation } from '../types';
+import { MIO_SALON_BOOKING_URL } from '../config/booking';
 
 interface AppointmentModalProps {
   isOpen: boolean;
@@ -21,9 +22,9 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
     fullName: '',
     mobileNumber: '',
     email: '',
-    preferredSalon: prefillSalon || 'colombo-07',
+    preferredSalon: prefillSalon || locationsData[0].id,
     serviceCategory: 'hair',
-    service: prefillService || 'Signature Cut, Shampoo & Blow Dry',
+    service: prefillService || servicesData[0].items[0].name,
     preferredDate: '',
     preferredTime: '10:00 AM',
     numberOfPeople: 1,
@@ -65,26 +66,26 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
   const selectedSalonObj = locationsData.find((l) => l.id === formData.preferredSalon) || locationsData[0];
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#181519]/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-2xl bg-[#FAF7F2] rounded-2xl sm:rounded-3xl shadow-2xl border border-gold/30 overflow-hidden my-auto max-h-[94vh] flex flex-col">
+    <div className="fixed inset-0 z-50 bg-[#0D0D0D]/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto animate-fade-in">
+      <div className="relative w-full max-w-2xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-black/10 overflow-hidden my-auto max-h-[94vh] flex flex-col">
         
         {/* Modal Header */}
-        <div className="bg-burgundy text-white px-5 sm:px-8 py-4 sm:py-6 relative flex-shrink-0">
+        <div className="bg-[#0D0D0D] text-white px-5 sm:px-8 py-4 sm:py-6 relative flex-shrink-0 border-b border-white/10">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 sm:top-5 sm:right-5 text-white/70 hover:text-white p-2 rounded-full hover:bg-white/10 active:scale-95 transition-colors"
+            className="absolute top-4 right-4 sm:top-5 sm:right-5 text-white/80 hover:text-white p-2 rounded-full hover:bg-white/10 active:scale-95 transition-colors"
             aria-label="Close modal"
           >
-            <X className="w-5 h-5 text-gold" />
+            <X className="w-5 h-5 text-white" />
           </button>
 
-          <span className="text-[9px] uppercase tracking-[0.25em] text-gold-light font-semibold block mb-0.5">
+          <span className="text-[9px] uppercase tracking-[0.25em] text-white/70 font-semibold block mb-0.5">
             Bespoke Salon Reservations
           </span>
           <h2 className="font-serif text-xl sm:text-3xl font-normal text-white">
             {confirmation ? 'Appointment Request Received' : 'Reserve Your Experience'}
           </h2>
-          <p className="text-white/75 text-[11px] sm:text-xs mt-0.5">
+          <p className="text-white/70 text-[11px] sm:text-xs mt-0.5">
             {confirmation
               ? 'Thank you for choosing Ramani Fernando Salons.'
               : 'Fill in your details below and our concierge will contact you to confirm.'}
@@ -92,7 +93,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
         </div>
 
         {/* Modal Scrollable Body */}
-        <div className="p-4 sm:p-8 overflow-y-auto flex-1">
+        <div className="p-4 sm:p-8 overflow-y-auto flex-1 bg-white">
           {confirmation ? (
             /* Confirmation State */
             <div className="text-center py-2 sm:py-4 space-y-5 animate-fade-in">
@@ -101,7 +102,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               </div>
 
               <div>
-                <span className="text-xs uppercase tracking-widest text-burgundy font-semibold block mb-1">
+                <span className="text-xs uppercase tracking-widest text-charcoal font-semibold block mb-1">
                   Reference #{confirmation.referenceNumber}
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl text-charcoal font-medium">
@@ -113,20 +114,20 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-gold/20 text-left text-xs sm:text-sm space-y-2 max-w-lg mx-auto shadow-sm">
-                <div className="flex justify-between py-1 border-b border-gray-100">
+              <div className="bg-neutral-50 rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-black/10 text-left text-xs sm:text-sm space-y-2 max-w-lg mx-auto shadow-sm">
+                <div className="flex justify-between py-1 border-b border-black/5">
                   <span className="text-charcoal/60">Guest Name</span>
                   <span className="font-medium text-charcoal">{formData.fullName}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-gray-100">
+                <div className="flex justify-between py-1 border-b border-black/5">
                   <span className="text-charcoal/60">Salon Branch</span>
                   <span className="font-medium text-charcoal truncate ml-2">{selectedSalonObj.name} ({selectedSalonObj.city})</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-gray-100">
+                <div className="flex justify-between py-1 border-b border-black/5">
                   <span className="text-charcoal/60">Treatment</span>
                   <span className="font-medium text-charcoal truncate ml-2">{formData.service}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-gray-100">
+                <div className="flex justify-between py-1 border-b border-black/5">
                   <span className="text-charcoal/60">Date & Time</span>
                   <span className="font-medium text-charcoal">{formData.preferredDate || 'Earliest Slot'} at {formData.preferredTime}</span>
                 </div>
@@ -154,7 +155,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
 
                 <button
                   onClick={handleReset}
-                  className="px-6 py-3 rounded-full bg-burgundy hover:bg-burgundy-800 text-white font-medium text-xs uppercase tracking-wider transition-all active:scale-95"
+                  className="px-6 py-3 rounded-full bg-[#4A0404] hover:bg-[#300202] text-white font-medium text-xs uppercase tracking-wider transition-all active:scale-95"
                 >
                   Done
                 </button>
@@ -164,10 +165,31 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
             /* Booking Form */
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
               
+              {/* Direct MioSalon Booking Button */}
+              <div className="bg-neutral-50 border border-black/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                <div className="text-left">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-charcoal block">
+                    Instant Live Booking
+                  </span>
+                  <p className="text-xs text-charcoal/80">
+                    Book immediately with real-time slot selection on MioSalon.
+                  </p>
+                </div>
+                <a
+                  href={MIO_SALON_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-full bg-[#4A0404] text-white hover:bg-[#300202] text-[11px] font-semibold uppercase tracking-wider transition-all whitespace-nowrap shadow-sm active:scale-95 flex items-center gap-1.5"
+                >
+                  <Calendar className="w-3.5 h-3.5 text-white" />
+                  <span>Open MioSalon</span>
+                </a>
+              </div>
+              
               {/* Salon Selection */}
               <div>
                 <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-burgundy flex-shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-charcoal flex-shrink-0" />
                   <span>Select Salon Branch *</span>
                 </label>
                 <select
@@ -175,7 +197,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                   value={formData.preferredSalon}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-white text-charcoal text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                 >
                   {locationsData.map((loc) => (
                     <option key={loc.id} value={loc.id}>
@@ -206,7 +228,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                         service: firstService,
                       }));
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-white text-charcoal text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   >
                     <option value="hair">Haute Hair & Cuts</option>
                     <option value="skin">Skin Aesthetics & Facials</option>
@@ -226,7 +248,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     value={formData.service}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-white text-charcoal text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   >
                     {servicesData
                       .find((c) => c.id === formData.serviceCategory)
@@ -243,7 +265,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1 flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5 text-burgundy flex-shrink-0" />
+                    <Calendar className="w-3.5 h-3.5 text-charcoal flex-shrink-0" />
                     <span>Preferred Date *</span>
                   </label>
                   <input
@@ -253,20 +275,20 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     onChange={handleInputChange}
                     required
                     min={new Date().toISOString().split('T')[0]}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-white text-charcoal text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   />
                 </div>
 
                 <div>
                   <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1 flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-burgundy flex-shrink-0" />
+                    <Clock className="w-3.5 h-3.5 text-charcoal flex-shrink-0" />
                     <span>Preferred Time *</span>
                   </label>
                   <select
                     name="preferredTime"
                     value={formData.preferredTime}
                     onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-white text-charcoal text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   >
                     <option value="09:00 AM">09:00 AM</option>
                     <option value="10:00 AM">10:00 AM</option>
@@ -287,7 +309,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     name="numberOfPeople"
                     value={formData.numberOfPeople}
                     onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-white text-charcoal text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   >
                     <option value={1}>1 Person</option>
                     <option value={2}>2 People</option>
@@ -310,13 +332,13 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     value={formData.fullName}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-white text-charcoal text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   />
                 </div>
 
                 <div>
                   <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1 flex items-center gap-1">
-                    <Phone className="w-3.5 h-3.5 text-burgundy flex-shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-charcoal flex-shrink-0" />
                     <span>Mobile (WhatsApp) *</span>
                   </label>
                   <input
@@ -326,7 +348,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     value={formData.mobileNumber}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-white text-charcoal text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   />
                 </div>
               </div>
@@ -343,7 +365,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-white text-charcoal text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   />
                 </div>
 
@@ -355,7 +377,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     name="stylistPreference"
                     value={formData.stylistPreference}
                     onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-white text-charcoal text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   >
                     <option value="Any Senior Stylist">First Available Senior Stylist</option>
                     <option value="Master Stylist">Master Stylist</option>
@@ -376,7 +398,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                   placeholder="e.g. Pre-wedding trial, or hair length details..."
                   value={formData.additionalNotes}
                   onChange={handleInputChange}
-                  className="w-full px-3.5 py-2 rounded-xl border border-gold/30 bg-white text-charcoal text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40"
+                  className="w-full px-3.5 py-2 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                 />
               </div>
 
@@ -385,13 +407,13 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 sm:py-4 rounded-full bg-burgundy hover:bg-burgundy-800 text-white border border-gold font-semibold uppercase tracking-[0.18em] text-xs shadow-lg hover:shadow-burgundy/25 transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-75"
+                  className="w-full py-3.5 sm:py-4 rounded-full bg-[#4A0404] hover:bg-[#300202] text-white font-semibold uppercase tracking-[0.18em] text-xs shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-75"
                 >
                   {isSubmitting ? (
                     <span>Submitting Request...</span>
                   ) : (
                     <>
-                      <Sparkles className="w-4 h-4 text-gold flex-shrink-0" />
+                      <Sparkles className="w-4 h-4 text-white flex-shrink-0" />
                       <span>Request Appointment</span>
                     </>
                   )}

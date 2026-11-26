@@ -3,392 +3,1117 @@ import { ServiceCategory } from '../types';
 export const servicesData: ServiceCategory[] = [
   {
     id: 'hair',
-    title: 'Haute Coiffure & Hair Therapy',
-    subtitle: 'Precision Cuts, Transformative Colour & Restorative Rituals',
-    description: 'Guided by international hairdressing academies and four decades of salon leadership, our master stylists create bespoke cuts, vibrant tones, and nourishing treatments tailored to your hair texture and face silhouette.',
+    title: 'Hair, Cuts & Restorative Treatments',
+    subtitle: 'Precision Cuts, Transformative Colour, Relaxing & World-Class Treatments',
+    description: 'Backed by training from the world’s leading academies—Vidal Sassoon, Toni & Guy, Keune, L’Oréal, and Wella—our master stylists craft bespoke cuts, vibrant tones, permanent rebonding, and nourishing scalp therapies.',
     image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
     items: [
+      // 1. LADIES HAIR CUTS & SETS
       {
-        id: 'hair-1',
-        name: 'Signature Cut, Shampoo & Blow Dry',
+        id: 'hair-ladies-cut-senior',
+        name: 'Shampoo, Cut & Blowdry (Senior Stylist)',
         category: 'hair',
-        description: 'Consultation with senior stylist, relaxing scalp wash, customized precision cut, and professional voluminous blowout styling.',
+        subCategory: 'cuts-sets',
+        description: 'Personalized consultation with a Senior Stylist, invigorating scalp wash, precision haircut customized to your face profile, and signature blowdry finish.',
         duration: '60 mins',
-        price: 'From LKR 6,500',
         popular: true,
-        features: ['Consultation & face framing', 'Luxury shampoo & conditioning', 'Bespoke blow dry finish']
+        features: [
+          'Senior Stylist consultation & precision cut',
+          'Deep cleansing scalp wash & conditioning',
+          'Custom face framing & texturizing',
+          'Signature blowdry finish'
+        ]
       },
       {
-        id: 'hair-2',
-        name: 'Keratin Smoothing Infusion',
+        id: 'hair-ladies-cut-stylist',
+        name: 'Shampoo, Cut & Blowdry (Stylist)',
         category: 'hair',
-        description: 'Intense anti-frizz formaldeyhde-free keratin restructuring treatment delivering sleek, silky, luminous hair for up to 4-5 months.',
-        duration: '150 mins',
-        price: 'From LKR 24,000',
-        popular: true,
-        features: ['Deep cuticle sealing', 'Reduces blow-dry time by 50%', 'Humidity resistant for Sri Lankan climate']
-      },
-      {
-        id: 'hair-3',
-        name: 'Japanese Hair Rebonding',
-        category: 'hair',
-        description: 'Permanent thermal straightening system that transforms coarse, curly, or unruly curls into pin-straight, ultra-glossy glass hair.',
-        duration: '180 mins',
-        price: 'From LKR 26,000',
-        features: ['Permanent sleek result', 'Neutralizing conditioning mask', 'Includes post-care guidance']
-      },
-      {
-        id: 'hair-4',
-        name: 'Couture Balayage & Highlights',
-        category: 'hair',
-        description: 'Hand-painted dimensional multidimensional balayage, foilyage or fine babylights tailored to your natural undertone and hair movement.',
-        duration: '180 mins',
-        price: 'From LKR 18,500',
-        popular: true,
-        features: ['Customized toner gloss', 'Bond-building protection', 'Seamless root blending']
-      },
-      {
-        id: 'hair-5',
-        name: 'Full Head Global Colour & Gloss',
-        category: 'hair',
-        description: 'Rich, uniform ammonia-free conditioning colour infused with nourishing botanical oils for intense radiance and 100% grey coverage.',
-        duration: '90 mins',
-        price: 'From LKR 12,500',
-        features: ['Rich multi-tonal shine', 'Colour lock treatment', 'Gentle scalp formulation']
-      },
-      {
-        id: 'hair-6',
-        name: 'Root Regrowth Retouch',
-        category: 'hair',
-        description: 'Targeted root touch-up seamlessly blending new regrowth with your existing salon shade.',
+        subCategory: 'cuts-sets',
+        description: 'Style consultation, cleansing hair and scalp wash, professional haircut by a qualified Stylist, and styled blowdry finish.',
         duration: '60 mins',
-        price: 'From LKR 7,500',
-        features: ['Precise application', 'Scalp barrier protection', 'Express rinse & blow dry']
+        features: [
+          'Stylist consultation & cut',
+          'Scalp wash & rinse',
+          'Professional styled blowdry'
+        ]
       },
       {
-        id: 'hair-7',
-        name: 'Luxe Hair Extensions Application',
+        id: 'hair-ladies-blowdry',
+        name: 'Shampoo & Blowdry (Short / Medium / Long)',
         category: 'hair',
-        description: '100% premium Remy human hair extensions expertly fitted for instant length, thickness, and red-carpet volume.',
-        duration: '120 mins',
-        price: 'Upon Consultation',
-        features: ['Tape-in or Micro-ring methods', 'Seamless color matching', 'Cut & blended finish']
+        subCategory: 'cuts-sets',
+        description: 'Invigorating scalp cleansing followed by a voluminous, bouncy, or sleek blowdry tailored to your hair length.',
+        duration: '35 - 50 mins',
+        popular: true,
+        features: [
+          'Shampoo & Blowdry Short',
+          'Shampoo & Blowdry Medium',
+          'Shampoo & Blowdry Long',
+          'Heat protectant serum & long-lasting volume'
+        ]
       },
       {
-        id: 'hair-8',
-        name: 'Deep Caviar Scalp & Hair Spa Ritual',
+        id: 'hair-ironing-blowdry',
+        name: 'Ironing with Blowdry',
         category: 'hair',
-        description: 'Decadent multi-step restorative ritual reviving damaged, brittle, or chemically treated strands with pure amino acids.',
-        duration: '75 mins',
-        price: 'From LKR 8,500',
-        features: ['Micro-mist steam therapy', 'Aromatherapeutic head massage', 'Leaves hair silky soft']
+        subCategory: 'cuts-sets',
+        description: 'Professional wash and blowdry followed by ceramic flat-iron smoothing for ultra-sleek, mirror-shine, pin-straight hair.',
+        duration: '45 - 60 mins',
+        features: [
+          'Ceramic flat-iron thermal smoothing',
+          'Anti-frizz humidity shield',
+          'Mirror-glass sleek finish'
+        ]
       },
       {
-        id: 'hair-9',
-        name: 'Glamour Blowout, Ironing & Tonging',
+        id: 'hair-tonging',
+        name: 'Tonging & Curls',
         category: 'hair',
-        description: 'Glamorous Hollywood waves, bouncy beach curls, or high-gloss straight ironing for evening events and celebrations.',
+        subCategory: 'cuts-sets',
+        description: 'Artisanal curling wand styling creating effortless beach waves, bouncy curls, or glamorous Hollywood waves.',
+        duration: '45 - 60 mins',
+        features: [
+          'Hollywood waves or textured curls',
+          'Thermal styling defense',
+          'Long-lasting hold setting'
+        ]
+      },
+      {
+        id: 'hair-hairstyle',
+        name: 'Hair Style (Updos & Occasion Styling)',
+        category: 'hair',
+        subCategory: 'cuts-sets',
+        description: 'Bespoke event styling including elegant chignons, textured updos, half-up styles, and red-carpet hairstyles for parties and galas.',
+        duration: '60 mins',
+        popular: true,
+        features: [
+          'Couture formal updos & half-up styles',
+          'Secure pinning & veil/accessory placement',
+          'All-day hold for special events'
+        ]
+      },
+      {
+        id: 'hair-fringe-cut',
+        name: 'Fringe Cut (Bangs)',
+        category: 'hair',
+        subCategory: 'cuts-sets',
+        description: 'Micro-precision scissor reshaping of curtain bangs, wispy fringe, or blunt bangs to accentuate eye and cheekbone contours.',
+        duration: '15 mins',
+        features: [
+          'Precision fringe / curtain bangs trim',
+          'Face-framing silhouette refinement',
+          'Quick touch-up service'
+        ]
+      },
+      {
+        id: 'hair-braids',
+        name: 'Braids (Two to Five Braids)',
+        category: 'hair',
+        subCategory: 'cuts-sets',
+        description: 'Artisanal French, Dutch, fishtail, and accent braiding with clean sectioning and secure all-day hold.',
+        duration: '30 - 45 mins',
+        features: [
+          'Two to five custom braids',
+          'French, Dutch or creative patterns',
+          'Neat parting & long-lasting finish'
+        ]
+      },
+      {
+        id: 'hair-scalp-braids',
+        name: 'Scalp Braids (Short / Medium / Long)',
+        category: 'hair',
+        subCategory: 'cuts-sets',
+        description: 'Intricate scalp-hugging protective braids crafted with immaculate precision across all hair lengths.',
+        duration: '60 - 90 mins',
+        features: [
+          'Scalp Braids Short',
+          'Scalp Braids Medium',
+          'Scalp Braids Long',
+          'Clean geometric sectioning & scalp care'
+        ]
+      },
+      {
+        id: 'hair-wash-dry',
+        name: 'Wash and Dry',
+        category: 'hair',
+        subCategory: 'cuts-sets',
+        description: 'Refreshing salon scalp wash followed by a quick rough dry, ideal for clients on the move.',
+        duration: '20 mins',
+        features: [
+          'Invigorating salon shampoo cleanse',
+          'Towel dry & rough blowdry'
+        ]
+      },
+
+      // 2. KIDS HAIR CARE
+      {
+        id: 'hair-kids-cut-under2',
+        name: 'Kids Haircut (Below 2 yrs)',
+        category: 'hair',
+        subCategory: 'kids',
+        description: 'Gentle, patient first haircut for infants and toddlers in a calm, caring salon atmosphere.',
+        duration: '20 mins',
+        features: [
+          'Specialized infant & toddler care',
+          'Patient, gentle scissor technique',
+          'First haircut keepsake experience'
+        ]
+      },
+      {
+        id: 'hair-kids-cut-under10',
+        name: 'Kids Haircut (Below 10 yrs)',
+        category: 'hair',
+        subCategory: 'kids',
+        description: 'Neat, manageable, and stylish haircuts for young boys and girls tailored for school and casual wear.',
+        duration: '30 mins',
+        popular: true,
+        features: [
+          'Ages below 10 years',
+          'Boys scissor/clipper cuts & girls bob/trims',
+          'Gentle kid-friendly stylists'
+        ]
+      },
+      {
+        id: 'hair-kids-cut-10-15',
+        name: 'Kids Haircut (10 to 15 yrs)',
+        category: 'hair',
+        subCategory: 'kids',
+        description: 'Modern trend haircuts, fades, layered cuts, and styling for pre-teens and young teens.',
+        duration: '35 mins',
+        features: [
+          'Ages 10 to 15 years',
+          'Contemporary fades, tapers & layered shapes',
+          'Light styling finish'
+        ]
+      },
+      {
+        id: 'hair-kids-wash-dry',
+        name: 'Kids Wash & Dry',
+        category: 'hair',
+        subCategory: 'kids',
+        description: 'Gentle tear-free scalp wash followed by a soft towel and blow dry for kids.',
+        duration: '20 mins',
+        features: [
+          'Tear-free gentle kid shampoo',
+          'Soothing scalp cleanse & soft dry'
+        ]
+      },
+      {
+        id: 'hair-kids-style',
+        name: 'Kids Hair Style',
+        category: 'hair',
+        subCategory: 'kids',
+        description: 'Charming party curls, braids, half-up styles, or smart grooming for birthdays, weddings, and special events.',
+        duration: '30 mins',
+        features: [
+          'Special event & party styling for children',
+          'Gentle curling, braiding or pomade setting',
+          'Ribbon & clip accessories placement'
+        ]
+      },
+
+      // 3. GENTS HAIR & GROOMING
+      {
+        id: 'hair-gents-cut-senior',
+        name: 'Gents Shampoo & Cut (Senior Stylist)',
+        category: 'hair',
+        subCategory: 'gents',
+        description: 'Executive men’s haircut by a Senior Stylist, including scalp wash, invigorating massage, neck taper, and styling.',
         duration: '45 mins',
-        price: 'From LKR 4,800',
-        features: ['Heat defense protection', 'Long-lasting hold', 'High-shine serum']
+        popular: true,
+        features: [
+          'Senior Stylist master precision',
+          'Scalp wash & stimulating head massage',
+          'Clean neckline razor taper & styled finish'
+        ]
       },
       {
-        id: 'hair-10',
-        name: 'Intricate Braiding & High Ponytails',
+        id: 'hair-gents-cut-stylist',
+        name: 'Gents Shampoo & Cut (Stylist)',
         category: 'hair',
-        description: 'Artisanal fishtail, French, Dutch braids, or sleek editorial ponytail styles for casual chic or runway events.',
+        subCategory: 'gents',
+        description: 'Tailored men’s scissor and clipper cut by a Stylist, with refreshing scalp cleanse and styled finish.',
+        duration: '35 mins',
+        features: [
+          'Stylist scissor and clipper technique',
+          'Cleansing scalp wash',
+          'Texturizing & matte/pomade styling'
+        ]
+      },
+      {
+        id: 'hair-beard-sculpt',
+        name: 'Beard Sculpt & Shape Up',
+        category: 'hair',
+        subCategory: 'gents',
+        description: 'Architectural beard shaping tailored to complement your jawline, followed by razor line definition and nourishing beard oil.',
+        duration: '25 mins',
+        popular: true,
+        features: [
+          'Bespoke beard sculpting to facial structure',
+          'Beard Trim Outline Shape Up',
+          'Sharp cheek & neck razor definition',
+          'Nourishing conditioning beard oil'
+        ]
+      },
+      {
+        id: 'hair-beard-trim',
+        name: 'Beard Trim & Beard Trim with Shaving',
+        category: 'hair',
+        subCategory: 'gents',
+        description: 'Neat clipper beard length trimming or complete beard trim combined with traditional hot towel shaving.',
+        duration: '30 mins',
+        features: [
+          'Beard Trim clipper reduction',
+          'Beard Trim with Shaving option',
+          'Warm towel compress & aftershave balm'
+        ]
+      },
+      {
+        id: 'hair-full-shave',
+        name: 'Full Shave',
+        category: 'hair',
+        subCategory: 'gents',
+        description: 'Classic barber wet shave with hot lather, warm towel compress, precision straight razor glide, and soothing balm.',
+        duration: '30 mins',
+        features: [
+          'Traditional hot lather wet shave',
+          'Pore-opening warm towel compresses',
+          'Ultra-close shave & cooling post-shave balm'
+        ]
+      },
+      {
+        id: 'hair-gents-colour',
+        name: 'Gents Hair Colour (Classic & So Pure / Jeval)',
+        category: 'hair',
+        subCategory: 'gents',
+        description: 'Subtle grey blending or full head colour using premium gentle formulations that look completely natural.',
+        duration: '45 - 60 mins',
+        features: [
+          'Roots Colour Only (Client’s Colour)',
+          'Root Colour (By Salon)',
+          'Full Head Colour (Classic)',
+          'Full Head Colour (So Pure Organic & Jeval)'
+        ]
+      },
+      {
+        id: 'hair-gents-lightening',
+        name: 'Gents Prelightening, Bleaching & Highlight Cap',
+        category: 'hair',
+        subCategory: 'gents',
+        description: 'High-lift blonde bleaching, tip lightening, highlight cap technique, and Bond Fusion treatment for gentlemen.',
+        duration: '60 - 90 mins',
+        features: [
+          'Prelightening | Bleaching (Classic & So Pure / Jeval)',
+          'Highlight Cap precision technique',
+          'Prelightening with Bond Fusion (3ml/30ml)'
+        ]
+      },
+      {
+        id: 'hair-gents-oway',
+        name: 'Gents OWAY Organic Hair Colour',
+        category: 'hair',
+        subCategory: 'gents',
+        description: '100% ammonia-free biodynamic organic hair colour for gentlemen who prefer chemical-free, natural scalp health.',
+        duration: '45 - 60 mins',
+        features: [
+          'OWAY Root Colour',
+          'OWAY Full Head Colour',
+          'Italian organic botanicals & phytokeratin'
+        ]
+      },
+
+      // 4. HAIR COLOUR, HIGHLIGHTS & TONING
+      {
+        id: 'hair-ladies-root-colour',
+        name: 'Ladies Root Colour (Classic)',
+        category: 'hair',
+        subCategory: 'colour',
+        description: 'Seamless grey coverage and root retouches using Keune and L’Oréal master colour formulations.',
+        duration: '60 mins',
+        popular: true,
+        features: [
+          'Roots Colour Only (Client’s Colour)',
+          'Root Colour (By Salon)',
+          'Root Colour Half & Root Colour (Less Hair)',
+          '100% grey coverage with high-shine gloss'
+        ]
+      },
+      {
+        id: 'hair-ladies-root-colour-sopure',
+        name: 'Ladies Root Colour (So Pure & Jeval)',
+        category: 'hair',
+        subCategory: 'colour',
+        description: 'Mild, ammonia-free botanical root tints enriched with certified organic argan oil and essential plant extracts.',
+        duration: '60 mins',
+        features: [
+          'Root Colour So Pure (Organic phytokeratin)',
+          'Root Colour Jeval (Botanical ammonia-free)',
+          'Extremely gentle on sensitive scalps'
+        ]
+      },
+      {
+        id: 'hair-ladies-full-colour',
+        name: 'Ladies Full Head Colour (Classic)',
+        category: 'hair',
+        subCategory: 'colour',
+        description: 'Rich, multi-dimensional full head colour tailored to your skin tone and features across all hair lengths.',
+        duration: '90 - 120 mins',
+        popular: true,
+        features: [
+          'Full Head Colour (Client’s Colour)',
+          'Full Head Colour Short',
+          'Full Head Colour Shoulder',
+          'Full Head Colour Bust Length & Waist Length',
+          'Colour lock gloss seal'
+        ]
+      },
+      {
+        id: 'hair-ladies-full-colour-sopure',
+        name: 'Ladies Full Head Colour (So Pure & Jeval)',
+        category: 'hair',
+        subCategory: 'colour',
+        description: 'Organic and botanical ammonia-free full head coloration providing deep luminous tones without scalp irritation.',
+        duration: '90 - 120 mins',
+        features: [
+          'Full Head Colour Short (So Pure & Jeval)',
+          'Full Head Colour Shoulder (So Pure & Jeval)',
+          'Full Head Colour Bust Length (So Pure & Jeval)',
+          'Full Head Colour Waist Length (So Pure & Jeval)'
+        ]
+      },
+      {
+        id: 'hair-highlights-classic',
+        name: 'Hair Highlights (Classic)',
+        category: 'hair',
+        subCategory: 'colour',
+        description: 'Dimensional foil highlights and hand-placed accents creating radiant depth and sun-kissed reflection across all lengths.',
+        duration: '120 - 180 mins',
+        popular: true,
+        features: [
+          'Highlights Short & Highlights Bob',
+          'Highlights Shoulder',
+          'Highlights Bust Length',
+          'Highlights Waist Length',
+          'Custom placement for face framing & dimension'
+        ]
+      },
+      {
+        id: 'hair-highlights-sopure',
+        name: 'Hair Highlights (So Pure & Jeval)',
+        category: 'hair',
+        subCategory: 'colour',
+        description: 'Gentle plant-enriched lightening creating soft, luminous ribbons of blonde and caramel dimension.',
+        duration: '120 - 180 mins',
+        features: [
+          'Highlights Short & Bob (So Pure & Jeval)',
+          'Highlights Shoulder (So Pure & Jeval)',
+          'Highlights Bust Length (So Pure & Jeval)',
+          'Highlights Waist Length (So Pure & Jeval)'
+        ]
+      },
+      {
+        id: 'hair-prelightening-classic',
+        name: 'Prelightening | Bleaching (Classic)',
+        category: 'hair',
+        subCategory: 'colour',
+        description: 'Professional high-lift blonde lifting and prelightening prepared with protective conditioners across all hair lengths.',
+        duration: '90 - 150 mins',
+        features: [
+          'Prelightening Short & Bob',
+          'Prelightening Shoulder',
+          'Prelightening Bust Length',
+          'Prelightening Waist Length'
+        ]
+      },
+      {
+        id: 'hair-prelightening-sopure',
+        name: 'Prelightening | Bleaching (So Pure & Jeval)',
+        category: 'hair',
+        subCategory: 'colour',
+        description: 'Ammonia-free plant-based gentle bleaching preserving internal fiber hydration during maximum lift.',
+        duration: '90 - 150 mins',
+        features: [
+          'Prelightening Short & Bob (So Pure & Jeval)',
+          'Prelightening Shoulder (So Pure & Jeval)',
+          'Prelightening Bust Length (So Pure & Jeval)',
+          'Prelightening Waist Length (So Pure & Jeval)'
+        ]
+      },
+      {
+        id: 'hair-prelightening-bond',
+        name: 'Prelightening with Bond Fusion',
+        category: 'hair',
+        subCategory: 'colour',
+        description: 'Advanced lightening infused with Keune Bond Fusion to repair and fortify broken disulfide bonds while lifting.',
+        duration: '90 - 150 mins',
+        popular: true,
+        features: [
+          'Prelightening with Bond Fusion (3ml/30ml)',
+          'Available with Classic and So Pure & Jeval ranges',
+          'Prevents breakage and protects elasticity'
+        ]
+      },
+      {
+        id: 'hair-toning',
+        name: 'Hair Toning (Classic & So Pure / Jeval)',
+        category: 'hair',
+        subCategory: 'colour',
+        description: 'Neutralizing gloss glaze removing unwanted yellow, brassy, or copper tones, leaving hair luminous and conditioned.',
+        duration: '30 - 45 mins',
+        features: [
+          'Toning Short, Bob & Shoulder',
+          'Toning Bust Length & Waist Length',
+          'So Pure & Jeval botanical toning options',
+          'High-gloss translucent glaze finish'
+        ]
+      },
+
+      // 5. OWAY ORGANIC HAIR COLOUR
+      {
+        id: 'hair-oway-root-full',
+        name: 'OWAY Organic Root & Full Head Colour',
+        category: 'hair',
+        subCategory: 'oway',
+        description: 'Certified organic, Italian biodynamic fair-trade hair colour formulated with essential oils and zero ammonia.',
+        duration: '60 - 120 mins',
+        popular: true,
+        features: [
+          'OWAY Root Colour',
+          'OWAY Full Head Colour Short & Bob',
+          'OWAY Full Head Colour Shoulder',
+          'OWAY Full Head Colour Bust Length & Waist Length',
+          '100% ammonia-free & zero synthetic fragrance'
+        ]
+      },
+      {
+        id: 'hair-oway-highlights-toning',
+        name: 'OWAY Organic Highlights & Toning',
+        category: 'hair',
+        subCategory: 'oway',
+        description: 'Gentle biodynamic highlights and toner glazes formulated with organic extracts to nourish the hair cuticle.',
+        duration: '90 - 150 mins',
+        features: [
+          'OWAY Highlights (Short, Bob, Shoulder, Bust, Waist)',
+          'OWAY Toning (Short, Bob, Shoulder, Bust, Waist)',
+          'Infused with organic biodynamic phytokeratin'
+        ]
+      },
+
+      // 6. RELAXING, BONDING, KERATIN & NANOPLASTY
+      {
+        id: 'hair-relaxing',
+        name: 'Hair Relaxing (Classic & Jeval)',
+        category: 'hair',
+        subCategory: 'smoothing',
+        description: 'Softens, smooths, and loosens tight curls or coarse wavy hair textures for manageable and frizz-free tresses.',
+        duration: '120 - 180 mins',
+        features: [
+          'Relaxing Short & Shoulder',
+          'Relaxing Bust Length',
+          'Relaxing Waist & Longer',
+          'Relaxing Front Roots targeted touch-up',
+          'Jeval botanical relaxing formulation available'
+        ]
+      },
+      {
+        id: 'hair-bonding-classic',
+        name: 'Permanent Hair Bonding / Rebonding (Classic)',
+        category: 'hair',
+        subCategory: 'smoothing',
+        description: 'Signature Japanese thermal bonding delivering permanent pin-straight, ultra-glossy glass hair with long-lasting silkiness.',
+        duration: '180 - 240 mins',
+        popular: true,
+        features: [
+          'Bonding Short & Shoulder',
+          'Bonding Bust Length',
+          'Bonding Waist & Longer',
+          'Targeted touch-ups: Front Roots, Ear to Ear, Crown',
+          'Permanent sleek pin-straight transformation'
+        ]
+      },
+      {
+        id: 'hair-bonding-jeval',
+        name: 'Permanent Hair Bonding / Rebonding (Jeval)',
+        category: 'hair',
+        subCategory: 'smoothing',
+        description: 'Botanical-based permanent rebonding utilizing conditioning plant agents to protect hair softness while straightening.',
+        duration: '180 - 240 mins',
+        features: [
+          'Bonding Short (Jeval)',
+          'Bonding Shoulder (Jeval)',
+          'Bonding Bust Length (Jeval)',
+          'Bonding Waist & Longer (Jeval)'
+        ]
+      },
+      {
+        id: 'hair-keratin',
+        name: 'Keratin Smoothing Treatment',
+        category: 'hair',
+        subCategory: 'smoothing',
+        description: 'Intense keratin protein infusion sealing porous cuticles, banishing frizz, and repelling tropical humidity for up to 5 months.',
+        duration: '120 - 180 mins',
+        popular: true,
+        features: [
+          'Keratin Short (40ml) & Shoulder (60ml)',
+          'Keratin Bust Length (80ml)',
+          'Keratin Waist & Longer (120ml)',
+          'Targeted options: Front Roots, Ear to Ear, Crown',
+          'Eliminates frizz & cuts styling time in half'
+        ]
+      },
+      {
+        id: 'hair-nanoplasty',
+        name: 'Nanoplasty Smoothing Treatment',
+        category: 'hair',
+        subCategory: 'smoothing',
+        description: 'State-of-the-art organic amino acid treatment reconstructing hair internally for straight, glossy, and healthy hair.',
+        duration: '150 - 210 mins',
+        popular: true,
+        features: [
+          'Nanoplasty Short (40ml) & Shoulder (60ml)',
+          'Nanoplasty Bust Length (80ml)',
+          'Nanoplasty Waist & Longer (120ml)',
+          'Formaldehyde-free organic amino acid formula',
+          'Deep capillary realignment & mirror shine'
+        ]
+      },
+      {
+        id: 'hair-perming',
+        name: 'Hair Perming (Spiral, Stack & Body Perm)',
+        category: 'hair',
+        subCategory: 'smoothing',
+        description: 'Contemporary permanent wave texturizing creating defined spiral curls, structural volume, or soft beachy body waves.',
+        duration: '90 - 150 mins',
+        features: [
+          'Spiral Perm for defined bouncy spring curls',
+          'Stack Perm for layered architectural volume',
+          'Body Perm for natural waves & root lift'
+        ]
+      },
+
+      // 7. RESTORATIVE SCALP THERAPIES, BOND FUSION, HAIR SPA & BOTOX
+      {
+        id: 'hair-oil-massage',
+        name: 'Therapeutic Head Oil Massage',
+        category: 'hair',
+        subCategory: 'treatments',
+        description: 'Ancient scalp acupressure massage with warm therapeutic botanical oils to relieve stress and stimulate blood flow to hair roots.',
+        duration: '30 - 45 mins',
+        popular: true,
+        features: [
+          'Oil Massage with Steam (Gents)',
+          'Oil Massage (Ladies)',
+          'Oil Massage (Kids)',
+          'Deep scalp tension relief & root nourishment'
+        ]
+      },
+      {
+        id: 'hair-oil-massage-hf',
+        name: 'Head Oil Massage with High Frequency',
+        category: 'hair',
+        subCategory: 'treatments',
+        description: 'Scalp massage combined with high-frequency ozone therapy to sanitize scalp microflora and stimulate dormant hair follicles.',
+        duration: '45 - 60 mins',
+        features: [
+          'High-frequency electrotherapy scalp stimulation',
+          'High Frequency (Add On) service available',
+          'Improves cellular oxygenation & root vitality'
+        ]
+      },
+      {
+        id: 'hair-conditioning',
+        name: 'Conditioning Treatments (Classic)',
+        category: 'hair',
+        subCategory: 'treatments',
+        description: 'Deep moisture conditioning mask replenishing lipid hydration, silkiness, and manageability across all lengths.',
         duration: '45 mins',
-        price: 'From LKR 4,500',
-        features: ['Custom hair accessories available', 'Secure all-day hold']
+        features: [
+          'Conditioning Treatment Bob',
+          'Conditioning Treatment Shoulder',
+          'Conditioning Treatment Bust Length',
+          'Conditioning Treatment Waist & Longer'
+        ]
+      },
+      {
+        id: 'hair-sopure-scalp',
+        name: 'So Pure Scalp Therapies (Anti Hair Fall & Exfoliating)',
+        category: 'hair',
+        subCategory: 'treatments',
+        description: '100% plant-derived essential oil scalp treatments targeting thinning hair, hair fall, and stubborn dandruff flaking.',
+        duration: '45 - 60 mins',
+        popular: true,
+        features: [
+          'Anti Hair Fall Energizing Treatment (Scalp)',
+          'Exfoliating Treatment (Dandruff)',
+          'Exfoliating Treatment (Scalp Detox)',
+          'Organic certified essential oils & argan therapy'
+        ]
+      },
+      {
+        id: 'hair-bond-fusion',
+        name: 'Keune Bond Fusion Treatment',
+        category: 'hair',
+        subCategory: 'treatments',
+        description: 'Restores and strengthens broken disulfide bonds within hair fibres, doubling hair strength and repairing chemical or heat damage.',
+        duration: '45 - 60 mins',
+        popular: true,
+        features: [
+          'Keune Bond Fusion Short & Bob',
+          'Keune Bond Fusion Shoulder & Bust Length',
+          'Keune Bond Fusion Waist & Longer',
+          'Adding Bond Fusion Half Tube (3ml) additive'
+        ]
+      },
+      {
+        id: 'hair-hair-spa',
+        name: 'Hair Spa Ritual',
+        category: 'hair',
+        subCategory: 'treatments',
+        description: 'Deep conditioning cream bath with micro-mist steam infusion and relaxing scalp massage for soft, revived hair.',
+        duration: '45 - 60 mins',
+        features: [
+          'Hair Spa Short & Bob',
+          'Hair Spa Shoulder',
+          'Hair Spa Bust Length & Waist & Longer',
+          'Micro-mist steam infusion & calming scalp massage'
+        ]
+      },
+      {
+        id: 'hair-botox',
+        name: 'Hair Botox Treatment',
+        category: 'hair',
+        subCategory: 'treatments',
+        description: 'Intense anti-aging deep-conditioning treatment filling broken fiber fissures with collagen, botanicals, and proteins for glass-like shine.',
+        duration: '60 - 90 mins',
+        popular: true,
+        features: [
+          'Botox Hair Treatment (Full Head)',
+          'Botox Fringe targeted smoothing',
+          'Plumps thin distressed hair fibers',
+          'Reverses heat & chemical porosity'
+        ]
       }
     ]
   },
   {
     id: 'skin',
     title: 'Skin Aesthetics & Facials',
-    subtitle: 'Dermatologically Inspired Radiance & Anti-Ageing Therapies',
-    description: 'Immerse your skin in clinical purity and botanical luxury. From deep pore purifying to oxygen infusing and hydro-brightening facials, each treatment restores youthful suppleness.',
+    subtitle: 'Sothys Paris, Jovees Herbal, Advanced Derma Care & Brow Artistry',
+    description: 'Partnered with French skincare institute Sothys Paris, Jovees Herbal, and clinical derma technology to reveal translucent, hydrated, and youthful radiance.',
     image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80',
     items: [
       {
-        id: 'skin-1',
-        name: 'Hydra-Infusion Glow Facial',
+        id: 'skin-sothys-cleanup',
+        name: 'Sothys Clean Up',
         category: 'skin',
-        description: 'Deep vortex cleansing, gentle chemical exfoliation, vacuum extraction, and multi-peptide hydration for instant plumping and luminous glass skin.',
-        duration: '75 mins',
-        price: 'LKR 14,500',
-        popular: true,
-        features: ['Vortex pore purification', 'Antioxidant serum infusion', 'LED light rejuvenation']
+        description: 'Deep pore cleansing, enzymatic exfoliation, gentle steam extraction, and calming botanical mask.',
+        duration: '45 mins',
+        features: [
+          'Sothys Paris formulations',
+          'Pore purification & gentle extraction',
+          'Finishing skin hydration'
+        ]
       },
       {
-        id: 'skin-2',
-        name: '24K Gold Cellular Rejuvenation Facial',
+        id: 'skin-sothys-basic',
+        name: 'Sothys Basic Facial',
         category: 'skin',
-        description: 'Royal indulgence infusing pure 24-carat gold leaf and collagen stimulating serums to stimulate micro-circulation and firm skin contours.',
-        duration: '90 mins',
-        price: 'LKR 18,500',
-        popular: true,
-        features: ['Pure 24K gold foil sheets', 'Lymphatic face & neck sculpting', 'Immediate luminous glow']
-      },
-      {
-        id: 'skin-3',
-        name: 'Pure Balance Deep Cleansing & Clarifying',
-        category: 'skin',
-        description: 'Targeted clarifying treatment for congested, oily, and breakout-prone skin. Eliminates blackheads, balances sebum, and minimizes pores.',
+        description: 'Complete dermatological facial with European lymph drainage facial massage and customized nutrient mask.',
         duration: '60 mins',
-        price: 'LKR 9,500',
-        features: ['Ozone steam & painless extraction', 'High-frequency antibacterial therapy', 'Soothing tea-tree alginate mask']
+        popular: true,
+        features: [
+          'Sothys Paris skincare',
+          'Relaxing acupressure facial massage',
+          'Customized soothing mask'
+        ]
       },
       {
-        id: 'skin-4',
-        name: 'Illuminating Vitamin C Brightening Therapy',
+        id: 'skin-sothys-ctox',
+        name: 'Sothys C Tox Treatment',
         category: 'skin',
-        description: 'Potent ascorbic acid brightening concentrate addressing sun spots, tropical hyperpigmentation, and uneven tone.',
+        description: 'Intense anti-pollution and oxygenating facial flushing environmental toxins and restoring radiant vitality.',
         duration: '75 mins',
-        price: 'LKR 12,800',
-        features: ['Triple enzyme exfoliation', 'Targeted dark spot therapy', 'Instantly radiant complexion']
+        features: [
+          'Anti-pollution peptide complex',
+          'Cellular oxygen booster',
+          'Illuminating glow finish'
+        ]
       },
       {
-        id: 'skin-5',
-        name: 'Anti-Ageing Collagen Peptide Lifting Facial',
+        id: 'skin-sothys-correcting',
+        name: 'Sothys Correcting Line (Pimple & Acne Care)',
         category: 'skin',
-        description: 'Non-invasive contouring treatment stimulating cellular turnover and elasticity with rich bioactive peptides and acupressure massage.',
-        duration: '90 mins',
-        price: 'LKR 16,000',
-        features: ['Firming neck & decollete care', 'Bio-cellulose collagen mask', 'Reduces fine lines & fatigue']
+        description: 'Specialized clinical treatment purifying congested pores, regulating excess sebum, and treating active blemishes.',
+        duration: '75 mins',
+        features: [
+          'Salicylic acid & tea tree extracts',
+          'Pore decongestion',
+          'Anti-inflammatory calamine finish'
+        ]
       },
       {
-        id: 'skin-6',
-        name: 'Luxe Eyelash Extensions & Tint',
+        id: 'skin-sothys-youth',
+        name: 'Sothys Youth Treatment (Lifting & Contouring)',
         category: 'skin',
-        description: 'Feather-light individual lash extensions tailored in classic, hybrid, or Russian volume styles for captivating eyes.',
+        description: 'Multi-zone sculpting anti-aging protocol firming cheek contours, smoothing wrinkles, and tightening facial silhouette.',
         duration: '90 mins',
-        price: 'From LKR 11,000',
-        features: ['Weightless Korean faux-mink fibers', 'Custom curl & length mapping', 'Hypoallergenic adhesive']
+        popular: true,
+        features: [
+          'Patented saffron & sophora tri-complex',
+          'Toning manual acupressure',
+          'Firms jawline and cheek contours'
+        ]
+      },
+      {
+        id: 'skin-sothys-eye',
+        name: 'Sothys Eye Treatment',
+        category: 'skin',
+        description: 'Targeted cooling and lymphatic treatment reducing dark circles, under-eye puffiness, and fine crow’s feet wrinkles.',
+        duration: '45 mins',
+        features: [
+          'Dedicated peri-orbital eye contour care',
+          'Decongesting porcelain spoon massage',
+          'Smoothing firming eye patch'
+        ]
+      },
+      {
+        id: 'skin-sothys-seasonal',
+        name: 'Sothys Seasonal Treatment',
+        category: 'skin',
+        description: 'Cocktail of seasonal fruit vitamins and antioxidants replenishing essential trace minerals and restoring radiance.',
+        duration: '75 mins',
+        features: [
+          'Seasonal botanical antioxidant extracts',
+          'Revives tired dull skin',
+          'Immediate luminous glow'
+        ]
+      },
+      {
+        id: 'skin-sothys-detox',
+        name: 'Sothys Detox Energising Treatment',
+        category: 'skin',
+        description: 'Intense Siberian ginseng energizing ritual recharging exhausted cells to protect against aging and fatigue.',
+        duration: '75 mins',
+        features: [
+          'Organic Siberian ginseng extract',
+          'Deep cellular energizer',
+          'Recharges fatigued complexion'
+        ]
+      },
+      {
+        id: 'skin-sothys-hydrating',
+        name: 'Sothys Hydrating Treatment',
+        category: 'skin',
+        description: 'Multi-layer hyaluronic acid infusion quenching dehydrated skin and restoring epidermal moisture barrier elasticity.',
+        duration: '75 mins',
+        popular: true,
+        features: [
+          'Boletus 1055 mushroom extract & triple hyaluronic acid',
+          'Deep moisture reservoir replenishment',
+          'Plump, dewy finish'
+        ]
+      },
+      {
+        id: 'skin-sothys-arbutin',
+        name: 'Sothys Arbutin Brightening Treatment',
+        category: 'skin',
+        description: 'Advanced pigmentation-correcting facial diminishing sun spots, post-acne marks, and uneven skin tone.',
+        duration: '75 mins',
+        features: [
+          'Pure arbutin lightening complex',
+          'Fades hyperpigmentation & sun damage',
+          'Uniform crystal radiance'
+        ]
+      },
+      {
+        id: 'skin-facial-addons',
+        name: 'Facial Add-Ons & Ampoules (Sothys)',
+        category: 'skin',
+        description: 'Targeted clinical booster ampoules and electrotherapy add-ons to enhance your facial treatment results.',
+        duration: '15 mins',
+        features: [
+          'Ampoules (Add to Facial) (Sothys)',
+          'Whitening Vit C Ampoule (Add to Facial) (Sothys)',
+          'Radiant Ampoule (Add to Facial) (Sothys)',
+          'Refirming Ampoule (Add to Facial) (Sothys)',
+          'High Frequency Only'
+        ]
+      },
+      {
+        id: 'skin-jovees-mizu',
+        name: 'Jovees & Mizu Facials',
+        category: 'skin',
+        description: 'Herbal botanical treatments and hydration clean-ups for gentle, natural radiance.',
+        duration: '60 mins',
+        features: [
+          'Jovees Gold Facial (24K Gold)',
+          'Jovees Clean Up & Jovees Facial',
+          'Mizu Clean Up & Mizu Facial',
+          'Natural herbal and botanical extracts'
+        ]
+      },
+      {
+        id: 'skin-advanced',
+        name: 'Advanced Skin Treatments (DX, Hydra Facial, Peels & Dermaplaning)',
+        category: 'skin',
+        description: 'Clinical dermal treatments combining mechanical exfoliation, deep hydra infusion, and chemical peels.',
+        duration: '45 - 75 mins',
+        popular: true,
+        features: [
+          'DX Facial',
+          'Hydra Facial deep pore infusion',
+          'Peel Treatment skin resurfacing',
+          'Derma Plan',
+          'Derma Plan (with Facial)'
+        ]
+      },
+      {
+        id: 'skin-brows-lashes',
+        name: 'Brows & Lashes (Lamination & Microblading)',
+        category: 'skin',
+        description: 'Semi-permanent brow styling and micro-pigmentation creating full, symmetrical, and beautifully defined arches.',
+        duration: '60 - 120 mins',
+        popular: true,
+        features: [
+          'Eyebrow Lamination for fluffy, structured arches',
+          'Microblading semi-permanent hair stroke artistry',
+          'Long-lasting natural definition'
+        ]
       }
     ]
   },
   {
     id: 'nails',
-    title: 'The Luxury Nail Bar',
-    subtitle: 'Flawless Manicures, Haute Nail Art & Spa Pedicures',
-    description: 'Step into an oasis of serene pampering. Our nail technicians utilize sterile medical-grade autoclave sterilization, luxury organic scrubs, and premium long-wear lacquers.',
+    title: 'The Nail Bar',
+    subtitle: 'Manicures, Pedicures, Gelish & Hand/Foot Spa Rituals',
+    description: 'Immerse your hands and feet in our dedicated Nail Bar lounges with autoclave surgical sterilization, paraffin wax, and French gel finishes.',
     image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80',
     items: [
       {
-        id: 'nail-1',
-        name: 'Royal Champagne Spa Pedicure',
+        id: 'nails-manicure',
+        name: 'Manicure Collection',
         category: 'nails',
-        description: 'Aromatherapy whirlpool soak with Himalayan salts, organic sugar cane exfoliation, callus smoothing, warm paraffin mask, foot reflexology massage, and polish.',
-        duration: '75 mins',
-        price: 'LKR 8,500',
+        description: 'Aromatherapy hand bath, precise nail shaping, cuticle nourishment, and flawless polish finish.',
+        duration: '45 - 60 mins',
         popular: true,
-        features: ['Warm botanical mask', 'Extended 20-min pressure point massage', 'Cuticle nourishment']
+        features: [
+          'Manicure without Colour',
+          'Manicure with Colour',
+          'Gel Manicure (Chip-free LED cure)',
+          'Gel Manicure French Tip'
+        ]
       },
       {
-        id: 'nail-2',
-        name: 'Gelish Long-Wear Gel Manicure',
+        id: 'nails-pedicure',
+        name: 'Pedicure Collection',
         category: 'nails',
-        description: 'Flawless European cuticle dry-manicure, precise shaping, base conditioning, and high-shine LED gel lacquer lasting chip-free for up to 3 weeks.',
-        duration: '60 mins',
-        price: 'LKR 6,200',
+        description: 'Relaxing whirlpool foot soak, callus buffing, dead skin exfoliation, and relaxing foot and calf massage.',
+        duration: '60 - 75 mins',
         popular: true,
-        features: ['Over 150 designer shades', 'Instant dry LED cure', 'Mirror-finish shine']
+        features: [
+          'Pedicure without Colour',
+          'Pedicure with Colour',
+          'Normal Pedicure',
+          'Spa Pedicure (Deep scrub & masque)',
+          'Gel Pedicure & Gel Pedicure French Tip'
+        ]
       },
       {
-        id: 'nail-3',
-        name: 'Custom Sculpted Acrylic / Hard Gel Extensions',
+        id: 'nails-colour-care',
+        name: 'Nail Colour & Care Services',
         category: 'nails',
-        description: 'Sculpted length and strength crafted with premium lightweight acrylic or crystal hard gel, tailored to almond, coffin, stiletto, or square silhouettes.',
-        duration: '105 mins',
-        price: 'From LKR 12,000',
-        features: ['Seamless natural cuticle blending', 'Ultra-durable apex structure', 'Includes one single-color gel polish']
+        description: 'Express nail file and polish changes, kids nail care, and gentle product removals.',
+        duration: '20 - 45 mins',
+        features: [
+          'Cut & File Both Hands / Both Feet',
+          'Colour Change Hands / Feet',
+          'Kids Colour Change Hands / Feet',
+          'Gel Colour Change without Manicure / Pedicure',
+          'Gel Colour Change French Tips',
+          'Removal Jelish, Removal Acrylic & Removal Gel Polish'
+        ]
       },
       {
-        id: 'nail-4',
-        name: 'Haute Editorial Nail Art & Chrome Glaze',
+        id: 'nails-addons',
+        name: 'Hand & Foot Spa Add-Ons',
         category: 'nails',
-        description: 'Hand-painted floral motifs, glazed donut chrome, French ombré, negative space geometric art, or Swarovski crystal embellishments.',
-        duration: '30 mins',
-        price: 'From LKR 2,500',
-        features: ['Micro-brush hand painted', 'Trendsetting runway designs', 'Long-lasting seal']
-      },
-      {
-        id: 'nail-5',
-        name: 'Classic French Manicure & Pedicure Duo',
-        category: 'nails',
-        description: 'Timeless sheer pink base with pristine crisp white smile lines, nail cuticle bath, gentle scrub, and relaxing hand and calf massage.',
-        duration: '90 mins',
-        price: 'LKR 11,500',
-        features: ['Crisp hand-painted French tips', 'Deep hydration lotion', 'Perfect for brides and everyday elegance']
-      },
-      {
-        id: 'nail-6',
-        name: 'Foot Reflexology & Acupressure Ritual',
-        category: 'nails',
-        description: 'Holistic eastern reflexology stimulating meridian points on the feet and lower calves to release stress, relieve fatigue, and improve circulation.',
-        duration: '45 mins',
-        price: 'LKR 5,500',
-        features: ['Warm herbal compress', 'Cooling peppermint oil balm', 'Deeply restorative']
-      }
-    ]
-  },
-  {
-    id: 'makeup',
-    title: 'Bridal Artistry & Event Glamour',
-    subtitle: 'Signature Saree Draping, Red-Carpet Glam & Bespoke Bridal Suites',
-    description: 'Renowned as Sri Lanka’s ultimate bridal authority for over 30 years. From traditional Kandyan Osariya and Western bridal veils to contemporary evening reception glam, we ensure you radiate confidence.',
-    image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80',
-    items: [
-      {
-        id: 'makeup-1',
-        name: 'The Signature Bridal Glamour Experience',
-        category: 'makeup',
-        description: 'Comprehensive bridal dressing package including pre-wedding trial, HD luxury makeup, elaborate bridal hair sculpting, veil and jewel pinning, and final touch-ups.',
-        duration: '180 mins',
-        price: 'From LKR 55,000',
+        description: 'Luxurious therapeutic add-ons to pamper tired limbs and deeply hydrate dry skin.',
+        duration: '20 - 40 mins',
         popular: true,
-        features: ['Includes bridal trial session', 'Luxury cosmetics (MAC, Charlotte Tilbury, Dior)', 'VIP bridal private suite access']
-      },
-      {
-        id: 'makeup-2',
-        name: 'Traditional Kandyan & Indian Saree Draping',
-        category: 'makeup',
-        description: 'Flawless pleating and artisanal draping of Kandyan Osariya, Gujarati, Bengali, or Modern Mermaid sarees with immaculate symmetry and secure pin placement.',
-        duration: '45 mins',
-        price: 'LKR 5,000',
-        popular: true,
-        features: ['Ironing & steam preparation', 'Perfect pleat structuring', 'Jewellery placement & support']
-      },
-      {
-        id: 'makeup-3',
-        name: 'Red Carpet & Cocktail Event Makeup',
-        category: 'makeup',
-        description: 'Flawless airbrushed base, smokey or bronze eyes, sculpted cheekbones, individual flutter lashes, and transfer-proof lip artistry.',
-        duration: '75 mins',
-        price: 'LKR 14,000',
-        popular: true,
-        features: ['Skin prep & primer glaze', 'Mink/silk faux lashes included', 'All-night smudge-proof hold']
-      },
-      {
-        id: 'makeup-4',
-        name: 'Full Dressing (Hair, Makeup & Saree/Outfit)',
-        category: 'makeup',
-        description: 'Complete beauty makeover for wedding guests, mothers of the bride/groom, bridesmaids, and gala attendees.',
-        duration: '120 mins',
-        price: 'LKR 21,500',
-        features: ['Coordinated hair & makeup theme', 'Complete outfit/saree dressing', 'Complimentary refreshment']
-      },
-      {
-        id: 'makeup-5',
-        name: 'Editorial & Fashion Photography Glam',
-        category: 'makeup',
-        description: 'High-definition camera-ready styling calibrated for 4K video, studio flash, and magazine cover shoots.',
-        duration: '90 mins',
-        price: 'LKR 18,000',
-        features: ['Matte & dewy hybrid finish', 'Colour theory harmony', 'Designed for studio and outdoor lighting']
-      }
-    ]
-  },
-  {
-    id: 'body',
-    title: 'Body Wellness & Holistic Spa',
-    subtitle: 'Nourishing Scrubs, Therapeutic Massages & Thermal Steam',
-    description: 'Surrender to the soothing scents of Ceylon lemongrass, virgin coconut, and sandalwood. Our certified spa therapists combine ancient holistic wellness with modern body rejuvenation.',
-    image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80',
-    items: [
-      {
-        id: 'body-1',
-        name: 'Aromatherapy Full Body Relaxation Massage',
-        category: 'body',
-        description: 'Gentle yet deeply therapeutic Swedish and Balinese strokes using warm organic Ceylon essential oils to melt away tension and calm the nervous system.',
-        duration: '75 mins',
-        price: 'LKR 11,500',
-        popular: true,
-        features: ['Custom essential oil blend selection', 'Warm towel compress finish', 'Relieves physical and mental stress']
-      },
-      {
-        id: 'body-2',
-        name: 'Ceylon Coffee & Cinnamon Rejuvenating Scrub',
-        category: 'body',
-        description: 'Vigorous full-body exfoliation stimulating blood circulation, flushing water retention, and leaving skin silky smooth and radiant.',
-        duration: '60 mins',
-        price: 'LKR 9,500',
-        features: ['Organic ground Ceylon Arabica coffee', 'Warm botanical shower rinse', 'Rich shea butter body glaze']
-      },
-      {
-        id: 'body-3',
-        name: 'Herbal Detox Body Wrap & Steam Therapy',
-        category: 'body',
-        description: 'Therapeutic marine clay and indigenous Ayurvedic herbs wrapped around the body, followed by a detoxifying private steam session.',
-        duration: '90 mins',
-        price: 'LKR 15,000',
-        features: ['Draws out deep toxins', 'Intense cellular moisture boost', 'Leaves body refreshed and energized']
-      },
-      {
-        id: 'body-4',
-        name: 'Deep Tissue Muscle Relief Back Treatment',
-        category: 'body',
-        description: 'Focused pressure targeting knotting, chronic tension, and stiffness across the upper back, shoulders, neck, and lower spine.',
-        duration: '45 mins',
-        price: 'LKR 6,800',
-        features: ['Hot stone thermal therapy', 'Therapeutic herbal balms', 'Instant posture relief']
+        features: [
+          'Arms or Legs Scrub',
+          'Arms or Legs Pack',
+          'Targeted Foot Massage & Shoulder Massage',
+          'Paraffin Wax Full Arms & Legs (Each)',
+          'Paraffin Wax Half Arms & Legs (Each)'
+        ]
       }
     ]
   },
   {
     id: 'waxing',
-    title: 'Waxing & Precision Threading',
-    subtitle: 'Gentle, Hygienic Hair Removal by Certified Estheticians',
-    description: 'We prioritize the utmost hygiene and skin comfort. Utilizing disposable spatulas, premium zinc oxide and chocolate waxes, and organic anti-bacterial threading threads.',
+    title: 'Waxing, Threading & Skin Bleaching',
+    subtitle: 'Hygienic Full Body Waxing, Precision Threading & Gentle Bleaching',
+    description: 'Strict salon hygiene protocols with strictly no double-dipping, single-use spatulas, soothing pre-wax oils, and delicate chamomile strip waxes.',
     image: 'https://images.unsplash.com/photo-1512290900672-1f0233329f78?auto=format&fit=crop&w=1200&q=80',
     items: [
       {
-        id: 'wax-1',
-        name: 'Artisanal Eyebrow Threading & Shaping',
+        id: 'waxing-threading',
+        name: 'Precision Facial Threading',
         category: 'waxing',
-        description: 'Ancient precision technique shaping clean, sharp arch contours complementing your facial structure with minimal irritation.',
-        duration: '15 mins',
-        price: 'LKR 900',
+        description: 'Traditional antibacterial cotton thread technique shaping sharp, balanced arches and removing facial fuzz.',
+        duration: '15 - 35 mins',
         popular: true,
-        features: ['Consultation on eyebrow shape', 'Organic cotton thread', 'Soothing aloe vera gel finish']
+        features: [
+          'Threading Eyebrows & Middle of the Eyebrows',
+          'Threading Eyebrows with Tint',
+          'Threading Upper Lip & Chin',
+          'Threading Full Face'
+        ]
       },
       {
-        id: 'wax-2',
-        name: 'Full Face Threading Ritual',
+        id: 'waxing-facial-areas',
+        name: 'Facial & Targeted Waxing',
         category: 'waxing',
-        description: 'Comprehensive threading removing fine peach fuzz from forehead, upper lip, chin, cheeks, and neck for baby-smooth makeup application.',
-        duration: '35 mins',
-        price: 'LKR 2,400',
-        features: ['Removes dead surface cells', 'Allows skincare to absorb 3x deeper', 'Cooling rosewater compress']
+        description: 'Gentle low-temperature wax removing fine hair across facial and delicate zones.',
+        duration: '15 - 30 mins',
+        features: [
+          'Waxing Full Face & Side Burns',
+          'Waxing Underarms',
+          'Waxing Upper Lip, Lower Lip & Chin',
+          'Waxing Eyebrows & Fingers',
+          'Waxing Ear & Nose'
+        ]
       },
       {
-        id: 'wax-3',
-        name: 'Full Body Luxury Chocolate Waxing',
+        id: 'waxing-strip-body',
+        name: 'Strip Waxing (Body & Intimate)',
         category: 'waxing',
-        description: 'Full legs, full arms, underarms, back, and stomach waxing using skin-calming chocolate strip and hard waxes.',
-        duration: '90 mins',
-        price: 'LKR 16,500',
+        description: 'Silky smooth full body and targeted waxing leaving limbs radiant for up to 4 weeks.',
+        duration: '30 - 90 mins',
         popular: true,
-        features: ['No double-dipping hygiene policy', 'Formulated for delicate sensitive skin', 'Post-wax soothing oil massage']
+        features: [
+          'Strip Wax Full Legs & Half Legs',
+          'Strip Wax Full Arms & Half Arms',
+          'Strip Wax Stomach, Full Back, Full Front & Back (Buttocks)',
+          'Strip Wax Bikini Line & Strip Wax Brazilian',
+          'Strip Wax Beach Body (Legs, Arms, Underarms, Bikini Line)',
+          'Strip Wax Full Body & Full Body + Brazilian'
+        ]
       },
       {
-        id: 'wax-4',
-        name: 'Full Legs & Arms Satin Waxing',
+        id: 'waxing-bleaching',
+        name: 'Skin Bleaching (Face & Body)',
         category: 'waxing',
-        description: 'Silky smooth arms and legs hair removal leaving limbs luminous and soft for up to 4 weeks.',
-        duration: '60 mins',
-        price: 'LKR 8,500',
-        features: ['Quick, gentle application', 'Ingrown prevention serum', 'Long-lasting silky feel']
+        description: 'Gentle herbal bleaching lightening fine dark facial and body hair for a uniform, luminous complexion.',
+        duration: '20 - 45 mins',
+        features: [
+          'Bleach Full Face',
+          'Bleach Full Arms & Full Legs',
+          'Bleach Full Back & Full Front',
+          'Bleach Stomach & Bleach Underarm'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'body',
+    title: 'Spa Massages & Body Rituals',
+    subtitle: 'Therapeutic Full Body Massages, Steam, Scrubs & Royal Day Spa',
+    description: 'Unwind with Swedish, Balinese, and acupressure strokes, hydrothermal steam suites, organic Ceylon scrubs, and day spa retreats.',
+    image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80',
+    items: [
+      {
+        id: 'body-massages',
+        name: 'Therapeutic Spa Massages',
+        category: 'body',
+        description: 'Expert strokes using warm aromatic botanical oils to melt deep muscle knots and soothe mental stress.',
+        duration: '45 - 90 mins',
+        popular: true,
+        features: [
+          'Full Body Massage',
+          'Back Massage (Targeted spinal & shoulder tension)',
+          'Head, Neck & Shoulder Massage',
+          'Foot Reflexology (Acupressure meridian massage)'
+        ]
       },
       {
-        id: 'wax-5',
-        name: 'Underarms & Bikini Line Waxing',
-        category: 'waxing',
-        description: 'Hygienic hot film wax formulated specifically for intimate and sensitive zones with maximum comfort.',
-        duration: '30 mins',
-        price: 'LKR 4,200',
-        features: ['Peel-off elastic hard wax', 'Minimal redness or irritation', 'Strict clinical sanitation']
+        id: 'body-rituals-steam',
+        name: 'Body Rituals & Steam Experiences',
+        category: 'body',
+        description: 'Private hydrothermal steam sessions, organic exfoliation scrubs, botanical body packs, and complete wellness rituals.',
+        duration: '15 - 120 mins',
+        popular: true,
+        features: [
+          'Steam Only (15 mins)',
+          'Body Steam & Scrub',
+          'Body Steam, Scrub & Pack (Normal)',
+          'Body Steam, Scrub & Pack (Sothys Paris)',
+          'Body Steam, Scrub, Pack & Massage'
+        ]
+      },
+      {
+        id: 'body-day-in-spa',
+        name: 'Signature "Day in the Spa" Experience',
+        category: 'body',
+        description: 'The ultimate royal beauty retreat combining body rituals, facial care, nail grooming, and complimentary blowdry.',
+        duration: '240 mins',
+        popular: true,
+        features: [
+          'Body Scrub & Full Body Massage',
+          'Body Pack & Herbal Steam Room',
+          'Sothys Paris Facial included',
+          'Manicure & Pedicure included',
+          'Complimentary styled blowdry finish'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'makeup',
+    title: 'Makeup, Saree Draping & Dressings',
+    subtitle: 'Event Makeup, Saree Pleating, Hair Sets & Family Dressing',
+    description: 'Expert event and occasion makeup, immaculate Kandyan and Indian saree draping, lash extensions, and family event grooming.',
+    image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80',
+    items: [
+      {
+        id: 'makeup-event',
+        name: 'Event Makeup & Dressing',
+        category: 'makeup',
+        description: 'Professional makeup for galas, evening functions, parties, and weddings tailored to your features and lighting.',
+        duration: '45 - 90 mins',
+        popular: true,
+        features: [
+          'Make Up application',
+          'Eye Make Up & Eye Lashes application',
+          'Full Dressing service',
+          'Long-wear camera-ready finish'
+        ]
+      },
+      {
+        id: 'makeup-saree-hair',
+        name: 'Saree Draping & Blow Dry',
+        category: 'makeup',
+        description: 'Crisp, symmetrical pleating and secure pin placement for Kandyan Osariya, Indian silk sarees, and styled blow dry.',
+        duration: '30 - 45 mins',
+        popular: true,
+        features: [
+          'Saree Drape (Kandyan Osariya & Indian pleating)',
+          'Blow Dry styled finish',
+          'Secure all-day pin placement'
+        ]
+      },
+      {
+        id: 'makeup-gents-kids',
+        name: 'Gents & Kids Grooming',
+        category: 'makeup',
+        description: 'Camera-ready light makeup and styling for groomsmen, fathers, and children for family wedding celebrations.',
+        duration: '20 - 30 mins',
+        features: [
+          'Gents Make Up (Matte shine-free complexion)',
+          'Gents Hair Set',
+          'Kids Make Up for celebrations'
+        ]
       }
     ]
   }

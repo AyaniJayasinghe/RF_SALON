@@ -9,6 +9,7 @@ export interface ServiceItem {
   price?: string;
   popular?: boolean;
   features?: string[];
+  subCategory?: string;
 }
 
 export interface ServiceCategory {
@@ -36,6 +37,7 @@ export interface SalonLocation {
   features: string[];
   image: string;
   isFlagship?: boolean;
+  category?: 'salon' | 'total-care' | 'academy' | 'office';
 }
 
 export interface OfferItem {
@@ -56,11 +58,13 @@ export interface TestimonialItem {
   id: string;
   clientName: string;
   location: string;
+  branchId?: string;
   service: string;
   comment: string;
   rating: number;
   date: string;
   avatar?: string;
+  googleReviewUrl?: string;
 }
 
 export interface GalleryItem {
@@ -68,7 +72,7 @@ export interface GalleryItem {
   title: string;
   category: 'hair' | 'makeup' | 'nails' | 'beauty' | 'salon' | 'events';
   image: string;
-  description: string;
+  description?: string;
   tags?: string[];
 }
 
