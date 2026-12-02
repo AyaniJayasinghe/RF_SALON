@@ -104,16 +104,28 @@ export default {
           ecru: '#E7E2D5',
         }
       },
+      // 2026 brand typography system.
+      //   heading   → Gotham (bold/regular)
+      //   sans/body → Work Sans
+      //   editorial → Playfair Display (accents only)
+      //   script    → Alex Brush (signature only)
+      // Legacy alias keys are kept so old markup keeps resolving to the
+      // correct brand family instead of introducing another font.
       fontFamily: {
-        futura: ['"Futura"', 'sans-serif'],
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['"Gotham"', '"Work Sans"', 'Montserrat', 'Inter', 'sans-serif'],
-        gotham: ['"Gotham"', '"Work Sans"', 'Montserrat', 'sans-serif'],
+        heading: ['"Gotham"', '"Jost"', '"Futura"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        serif: ['"Gotham"', '"Jost"', '"Futura"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        gotham: ['"Gotham"', '"Jost"', '"Futura"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        futura: ['"Gotham"', '"Jost"', 'sans-serif'],
+        sans: ['"Work Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
         work: ['"Work Sans"', 'sans-serif'],
-        playfair: ['"Playfair Display"', 'Georgia', 'serif'],
+        mono: ['"Work Sans"', 'sans-serif'],
+        proxima: ['"Work Sans"', 'sans-serif'],
+        editorial: ['"Playfair Display"', 'Georgia', 'Times New Roman', 'serif'],
+        display: ['"Playfair Display"', 'Georgia', 'Times New Roman', 'serif'],
+        playfair: ['"Playfair Display"', 'Georgia', 'Times New Roman', 'serif'],
         script: ['"Alex Brush"', 'cursive'],
         alex: ['"Alex Brush"', 'cursive'],
-        mono: ['"Work Sans"', 'monospace'],
+        signature: ['"Alex Brush"', 'cursive'],
       },
       boxShadow: {
         'luxury': '0 20px 40px -15px rgba(88, 23, 31, 0.1), 0 0 1px 1px rgba(88, 23, 31, 0.05)',

@@ -90,7 +90,7 @@ export const DressingPage: React.FC<DressingPageProps> = ({ onOpenBooking, onNav
             <Crown className="w-3.5 h-3.5 text-white/90 flex-shrink-0" />
             <span>Sri Lanka’s Defining Bridal Authority For Over 30 Years</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal leading-tight text-white mb-4 sm:mb-6 break-words">
+          <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl leading-tight text-white mb-4 sm:mb-6 break-words">
             Bridal Dressing & Saree Artistry
           </h1>
           <p className="text-xs sm:text-base md:text-lg text-white/80 font-light max-w-2xl mx-auto leading-relaxed px-2">
@@ -118,7 +118,7 @@ export const DressingPage: React.FC<DressingPageProps> = ({ onOpenBooking, onNav
                 className={`px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm uppercase tracking-wider font-semibold transition-all whitespace-nowrap ${
                   activeBridalTab === trad.id
                     ? 'bg-[#0D0D0D] text-white border border-black shadow-sm'
-                    : 'bg-neutral-100 text-charcoal/70 hover:bg-neutral-200 hover:text-black border border-neutral-300'
+                    : 'bg-neutral-100 text-black hover:bg-neutral-200 hover:text-black border border-neutral-300'
                 }`}
               >
                 {trad.title}
@@ -136,20 +136,20 @@ export const DressingPage: React.FC<DressingPageProps> = ({ onOpenBooking, onNav
               />
             </div>
             <div className="lg:col-span-6 space-y-4">
-              <span className="text-xs uppercase tracking-[0.2em] text-charcoal font-semibold">
+              <span className="text-xs uppercase tracking-[0.2em] text-black font-semibold">
                 {currentTradition.subtitle}
               </span>
-              <h2 className="font-serif text-2xl sm:text-4xl text-charcoal font-normal leading-tight">
+              <h2 className="font-heading text-2xl sm:text-4xl text-black leading-tight">
                 {currentTradition.title}
               </h2>
-              <p className="text-charcoal/80 text-xs sm:text-base leading-relaxed">
+              <p className="text-black text-xs sm:text-base leading-relaxed">
                 {currentTradition.description}
               </p>
 
               <div className="space-y-2 py-2">
                 {currentTradition.highlights.map((h, i) => (
-                  <div key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-charcoal/80">
-                    <Check className="w-4 h-4 text-charcoal flex-shrink-0" />
+                  <div key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-black">
+                    <Check className="w-4 h-4 text-black flex-shrink-0" />
                     <span>{h}</span>
                   </div>
                 ))}
@@ -164,7 +164,7 @@ export const DressingPage: React.FC<DressingPageProps> = ({ onOpenBooking, onNav
                 </button>
                 <button
                   onClick={() => onNavigate('contact')}
-                  className="px-6 py-3.5 rounded-full bg-white hover:bg-neutral-100 text-charcoal border border-neutral-300 font-medium text-xs uppercase tracking-wider transition-colors active:scale-95 text-center"
+                  className="px-6 py-3.5 rounded-full bg-white hover:bg-neutral-100 text-black border border-neutral-300 font-medium text-xs uppercase tracking-wider transition-colors active:scale-95 text-center"
                 >
                   Contact Bridal Concierge
                 </button>
@@ -193,19 +193,19 @@ export const DressingPage: React.FC<DressingPageProps> = ({ onOpenBooking, onNav
               >
                 <div>
                   <div className="flex justify-between items-start gap-3 mb-2">
-                    <h3 className="font-serif text-xl sm:text-2xl text-charcoal font-medium leading-snug">
+                    <h3 className="font-heading text-xl sm:text-2xl text-black leading-snug">
                       {service.name}
                     </h3>
                   </div>
-                  <p className="text-xs text-charcoal/60 mb-2.5">{service.duration}</p>
-                  <p className="text-xs sm:text-sm text-charcoal/70 leading-relaxed mb-4">
+                  <p className="text-xs text-black mb-2.5">{service.duration}</p>
+                  <p className="text-xs sm:text-sm text-black leading-relaxed mb-4">
                     {service.description}
                   </p>
                   {service.features && (
                     <div className="space-y-1.5 mb-5 sm:mb-6 pt-2 border-t border-black/10">
                       {service.features.map((f, i) => (
-                        <div key={i} className="flex items-center gap-2 text-xs text-charcoal/80">
-                          <Check className="w-3.5 h-3.5 text-charcoal flex-shrink-0" />
+                        <div key={i} className="flex items-center gap-2 text-xs text-black">
+                          <Check className="w-3.5 h-3.5 text-black flex-shrink-0" />
                           <span>{f}</span>
                         </div>
                       ))}

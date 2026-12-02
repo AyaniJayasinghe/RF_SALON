@@ -84,7 +84,7 @@ export const locationsData: SalonLocation[] = [
     coordinates: { lat: 6.8998, lng: 79.9234 },
     category: 'total-care',
     features: ['Sauna & Steam Bath', 'Full Body Wraps & Scrubs', 'Hydrotherapy & Massage', 'Spa Manicure & Pedicure'],
-    image: 'https://images.unsplash.com/photo-1512290900672-1f0233329f78?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'mount-lavinia',

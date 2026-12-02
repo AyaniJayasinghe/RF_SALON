@@ -2,78 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Favicons: official Ramani Fernando Salons monogram -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Primary SEO Meta Tags -->
-    <title>Ramani Fernando Salons | Sri Lanka's Premier Hair & Beauty Icon</title>
-    <meta name="title" content="Ramani Fernando Salons | Sri Lanka's Premier Hair & Beauty Icon" />
-    <meta name="description" content="For over 30 years, the name Ramani Fernando is synonymous with hair and beauty in the South Asian region. 15+ salon locations, Total Care Spas, Sunsilk Academy, and bridal artistry." />
-    <meta name="keywords" content="Ramani Fernando Salons, Hair Salon Sri Lanka, Beauty Salon Sri Lanka, Ladies Hair Salon Colombo, Bridal Dressing Sri Lanka, Total Care Day Spa, Colombo Fashion Week, Sothys Facials, Keune Hair Colour" />
-    <meta name="author" content="Ramani Fernando Salons" />
-    <meta name="robots" content="index, follow" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ramanifernando.com/" />
-    <meta property="og:title" content="Ramani Fernando Salons | Sri Lanka's Premier Hair & Beauty Icon" />
-    <meta property="og:description" content="For over 30 years, synonymous with hair and beauty in South Asia. 15+ boutique locations, Total Care Spas, Sunsilk Academy, and bridal artistry." />
-    <meta property="og:image" content="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" />
+    <!--
+      Per-page title, description, canonical, Open Graph and schema.org JSON-LD.
+      Replaced with route-specific tags when the site is prerendered at build
+      time (scripts/prerender.mjs) and updated on client-side navigation.
+    -->
+    <!--seo-head-->
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="Ramani Fernando Salons | Sri Lanka's Premier Hair & Beauty Icon" />
-    <meta property="twitter:description" content="For over 30 years, synonymous with hair and beauty in South Asia. 15+ salon locations across Sri Lanka." />
-    <meta property="twitter:image" content="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" />
-
-    <!-- Google Fonts: Playfair Display, Work Sans, Alex Brush & Montserrat (Gotham Web Fallback) -->
+    <!-- Google Fonts: Playfair Display, Work Sans, Alex Brush (brand typography system) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,900&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
-
-    <!-- Schema.org JSON-LD Structured Data for Local Business / BeautySalon -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BeautySalon",
-      "name": "Ramani Fernando Salons",
-      "alternateName": "AURA by Ramani Fernando",
-      "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
-      "telephone": "+94112582176",
-      "email": "info@ramanifernando.com",
-      "url": "https://ramanifernando.com",
-      "priceRange": "$$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "32 Elibank Road",
-        "addressLocality": "Colombo 05",
-        "addressRegion": "Western Province",
-        "postalCode": "00500",
-        "addressCountry": "LK"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 6.8874,
-        "longitude": 79.8643
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "09:00",
-          "closes": "19:00"
-        }
-      ],
-      "sameAs": [
-        "https://www.facebook.com/loveramanifernando/",
-        "https://www.instagram.com/ramanifernando.salons/"
-      ],
-      "servesCuisine": "Hairdressing, Bridal Makeup, Skin Treatments, Nail Spa, Wellness"
-    }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,900&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
   </head>
   <body class="bg-[#F5EFE3] text-[#343333] font-sans antialiased selection:bg-[#58171F] selection:text-white">
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

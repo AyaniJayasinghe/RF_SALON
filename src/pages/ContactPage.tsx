@@ -1,245 +1,240 @@
-import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, Sparkles } from 'lucide-react';
+import React from 'react';
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Navigation,
+  ArrowUpRight,
+  Instagram,
+  Facebook,
+  Youtube,
+} from 'lucide-react';
 import { MIO_SALON_BOOKING_URL } from '../config/booking';
+import { locationsData } from '../data/locationsData';
+
+const TikTokIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M16.51 3h-2.6v11.16a2.61 2.61 0 1 1-2.24-2.58V9.02a5.27 5.27 0 1 0 4.84 5.24V8.4a6.4 6.4 0 0 0 3.49 1.03V6.83a3.86 3.86 0 0 1-3.49-3.83Z" />
+  </svg>
+);
+
+const socialLinks = [
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/ramanifernando.salons/',
+    Icon: Instagram,
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/loveramanifernando/',
+    Icon: Facebook,
+  },
+  {
+    label: 'TikTok',
+    href: 'https://www.tiktok.com/@ramanifernandosalons',
+    Icon: TikTokIcon,
+  },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@ramanifernandosalons',
+    Icon: Youtube,
+  },
+];
 
 export const ContactPage: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: 'General Inquiry',
-    message: '',
-  });
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitted(true);
-  };
-
   return (
-    <div className="pt-20 sm:pt-24 min-h-screen bg-white overflow-x-hidden">
+    <div className="pt-20 sm:pt-24 min-h-screen bg-white text-black overflow-x-hidden">
 
       {/* Header */}
-      <section className="py-14 sm:py-20 bg-[#0D0D0D] text-white text-center relative overflow-hidden border-b border-white/10">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-white/80 font-semibold block mb-2">
+      <section className="py-14 sm:py-20 bg-black text-white text-center border-b border-neutral-800">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-white/70 font-semibold block mb-2">
             We Are Here to Assist You
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-white mb-3 sm:mb-4 break-words">
-            Contact Us
+          <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl text-white mb-3 sm:mb-4 break-words">
+            Get in Touch
           </h1>
-          <p className="text-white/80 text-xs sm:text-base max-w-2xl mx-auto font-light leading-relaxed px-2">
-            Reach out for bridal inquiries, salon consultations, press collaborations, or academy admissions across Sri Lanka.
+          <p className="text-white/70 text-xs sm:text-base max-w-2xl mx-auto font-light leading-relaxed px-2">
+            Reach our corporate office, contact your nearest branch directly, or book your appointment online.
           </p>
         </div>
       </section>
 
-      {/* Main Grid: Info + Contact Form */}
-      <section className="py-10 sm:py-16 bg-neutral-50/50">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      {/* Main Grid: Office + Directory */}
+      <section className="py-10 sm:py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
 
-            {/* Left: Contact Info Cards */}
+            {/* Left: Central Corporate Office */}
             <div className="lg:col-span-5 space-y-6">
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-black/10 shadow-sm space-y-5 sm:space-y-6">
+              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 shadow-sm space-y-5 sm:space-y-6">
                 <div>
-                  <span className="text-[9px] uppercase tracking-[0.25em] text-neutral-500 font-semibold block mb-1">
+                  <span className="text-[9px] uppercase tracking-[0.25em] text-black font-semibold block mb-1">
                     Central Corporate Office
                   </span>
-                  <h3 className="font-serif text-xl sm:text-2xl text-charcoal">
+                  <h2 className="font-heading text-xl sm:text-2xl text-black">
                     Ramani Fernando Salons Head Office
-                  </h3>
+                  </h2>
                 </div>
 
-                <div className="space-y-3.5 sm:space-y-4 text-xs sm:text-sm text-charcoal/80">
-                  <div className="flex items-start gap-2.5 sm:gap-3">
-                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-700 flex-shrink-0 mt-0.5" />
-                    <span>70-1/14H, 1st Floor, Lucky Plaza, St. Anthony’s Mawatha, Colombo 03, Sri Lanka</span>
+                <div className="space-y-4 text-xs sm:text-sm text-black">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-black flex-shrink-0 mt-0.5" />
+                    <span>
+                      70-1/14H, 1st Floor, Lucky Plaza, St. Anthony’s Mawatha, Colombo 03, Sri Lanka
+                    </span>
                   </div>
 
-                  <div className="flex items-center gap-2.5 sm:gap-3">
-                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-700 flex-shrink-0" />
+                  <div className="flex items-start gap-3">
+                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-black flex-shrink-0 mt-0.5" />
                     <div>
-                      <a href="tel:+94112576065" className="hover:text-black font-medium block">
+                      <a href="tel:+94112576065" className="hover:underline font-medium block">
                         011 257 6065 / 011 257 7362 / 011 257 4141
                       </a>
-                      <span className="text-charcoal/60 text-xs block mt-0.5">
-                        Elibank: 2582176 • Taj: 2446622 • Cinnamon Grand: 2437437 • Hilton: 2544644 • Kandy: 0814933944 • Mt Lavinia: 2718830 • Kohuwala: 2815373
+                      <span className="text-black text-xs block mt-1 leading-relaxed">
+                        Elibank: 2582176 • Taj: 2446622 • Cinnamon Grand: 2437437 • Hilton: 2544644 · Kandy: 0814933944 • Mt Lavinia: 2718830 • Kohuwala: 2815373
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2.5 sm:gap-3">
-                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-500 flex-shrink-0" />
-                    <div>
-                      <a href="mailto:info@ramanifernandosalons.com" className="hover:text-black block font-medium">
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-black flex-shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <a href="mailto:info@ramanifernandosalons.com" className="hover:underline block font-medium">
                         info@ramanifernandosalons.com
                       </a>
-                      <a href="mailto:ramanif@gmail.com" className="text-charcoal/60 hover:text-black text-xs block">
+                      <a href="mailto:ramanif@gmail.com" className="hover:underline text-black text-xs block">
                         ramanif@gmail.com
                       </a>
-                      <a href="mailto:ramanif.academy@gmail.com" className="text-charcoal/60 hover:text-black text-xs block">
+                      <a href="mailto:ramanif.academy@gmail.com" className="hover:underline text-black text-xs block">
                         Academy: ramanif.academy@gmail.com
                       </a>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-2.5 sm:gap-3">
-                    <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-500 flex-shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-3">
+                    <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-black flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-medium text-charcoal block">Monday – Saturday</span>
-                      <span className="text-xs text-charcoal/60">Office: 8:30 AM – 5:00 PM • Salons: 9:00 AM – 7:00 PM</span>
+                      <span className="font-medium text-black block">Monday – Saturday</span>
+                      <span className="text-xs text-black">
+                        Office: 8:30 AM – 5:00 PM • Salons: 9:00 AM – 7:00 PM
+                      </span>
                     </div>
                   </div>
                 </div>
-
               </div>
 
-              {/* Direct Booking Reminder */}
-              <div className="bg-neutral-100 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-black/10 text-center">
-                <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-700 mx-auto mb-2" />
-                <h4 className="font-serif text-base sm:text-lg text-[#0D0D0D] font-medium mb-1">
-                  Need to Book an Appointment?
-                </h4>
-                <p className="text-xs text-charcoal/70 mb-3 sm:mb-4">
-                  Use our live MioSalon online booking platform with instant branch, stylist, and service selection.
+              {/* MioSalon Booking */}
+              <div className="bg-neutral-50 p-5 sm:p-7 rounded-2xl border border-neutral-200">
+                <h3 className="font-heading text-lg sm:text-xl text-black mb-2">
+                  Book Online with MioSalon
+                </h3>
+                <p className="text-xs text-black leading-relaxed mb-4">
+                  Instant branch, stylist and service selection with live availability.
                 </p>
                 <a
                   href={MIO_SALON_BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block px-6 py-2.5 rounded-full bg-[#4A0404] hover:bg-[#300202] text-white text-xs uppercase tracking-wider font-semibold border border-[#4A0404] transition-colors active:scale-95 shadow-sm"
+                  className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-full bg-black hover:bg-neutral-800 text-white text-[11px] uppercase tracking-[0.2em] font-semibold border border-black transition-colors active:scale-95"
                 >
-                  Book Online on MioSalon
+                  <span>Book on MioSalon</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
 
             </div>
 
-            {/* Right: Message Form */}
-            <div className="lg:col-span-7 bg-white p-4 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-black/10 shadow-sm">
-              {isSubmitted ? (
-                <div className="text-center py-8 sm:py-12 space-y-4">
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-8 h-8 sm:w-9 sm:h-9" />
-                  </div>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                    Thank You for Contacting Us
-                  </h3>
-                  <p className="text-xs sm:text-sm text-charcoal/70 max-w-md mx-auto leading-relaxed px-2">
-                    Your message has been received by our salon guest concierge. We will respond via email or phone shortly.
-                  </p>
-                  <button
-                    onClick={() => setIsSubmitted(false)}
-                    className="px-6 py-2.5 rounded-full bg-[#4A0404] hover:bg-[#300202] text-white text-xs uppercase tracking-wider font-medium active:scale-95 transition-transform"
-                  >
-                    Send Another Message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+            {/* Right: Salon Directory */}
+            <div className="lg:col-span-7">
+              <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden">
+
+                <div className="px-5 sm:px-8 pt-6 sm:pt-8 pb-4 border-b border-neutral-200 flex items-end justify-between gap-3">
                   <div>
-                    <span className="text-[9px] uppercase tracking-[0.25em] text-neutral-500 font-semibold block mb-1">
-                      Online Inquiry
+                    <span className="text-[9px] uppercase tracking-[0.25em] text-black font-semibold block mb-1">
+                      Salon Directory
                     </span>
-                    <h2 className="font-serif text-2xl sm:text-3xl text-charcoal font-normal">
-                      Send Us a Message
+                    <h2 className="font-heading text-xl sm:text-2xl text-black">
+                      Our Branches
                     </h2>
                   </div>
+                  <span className="text-[10px] uppercase tracking-widest text-black font-sans flex-shrink-0">
+                    {locationsData.length} Locations
+                  </span>
+                </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
-                        Your Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="e.g. Amanda De Silva"
-                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
-                      />
+                <div className="divide-y divide-neutral-200">
+                  {locationsData.map((loc) => (
+                    <div key={loc.id} className="px-5 sm:px-8 py-5">
+                      <h3 className="font-heading text-base sm:text-lg text-black leading-snug">
+                        {loc.name}
+                      </h3>
+
+                      <p className="text-xs text-black mt-1.5 leading-relaxed">
+                        {loc.address}
+                      </p>
+
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                        <a
+                          href={`tel:${loc.phone[0].replace(/\s+/g, '')}`}
+                          className="inline-flex items-center gap-2 text-xs text-black font-medium hover:underline"
+                        >
+                          <Phone className="w-3.5 h-3.5 text-black flex-shrink-0" />
+                          <span>{loc.phone[0]}</span>
+                        </a>
+
+                        <a
+                          href={loc.googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black hover:bg-neutral-800 text-white text-[10px] uppercase tracking-[0.15em] font-semibold border border-black transition-colors active:scale-95"
+                        >
+                          <Navigation className="w-3 h-3 flex-shrink-0" />
+                          <span>Directions</span>
+                        </a>
+                      </div>
                     </div>
+                  ))}
+                </div>
 
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
-                        Contact Mobile *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="e.g. +94 77 123 4567"
-                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="e.g. amanda@gmail.com"
-                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
-                        Subject / Topic *
-                      </label>
-                      <select
-                        value={formData.subject}
-                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
-                      >
-                        <option value="General Inquiry">General Salon Inquiry</option>
-                        <option value="Bridal Dressing">Bridal Dressing & Trials</option>
-                        <option value="Academy Courses">Sunsilk Academy Courses</option>
-                        <option value="Corporate / Events">Fashion Week & Corporate Styling</option>
-                        <option value="Feedback">Guest Experience Feedback</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
-                      Your Message *
-                    </label>
-                    <textarea
-                      required
-                      rows={4}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Please share any questions or specific details regarding your inquiry..."
-                      className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 sm:py-4 rounded-full bg-[#4A0404] hover:bg-[#300202] text-white font-semibold text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] border border-[#4A0404] shadow-md transition-all flex items-center justify-center gap-2 active:scale-95"
-                  >
-                    <Send className="w-4 h-4 text-white flex-shrink-0" />
-                    <span>Submit Inquiry</span>
-                  </button>
-                </form>
-              )}
+              </div>
             </div>
 
           </div>
+
+          {/* Social Media */}
+          <div className="mt-10 sm:mt-14 border border-neutral-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <span className="text-[9px] uppercase tracking-[0.25em] text-black font-semibold block mb-1">
+                Follow the Salon
+              </span>
+              <h2 className="font-heading text-xl sm:text-2xl text-black">
+                Ramani Fernando on Social
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {socialLinks.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="w-11 h-11 rounded-full bg-black text-white flex items-center justify-center border border-black hover:bg-white hover:text-black transition-colors active:scale-95"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+
         </div>
       </section>
+
     </div>
   );
 };

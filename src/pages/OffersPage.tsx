@@ -26,7 +26,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ onOpenBooking }) => {
           <span className="text-xs uppercase tracking-[0.25em] text-white/80 font-semibold block mb-2">
 
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-white mb-3 sm:mb-4">
+          <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl text-white mb-3 sm:mb-4">
             Exclusive Salon Offers
           </h1>
           <p className="text-white/80 text-xs sm:text-base max-w-2xl mx-auto font-light leading-relaxed px-2">
@@ -46,7 +46,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ onOpenBooking }) => {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-all ${selectedCategory === cat
                       ? 'bg-[#0D0D0D] text-white border border-black shadow-md'
-                      : 'bg-neutral-100 text-charcoal/75 hover:bg-neutral-200 hover:text-black border border-neutral-300'
+                      : 'bg-neutral-100 text-black hover:bg-neutral-200 hover:text-black border border-neutral-300'
                     }`}
                 >
                   {cat}
@@ -94,7 +94,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ onOpenBooking }) => {
                       <span className="text-[9px] uppercase tracking-widest text-white/80 block mb-1">
                         {offer.category}
                       </span>
-                      <h2 className="font-serif text-xl sm:text-2xl font-normal leading-tight">
+                      <h2 className="font-heading text-xl sm:text-2xl leading-tight">
                         {offer.title}
                       </h2>
                     </div>
@@ -103,24 +103,24 @@ export const OffersPage: React.FC<OffersPageProps> = ({ onOpenBooking }) => {
 
                 <div className={isSingleOffer ? 'md:col-span-7 flex flex-col justify-between' : 'flex flex-col flex-1 justify-between'}>
                   <div className="p-5 sm:p-8 space-y-4">
-                    <p className="text-xs sm:text-sm text-charcoal/75 leading-relaxed font-light">
+                    <p className="text-xs sm:text-sm text-black leading-relaxed font-light">
                       {offer.description}
                     </p>
 
                     <div className="space-y-2 pt-3 border-t border-gray-100">
-                      <span className="text-[10px] uppercase tracking-wider font-semibold text-charcoal/60 block">
+                      <span className="text-[10px] uppercase tracking-wider font-semibold text-black block">
                         Offer Privileges:
                       </span>
                       {offer.includes.map((inc, i) => (
-                        <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-charcoal/85">
+                        <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-black">
                           <Check className="w-4 h-4 text-[#4A0404] flex-shrink-0 mt-0.5" />
                           <span>{inc}</span>
                         </div>
                       ))}
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs text-charcoal/75 bg-neutral-100 p-3 rounded-xl border border-neutral-200">
-                      <Clock className="w-4 h-4 text-neutral-600 flex-shrink-0" />
+                    <div className="flex items-center gap-2 text-xs text-black bg-neutral-100 p-3 rounded-xl border border-neutral-200">
+                      <Clock className="w-4 h-4 text-black flex-shrink-0" />
                       <span>{offer.validity}</span>
                     </div>
                   </div>
@@ -128,12 +128,12 @@ export const OffersPage: React.FC<OffersPageProps> = ({ onOpenBooking }) => {
                   <div className="p-5 sm:p-8 pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
                     <div>
                       {offer.price && (
-                        <span className="block text-xl sm:text-2xl font-serif font-bold text-charcoal">
+                        <span className="block text-xl sm:text-2xl font-heading font-bold text-black">
                           {offer.price}
                         </span>
                       )}
                       {offer.originalPrice && (
-                        <span className="text-[11px] text-charcoal/40 line-through">
+                        <span className="text-[11px] text-black line-through">
                           Value: {offer.originalPrice}
                         </span>
                       )}

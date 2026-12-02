@@ -103,11 +103,11 @@ export const BrandGuidelinesSection: React.FC = () => {
               <Type className="w-3.5 h-3.5 text-[#58171F]" />
               <span>SYSTEM | TYPOGRAPHY</span>
             </div>
-            <h3 className="font-serif text-2xl sm:text-4xl text-[#0D0D0D] font-normal">
+            <h3 className="font-heading text-2xl sm:text-4xl text-[#0D0D0D]">
               Brand Typography Hierarchy
             </h3>
           </div>
-          <span className="text-xs text-[#343333]/70 font-work max-w-sm">
+          <span className="text-xs text-black font-sans max-w-sm">
             Carefully curated type pairings that balance contemporary geometry, editorial elegance, and human intimacy.
           </span>
         </div>
@@ -118,19 +118,19 @@ export const BrandGuidelinesSection: React.FC = () => {
           {/* Left Column: Official Statements */}
           <div className="lg:col-span-6 space-y-6">
             <div className="bg-white/80 backdrop-blur-sm p-6 sm:p-8 rounded-2xl border border-[#CBC7B6]/50">
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#58171F] font-semibold block mb-2 font-work">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#58171F] font-semibold block mb-2 font-sans">
                 Primary Brand Statement
               </span>
-              <h4 className="font-gotham text-3xl sm:text-4xl md:text-5xl font-bold text-[#0D0D0D] leading-[1.1] mb-6">
+              <h4 className="font-sans text-3xl sm:text-4xl md:text-5xl text-[#0D0D0D] leading-[1.1] mb-6">
                 Part of Your Story, Since 1976
               </h4>
 
               <div className="space-y-5 pt-4 border-t border-[#CBC7B6]/40">
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#343333]/60 font-work block mb-1">
+                  <span className="text-[10px] uppercase tracking-wider text-black font-sans block mb-1">
                     Work Sans Specimen
                   </span>
-                  <p className="font-work text-base sm:text-lg text-[#0D0D0D] leading-relaxed">
+                  <p className="font-sans text-base sm:text-lg text-[#0D0D0D] leading-relaxed">
                     Created for the woman who carries her{' '}
                     <em className="font-semibold not-italic text-[#58171F]">confidence with grace</em>
                     , her style with intention, and her individuality with ease.
@@ -138,10 +138,10 @@ export const BrandGuidelinesSection: React.FC = () => {
                 </div>
 
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#343333]/60 font-work block mb-1">
+                  <span className="text-[10px] uppercase tracking-wider text-black font-sans block mb-1">
                     Playfair Display + Alex Brush Specimen
                   </span>
-                  <p className="font-serif text-base sm:text-lg text-[#0D0D0D] leading-relaxed">
+                  <p className="font-heading text-base sm:text-lg text-[#0D0D0D] leading-relaxed">
                     Created for the woman who carries her{' '}
                     <span className="font-script text-2xl sm:text-3xl text-[#58171F] px-1 font-normal">
                       confidence with grace
@@ -159,12 +159,12 @@ export const BrandGuidelinesSection: React.FC = () => {
             {/* Gotham */}
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#CBC7B6]/50 shadow-sm">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-gotham text-xl font-bold text-[#0D0D0D]">Gotham</span>
-                <span className="text-[10px] uppercase tracking-wider bg-[#0D0D0D] text-white px-2 py-0.5 rounded font-work">
+                <span className="font-sans text-xl font-bold text-[#0D0D0D]">Gotham</span>
+                <span className="text-[10px] uppercase tracking-wider bg-[#0D0D0D] text-white px-2 py-0.5 rounded font-sans">
                   Headline & Identity
                 </span>
               </div>
-              <div className="flex flex-wrap gap-4 text-xs text-[#343333] font-gotham pt-1">
+              <div className="flex flex-wrap gap-4 text-xs text-[#343333] font-sans pt-1">
                 <span className="font-normal">Regular</span>
                 <span className="italic">Italic</span>
                 <span className="font-bold">Bold</span>
@@ -175,12 +175,12 @@ export const BrandGuidelinesSection: React.FC = () => {
             {/* Work Sans */}
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#CBC7B6]/50 shadow-sm">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-work text-xl font-semibold text-[#0D0D0D]">Work Sans</span>
-                <span className="text-[10px] uppercase tracking-wider bg-[#343333] text-white px-2 py-0.5 rounded font-work">
+                <span className="font-sans text-xl font-semibold text-[#0D0D0D]">Work Sans</span>
+                <span className="text-[10px] uppercase tracking-wider bg-[#343333] text-white px-2 py-0.5 rounded font-sans">
                   Editorial Body & Interface
                 </span>
               </div>
-              <div className="flex flex-wrap gap-4 text-xs text-[#343333] font-work pt-1">
+              <div className="flex flex-wrap gap-4 text-xs text-[#343333] font-sans pt-1">
                 <span className="font-normal">Regular</span>
                 <span className="italic">Italic</span>
                 <span className="font-semibold">Semi-Bold</span>
@@ -192,7 +192,7 @@ export const BrandGuidelinesSection: React.FC = () => {
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#CBC7B6]/50 shadow-sm">
               <div className="flex items-center justify-between mb-2">
                 <span className="font-script text-2xl text-[#58171F]">Alex Brush</span>
-                <span className="text-[10px] uppercase tracking-wider bg-[#C7A8A2] text-[#0D0D0D] px-2 py-0.5 rounded font-work font-medium">
+                <span className="text-[10px] uppercase tracking-wider bg-[#C7A8A2] text-[#0D0D0D] px-2 py-0.5 rounded font-sans font-medium">
                   Calligraphic Script Accent
                 </span>
               </div>
@@ -204,12 +204,12 @@ export const BrandGuidelinesSection: React.FC = () => {
             {/* Playfair Display */}
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#CBC7B6]/50 shadow-sm">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-serif text-xl font-normal text-[#0D0D0D]">Playfair Display</span>
-                <span className="text-[10px] uppercase tracking-wider bg-[#58171F] text-white px-2 py-0.5 rounded font-work">
+                <span className="font-heading text-xl font-normal text-[#0D0D0D]">Playfair Display</span>
+                <span className="text-[10px] uppercase tracking-wider bg-[#58171F] text-white px-2 py-0.5 rounded font-sans">
                   Editorial Haute Serif
                 </span>
               </div>
-              <div className="flex flex-wrap gap-4 text-xs text-[#343333] font-serif pt-1">
+              <div className="flex flex-wrap gap-4 text-xs text-[#343333] font-heading pt-1">
                 <span className="font-normal">Regular</span>
                 <span className="italic">Italic</span>
                 <span className="font-bold">Bold</span>
@@ -232,11 +232,11 @@ export const BrandGuidelinesSection: React.FC = () => {
               <Palette className="w-3.5 h-3.5 text-[#58171F]" />
               <span>SYSTEM | COLORS</span>
             </div>
-            <h3 className="font-serif text-2xl sm:text-4xl text-[#0D0D0D] font-normal">
+            <h3 className="font-heading text-2xl sm:text-4xl text-[#0D0D0D]">
               Primary Colors
             </h3>
           </div>
-          <p className="font-work text-xs sm:text-sm text-[#343333]/80 max-w-xl leading-relaxed">
+          <p className="font-sans text-xs sm:text-sm text-black max-w-xl leading-relaxed">
             Each color in our palette represents a sense of strength, sophistication, and modern living.
             Together, they tell a story of refined spaces, thoughtful design, and timeless development.
           </p>
@@ -257,7 +257,7 @@ export const BrandGuidelinesSection: React.FC = () => {
               <div className="p-6 sm:p-8 flex-1 min-h-[200px] flex flex-col justify-between">
                 <div>
                   <h5
-                    className="font-serif text-xl sm:text-2xl font-normal leading-tight"
+                    className="font-heading text-xl sm:text-2xl font-normal leading-tight"
                     style={{ color: color.textColor }}
                   >
                     Part of Your
@@ -271,7 +271,7 @@ export const BrandGuidelinesSection: React.FC = () => {
                 <div className="pt-6">
                   <button
                     onClick={() => copyToClipboard(color.hex)}
-                    className="inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2.5 py-1 rounded-full opacity-80 hover:opacity-100 transition-opacity"
+                    className="inline-flex items-center gap-1 text-[11px] font-sans font-medium px-2.5 py-1 rounded-full opacity-80 hover:opacity-100 transition-opacity"
                     style={{
                       backgroundColor: color.textColor === '#FFFFFF' ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.08)',
                       color: color.textColor,
@@ -297,10 +297,10 @@ export const BrandGuidelinesSection: React.FC = () => {
                   color: color.textColor,
                 }}
               >
-                <span className="font-work font-bold text-xs uppercase tracking-wider block mb-1">
+                <span className="font-sans font-bold text-xs uppercase tracking-wider block mb-1">
                   {color.name}
                 </span>
-                <p className="font-work text-[11px] leading-relaxed opacity-80">
+                <p className="font-sans text-[11px] leading-relaxed opacity-80">
                   {color.description}
                 </p>
               </div>
@@ -319,11 +319,11 @@ export const BrandGuidelinesSection: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5 text-[#58171F]" />
               <span>SYSTEM | COLORS</span>
             </div>
-            <h3 className="font-serif text-2xl sm:text-4xl text-[#0D0D0D] font-normal">
+            <h3 className="font-heading text-2xl sm:text-4xl text-[#0D0D0D]">
               Secondary Colors
             </h3>
           </div>
-          <p className="font-work text-xs sm:text-sm text-[#343333]/80 max-w-xl leading-relaxed">
+          <p className="font-sans text-xs sm:text-sm text-black max-w-xl leading-relaxed">
             Secondary colours add depth and versatility to the Ramani Fernando identity. Use them selectively across campaigns, social media, backgrounds, and supporting graphics, while keeping the primary palette dominant.
           </p>
         </div>
@@ -343,7 +343,7 @@ export const BrandGuidelinesSection: React.FC = () => {
               <div className="p-5 sm:p-6 flex-1 min-h-[190px] flex flex-col justify-between">
                 <div>
                   <h5
-                    className="font-serif text-lg sm:text-xl font-normal leading-tight"
+                    className="font-heading text-lg sm:text-xl font-normal leading-tight"
                     style={{ color: color.textColor }}
                   >
                     Part of Your
@@ -357,7 +357,7 @@ export const BrandGuidelinesSection: React.FC = () => {
                 <div className="pt-4">
                   <button
                     onClick={() => copyToClipboard(color.hex)}
-                    className="inline-flex items-center gap-1 text-[10px] font-mono font-medium px-2 py-0.5 rounded-full opacity-80 hover:opacity-100 transition-opacity"
+                    className="inline-flex items-center gap-1 text-[10px] font-sans font-medium px-2 py-0.5 rounded-full opacity-80 hover:opacity-100 transition-opacity"
                     style={{
                       backgroundColor: color.textColor === '#FFFFFF' ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.08)',
                       color: color.textColor,
@@ -383,10 +383,10 @@ export const BrandGuidelinesSection: React.FC = () => {
                   color: color.textColor,
                 }}
               >
-                <span className="font-work font-bold text-xs uppercase tracking-wider block mb-1">
+                <span className="font-sans font-bold text-xs uppercase tracking-wider block mb-1">
                   {color.name}
                 </span>
-                <p className="font-work text-[10px] leading-relaxed opacity-80">
+                <p className="font-sans text-[10px] leading-relaxed opacity-80">
                   {color.description}
                 </p>
               </div>

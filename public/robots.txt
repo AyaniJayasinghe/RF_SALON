@@ -1,0 +1,25 @@
+# robots.txt — https://ramanifernando.com/robots.txt
+# All public pages are crawlable; there are no authenticated areas on this site.
+
+User-agent: *
+Allow: /
+
+# OpenAI search crawler (used for ChatGPT search results) — explicitly allowed.
+User-agent: OAI-SearchBot
+Allow: /
+
+# OpenAI model-training crawler — permission handled separately from OAI-SearchBot.
+User-agent: GPTBot
+Allow: /
+
+# OpenAI user-initiated fetchers.
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://ramanifernando.com/sitemap.xml

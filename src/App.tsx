@@ -7,8 +7,6 @@ import { AppointmentModal } from './components/AppointmentModal';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
-import { HairPage } from './pages/HairPage';
-import { BeautyPage } from './pages/BeautyPage';
 import { NailsPage } from './pages/NailsPage';
 import { DressingPage } from './pages/DressingPage';
 import { GalleryPage } from './pages/GalleryPage';
@@ -19,20 +17,27 @@ import { BookingPage } from './pages/BookingPage';
 import { galleryData } from './data/galleryData';
 import { GalleryItem } from './types';
 import { openMioSalonBooking } from './config/booking';
+import { pageFromPath, pathForPage, routeForPage, ROUTES } from './seo/routes';
+import { useSeo } from './seo/useSeo';
 
-export const App: React.FC = () => {
-  // Read initial page from hash or default to home
-  const getInitialPage = () => {
-    const hash = window.location.hash.replace('#', '');
-    const validPages = [
-      'home', 'about', 'services', 'hair', 'beauty', 'nails', 
-      'dressing', 'gallery', 'locations', 'offers', 'contact', 'booking'
-    ];
-    return validPages.includes(hash) ? hash : 'home';
-  };
+interface AppProps {
+  /** Set when a route is prerendered at build time. */
+  initialPage?: string;
+}
 
-  const [currentPage, setCurrentPage] = useState<string>(getInitialPage);
-  
+const readPageFromLocation = (): string => {
+  if (typeof window === 'undefined') return 'home';
+  const fromPath = pageFromPath(window.location.pathname);
+  const legacyHash = window.location.hash.replace('#', '');
+  if (fromPath === 'home' && ROUTES.some((route) => route.page === legacyHash)) {
+    return legacyHash;
+  }
+  return fromPath;
+};
+
+export const App: React.FC<AppProps> = ({ initialPage }) => {
+  const [currentPage, setCurrentPage] = useState<string>(() => initialPage ?? readPageFromLocation());
+
   // Appointment modal state (kept for backward compatibility)
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [bookingPrefillService, setBookingPrefillService] = useState<string | undefined>();
@@ -41,22 +46,34 @@ export const App: React.FC = () => {
   // Lightbox state
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
 
-  // Sync hash with browser history
+  // Real URLs for every page, with history support.
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
-      if (hash && hash !== currentPage) {
-        setCurrentPage(hash);
-      }
-    };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, [currentPage]);
+    if (typeof window === 'undefined') return;
+
+    // Old #hash links (e.g. /#about) are rewritten to their clean URL.
+    const legacyHash = window.location.hash.replace('#', '');
+    if (legacyHash && ROUTES.some((route) => route.page === legacyHash)) {
+      window.history.replaceState(null, '', pathForPage(legacyHash));
+      setCurrentPage(legacyHash);
+    }
+
+    const handlePopState = () => setCurrentPage(readPageFromLocation());
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Keep title, description, canonical and structured data in step with the page.
+  useSeo(routeForPage(currentPage));
 
   const handleNavigate = (page: string) => {
+    const path = pathForPage(page);
+    if (typeof window !== 'undefined' && window.location.pathname !== path) {
+      window.history.pushState(null, '', path);
+    }
     setCurrentPage(page);
-    window.location.hash = page;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleOpenBooking = (_prefillService?: string, _prefillSalon?: string) => {
@@ -70,7 +87,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-white text-charcoal font-sans">
+    <div className="flex flex-col min-h-screen bg-white text-black font-sans">
       
       {/* Sticky Luxury Navbar */}
       <Navbar

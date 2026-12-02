@@ -14,10 +14,10 @@ export const MobileBookingBar: React.FC<MobileBookingBarProps> = ({ onOpenBookin
         {/* Call Button */}
         <a
           href="tel:+94112682981"
-          className="flex flex-col items-center justify-center py-2 px-2 rounded-xl bg-neutral-50 border border-black/10 text-charcoal hover:bg-neutral-100 active:scale-95 transition-all text-center"
+          className="flex flex-col items-center justify-center py-2 px-2 rounded-xl bg-neutral-50 border border-black/10 text-black hover:bg-neutral-100 active:scale-95 transition-all text-center"
           aria-label="Call Flagship Salon"
         >
-          <Phone className="w-4 h-4 text-charcoal mb-1 flex-shrink-0" />
+          <Phone className="w-4 h-4 text-black mb-1 flex-shrink-0" />
           <span className="text-[10px] font-semibold uppercase tracking-wider">Call Now</span>
         </a>
 

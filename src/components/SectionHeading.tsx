@@ -21,14 +21,14 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         <span className={`inline-block text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] font-semibold px-3 py-1 rounded-full mb-2.5 sm:mb-3 border ${
           light 
             ? 'text-white/90 border-white/20 bg-white/10' 
-            : 'text-charcoal border-black/15 bg-black/5'
+            : 'text-black border-black/15 bg-black/5'
         }`}>
           {badge}
         </span>
       )}
       
-      <h2 className={`text-2xl sm:text-4xl md:text-5xl font-serif font-normal tracking-tight leading-tight break-words ${
-        light ? 'text-white' : 'text-charcoal'
+      <h2 className={`text-2xl sm:text-4xl md:text-5xl font-heading tracking-tight leading-tight break-words ${
+        light ? 'text-white' : 'text-black'
       }`}>
         {title}
       </h2>
@@ -43,7 +43,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       {subtitle && (
         <p className={`text-xs sm:text-base md:text-lg max-w-2xl font-light leading-relaxed ${
           align === 'center' ? 'mx-auto' : ''
-        } ${light ? 'text-white/80' : 'text-charcoal/70'}`}>
+        } ${light ? 'text-white/80' : 'text-black'}`}>
           {subtitle}
         </p>
       )}

@@ -62,7 +62,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
           <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-white/80 font-semibold block mb-2">
             Priority Reservations
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-white mb-3 sm:mb-4 break-words">
+          <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl text-white mb-3 sm:mb-4 break-words">
             Book an Appointment
           </h1>
           <p className="text-white/80 text-xs sm:text-base max-w-2xl mx-auto font-light leading-relaxed px-2">
@@ -85,10 +85,10 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                 </div>
 
                 <div>
-                  <span className="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal font-semibold block mb-1">
+                  <span className="text-[10px] sm:text-xs uppercase tracking-widest text-black font-semibold block mb-1">
                     Booking Reference #{confirmation.referenceNumber}
                   </span>
-                  <h2 className="font-serif text-2xl sm:text-4xl text-charcoal font-medium">
+                  <h2 className="font-heading text-2xl sm:text-4xl text-black">
                     Appointment Request Received
                   </h2>
                   <div className="inline-flex items-center gap-1.5 mt-2.5 px-3 py-1 bg-amber-50 border border-amber-300 rounded-full text-amber-900 text-[11px] sm:text-xs">
@@ -99,32 +99,32 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
 
                 <div className="bg-neutral-50 rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-black/10 text-left text-xs sm:text-sm space-y-2.5 max-w-lg mx-auto shadow-sm">
                   <div className="flex justify-between py-1 border-b border-black/5">
-                    <span className="text-charcoal/60">Guest Name</span>
-                    <span className="font-medium text-charcoal">{formData.fullName}</span>
+                    <span className="text-black">Guest Name</span>
+                    <span className="font-medium text-black">{formData.fullName}</span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-black/5">
-                    <span className="text-charcoal/60">Salon Branch</span>
-                    <span className="font-medium text-charcoal text-right ml-2">{selectedSalonObj.name} ({selectedSalonObj.city})</span>
+                    <span className="text-black">Salon Branch</span>
+                    <span className="font-medium text-black text-right ml-2">{selectedSalonObj.name} ({selectedSalonObj.city})</span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-black/5">
-                    <span className="text-charcoal/60">Treatment</span>
-                    <span className="font-medium text-charcoal text-right ml-2">{formData.service}</span>
+                    <span className="text-black">Treatment</span>
+                    <span className="font-medium text-black text-right ml-2">{formData.service}</span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-black/5">
-                    <span className="text-charcoal/60">Date & Time</span>
-                    <span className="font-medium text-charcoal text-right ml-2">{formData.preferredDate || 'Earliest Date'} at {formData.preferredTime}</span>
+                    <span className="text-black">Date & Time</span>
+                    <span className="font-medium text-black text-right ml-2">{formData.preferredDate || 'Earliest Date'} at {formData.preferredTime}</span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-black/5">
-                    <span className="text-charcoal/60">Party Size</span>
-                    <span className="font-medium text-charcoal">{formData.numberOfPeople} Guest(s)</span>
+                    <span className="text-black">Party Size</span>
+                    <span className="font-medium text-black">{formData.numberOfPeople} Guest(s)</span>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-charcoal/60">Mobile Number</span>
-                    <span className="font-medium text-charcoal">{formData.mobileNumber}</span>
+                    <span className="text-black">Mobile Number</span>
+                    <span className="font-medium text-black">{formData.mobileNumber}</span>
                   </div>
                 </div>
 
-                <p className="text-[11px] sm:text-sm text-charcoal/70 max-w-md mx-auto leading-relaxed px-1">
+                <p className="text-[11px] sm:text-sm text-black max-w-md mx-auto leading-relaxed px-1">
                   As part of our personalized guest care, an appointment is only locked in after our salon branch manager speaks directly with you to verify stylist availability and service requirements. We will call you within 30 minutes during opening hours.
                 </p>
 
@@ -159,7 +159,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                       <Sparkles className="w-3 h-3 text-white" />
                       <span>Live Online Booking Platform</span>
                     </div>
-                    <h3 className="font-serif text-lg sm:text-xl font-medium text-white">
+                    <h3 className="font-heading text-lg sm:text-xl text-white">
                       Instant Confirmation via MioSalon
                     </h3>
                     <p className="text-white/70 text-xs sm:text-sm mt-1 max-w-lg font-light">
@@ -178,18 +178,18 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                 </div>
 
                 <div className="pt-2">
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-charcoal/60 font-semibold block mb-1">
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-black font-semibold block mb-1">
                     Step 1: Location & Services
                   </span>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-charcoal font-normal">
+                  <h2 className="font-heading text-2xl sm:text-3xl text-black">
                     Or Request an Appointment Directly
                   </h2>
                 </div>
 
                 {/* Preferred Salon */}
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-neutral-700" />
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-black" />
                     <span>Select Salon Branch *</span>
                   </label>
                   <select
@@ -197,7 +197,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                     value={formData.preferredSalon}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   >
                     {locationsData.map((loc) => (
                       <option key={loc.id} value={loc.id}>
@@ -205,7 +205,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                       </option>
                     ))}
                   </select>
-                  <p className="text-[11px] text-charcoal/60 mt-1 italic">
+                  <p className="text-[11px] text-black mt-1 italic">
                     Location Direct Line: {selectedSalonObj.phone[0]} | Hours: {selectedSalonObj.hours}
                   </p>
                 </div>
@@ -213,7 +213,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                 {/* Service Category & Specific Service */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5">
                       Service Category *
                     </label>
                     <select
@@ -228,7 +228,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                           service: firstService,
                         }));
                       }}
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                     >
                       <option value="hair">Haute Hair & Cuts</option>
                       <option value="skin">Skin Aesthetics & Facials</option>
@@ -240,7 +240,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5">
                       Specific Service / Treatment *
                     </label>
                     <select
@@ -248,7 +248,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                       value={formData.service}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                     >
                       {servicesData
                         .find((c) => c.id === formData.serviceCategory)
@@ -262,10 +262,10 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                 </div>
 
                 <div className="pt-2 border-t border-black/10">
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-charcoal/60 font-semibold block mb-1">
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-black font-semibold block mb-1">
                     Step 2: Date & Scheduling
                   </span>
-                  <h3 className="font-serif text-2xl text-charcoal font-normal mb-4">
+                  <h3 className="font-heading text-2xl text-black mb-4">
                     When Would You Like to Visit?
                   </h3>
                 </div>
@@ -273,8 +273,8 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                 {/* Date, Time & Number of People */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5 flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-neutral-700" />
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5 flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5 text-black" />
                       <span>Preferred Date *</span>
                     </label>
                     <input
@@ -284,20 +284,20 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                       onChange={handleInputChange}
                       required
                       min={new Date().toISOString().split('T')[0]}
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5 flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-neutral-700" />
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5 flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5 text-black" />
                       <span>Preferred Time *</span>
                     </label>
                     <select
                       name="preferredTime"
                       value={formData.preferredTime}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                     >
                       <option value="09:00 AM">09:00 AM (Opening Slot)</option>
                       <option value="10:00 AM">10:00 AM</option>
@@ -311,14 +311,14 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5">
                       Number of People *
                     </label>
                     <select
                       name="numberOfPeople"
                       value={formData.numberOfPeople}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                     >
                       <option value={1}>1 Guest</option>
                       <option value={2}>2 Guests</option>
@@ -329,10 +329,10 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                 </div>
 
                 <div className="pt-2 border-t border-black/10">
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-charcoal/60 font-semibold block mb-1">
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-black font-semibold block mb-1">
                     Step 3: Guest Information
                   </span>
-                  <h3 className="font-serif text-2xl text-charcoal font-normal mb-4">
+                  <h3 className="font-heading text-2xl text-black mb-4">
                     Your Contact Details
                   </h3>
                 </div>
@@ -340,7 +340,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                 {/* Name & Phone */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5">
                       Full Name *
                     </label>
                     <input
@@ -350,13 +350,13 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                       value={formData.fullName}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5 flex items-center gap-1">
-                      <Phone className="w-3.5 h-3.5 text-neutral-700" />
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5 flex items-center gap-1">
+                      <Phone className="w-3.5 h-3.5 text-black" />
                       <span>Mobile Number (WhatsApp Preferred) *</span>
                     </label>
                     <input
@@ -366,7 +366,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                       value={formData.mobileNumber}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                     />
                   </div>
                 </div>
@@ -374,8 +374,8 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                 {/* Email & Stylist */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5 flex items-center gap-1">
-                      <Mail className="w-3.5 h-3.5 text-neutral-700" />
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5 flex items-center gap-1">
+                      <Mail className="w-3.5 h-3.5 text-black" />
                       <span>Email Address *</span>
                     </label>
                     <input
@@ -385,19 +385,19 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5">
                       Stylist / Specialist Preference
                     </label>
                     <select
                       name="stylistPreference"
                       value={formData.stylistPreference}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                     >
                       <option value="Any Senior Stylist">First Available Senior Stylist</option>
                       <option value="Master Stylist">Master Stylist</option>
@@ -409,7 +409,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
 
                 {/* Additional Notes */}
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5">
                     Additional Notes or Special Requests
                   </label>
                   <textarea
@@ -418,7 +418,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                     placeholder="e.g. Pre-wedding trial, specific hair length/texture, or special occasion timing..."
                     value={formData.additionalNotes}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                    className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   />
                 </div>
 
@@ -438,7 +438,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({ initialService, initia
                       </>
                     )}
                   </button>
-                  <p className="text-[11px] text-charcoal/50 text-center mt-3">
+                  <p className="text-[11px] text-black text-center mt-3">
                     * No online prepayment required. Appointments are confirmed upon phone or WhatsApp verification by our salon concierge.
                   </p>
                 </div>

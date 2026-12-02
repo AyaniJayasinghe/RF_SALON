@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import { MIO_SALON_BOOKING_URL } from '../config/booking';
+import { pathForPage } from '../seo/routes';
 
 interface NavbarProps {
   currentPage: string;
@@ -50,20 +51,26 @@ export const Navbar: React.FC<NavbarProps> = ({
   const renderNavLink = (link: { name: string; id: string }) => {
     const isActive = currentPage === link.id;
     return (
-      <button
+      <a
         key={link.id}
-        onClick={() => handleNavClick(link.id)}
+        href={pathForPage(link.id)}
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          handleNavClick(link.id);
+        }}
+        aria-current={isActive ? 'page' : undefined}
         className={`relative uppercase text-[10px] lg:text-[11px] xl:text-xs tracking-[0.14em] lg:tracking-[0.2em] xl:tracking-[0.22em] py-1.5 transition-colors duration-300 whitespace-nowrap ${
           isActive
-            ? 'text-white font-medium'
-            : 'text-white/80 hover:text-white font-normal'
+            ? 'text-white font-semibold'
+            : 'text-white/80 hover:text-white font-semibold'
         }`}
       >
         {link.name}
         {isActive && (
           <span className="absolute bottom-0 left-0 right-0 h-[1px] bg-white transition-all" />
         )}
-      </button>
+      </a>
     );
   };
 
@@ -156,17 +163,23 @@ export const Navbar: React.FC<NavbarProps> = ({
             {allNavLinks.map((link) => {
               const isActive = currentPage === link.id;
               return (
-                <button
+                <a
                   key={link.id}
-                  onClick={() => handleNavClick(link.id)}
+                  href={pathForPage(link.id)}
+                  onClick={(event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    handleNavClick(link.id);
+                  }}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`uppercase text-sm tracking-[0.22em] py-1.5 transition-colors ${
                     isActive
                       ? 'text-white font-semibold underline underline-offset-8 decoration-white'
-                      : 'text-white/75 hover:text-white font-normal'
+                      : 'text-white/75 hover:text-white font-semibold'
                   }`}
                 >
                   {link.name}
-                </button>
+                </a>
               );
             })}
           </nav>

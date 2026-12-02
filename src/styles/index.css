@@ -2,12 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Licensed Futura-inspired geometric webfont (Jost, SIL OFL 1.1) with local Futura support */
+/* ==========================================================
+   GOTHAM — official brand heading face.
+   The licensed Gotham web files are NOT in the project yet.
+   Each face prefers a locally installed Gotham, then falls back to
+   the bundled Jost (SIL OFL, geometric grotesque) so headings still
+   render in a Gotham-compatible shape without a layout shift.
+   To ship the real font, drop the licensed files in /public/fonts and
+   add the url() source to the matching block below.
+   ========================================================== */
 @font-face {
-  font-family: 'Futura';
-  src: local('Futura'),
-       local('Futura Medium'),
-       local('Futura-Medium'),
+  font-family: 'Gotham';
+  src: local('Gotham Book'),
+       local('Gotham-Regular'),
+       local('Gotham'),
        url('@fontsource/jost/files/jost-latin-400-normal.woff2') format('woff2'),
        url('@fontsource/jost/files/jost-latin-400-normal.woff') format('woff');
   font-weight: 400;
@@ -16,12 +24,24 @@
 }
 
 @font-face {
-  font-family: 'Futura';
-  src: local('Futura Bold'),
-       local('Futura-Bold'),
+  font-family: 'Gotham';
+  src: local('Gotham Medium'),
+       local('Gotham-Medium'),
        url('@fontsource/jost/files/jost-latin-500-normal.woff2') format('woff2'),
        url('@fontsource/jost/files/jost-latin-500-normal.woff') format('woff');
   font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: local('Gotham Bold'),
+       local('Gotham-Bold'),
+       local('GothamBold'),
+       url('@fontsource/jost/files/jost-latin-500-normal.woff2') format('woff2'),
+       url('@fontsource/jost/files/jost-latin-500-normal.woff') format('woff');
+  font-weight: 600 700;
   font-style: normal;
   font-display: swap;
 }
@@ -41,11 +61,57 @@
     --color-dusty-rose: #9CA3AF;
     --color-muted-sage: #6B7280;
     --color-soft-blue-grey: #D1D5DB;
+
+    /* ==================================================
+       RAMANI FERNANDO SALONS — 2026 TYPOGRAPHY SYSTEM
+       Headings ..... Gotham (Bold / Regular)
+       Body & UI .... Work Sans (Regular / Semi-Bold)
+       Editorial .... Playfair Display (accents only)
+       Signature .... Alex Brush (decorative only)
+       ================================================== */
+    --font-heading: 'Gotham', 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-editorial: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-signature: 'Alex Brush', cursive;
+
+    /* Legacy aliases — kept so older markup keeps working */
+    --font-display: var(--font-editorial);
+    --font-accent: var(--font-signature);
+
+    /* Responsive type scale (mobile → desktop) */
+    --type-h1: clamp(2.125rem, 5.2vw, 4rem);
+    --type-h2: clamp(1.625rem, 3.4vw, 2.875rem);
+    --type-h3: clamp(1.25rem, 2vw, 1.625rem);
+    --type-h4: clamp(1rem, 1.4vw, 1.25rem);
+    --type-body: clamp(0.875rem, 1vw, 1rem);
+    --type-small: 0.8125rem;
+    --type-eyebrow: 0.6875rem;
+
+    /* Weights */
+    --weight-heading-bold: 700;
+    --weight-heading: 400;
+    --weight-body: 400;
+    --weight-emphasis: 600;
+    --weight-display: var(--weight-heading);
+
+    /* Rhythm */
+    --tracking-display: -0.015em;
+    --tracking-body: 0;
+    --tracking-eyebrow: 0.24em;
+    --leading-display: 1.15;
+    --leading-body: 1.75;
+
+    /* Button / CTA tokens (Work Sans Semi-Bold, everywhere) */
+    --btn-font: var(--font-body);
+    --btn-weight: 600;
+    --btn-tracking: 0.16em;
+    --btn-size: 0.75rem;
   }
 
   html, body {
     scroll-behavior: smooth;
-    font-family: 'Work Sans', 'Gotham', Montserrat, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-body);
+    font-weight: var(--weight-body);
     color: #111827;
     background-color: #FFFFFF;
     overflow-x: hidden;
@@ -61,22 +127,137 @@
     }
   }
 
-  /* Brand Typography Hierarchy */
-  h1, h2, h3, h4, .font-serif {
-    font-family: 'Playfair Display', Georgia, serif;
-    letter-spacing: -0.01em;
+  /* Brand Typography Hierarchy — Gotham headings */
+  h1, h2, h3, h4, h5, h6,
+  .font-heading, .font-serif, .font-gotham {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading-bold);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+    text-transform: none;
   }
 
-  .font-script, .font-alex {
-    font-family: 'Alex Brush', cursive;
+  /* H4–H6 read as refined supporting headings rather than display type */
+  h4, h5, h6 { font-weight: var(--weight-heading); }
+
+  h1 { font-size: var(--type-h1); }
+  h2 { font-size: var(--type-h2); }
+  h3 { font-size: var(--type-h3); }
+  h4, h5, h6 { font-size: var(--type-h4); }
+
+  /* Work Sans — all body, interface and navigation text */
+  body, p, li, dt, dd, figcaption, blockquote, label, input, select, textarea,
+  small, address, .font-sans, .font-work, .font-gotham, .font-proxima, .font-futura, .font-mono {
+    font-family: var(--font-body);
   }
 
-  .font-gotham {
-    font-family: 'Gotham', 'Work Sans', Montserrat, sans-serif;
+  p, li, blockquote, dd, figcaption {
+    line-height: var(--leading-body);
   }
 
-  .font-work {
-    font-family: 'Work Sans', sans-serif;
+  strong, b { font-weight: var(--weight-emphasis); }
+
+  /* Playfair Display — editorial accent only, never body copy */
+  .font-editorial, .font-playfair, .type-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  /* Alex Brush — signature accent only, never paragraphs, nav or buttons */
+  .font-script, .font-alex, .font-signature {
+    font-family: var(--font-signature);
+  }
+
+  /* Button / CTA typography default — Work Sans, Semi-Bold, everywhere.
+     Composition rules (uppercase + letter-spacing) live in .btn-type so
+     text-link buttons keep their sentence case. */
+  button, [role='button'],
+  input[type='submit'], input[type='button'], input[type='reset'] {
+    font-family: var(--btn-font);
+    font-weight: var(--btn-weight);
+  }
+}
+
+@layer components {
+  /* Reusable typographic roles — prefer these over one-off font declarations */
+  .type-display,
+  .type-h1 {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading-bold);
+    font-size: var(--type-h1);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .type-h2 {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading-bold);
+    font-size: var(--type-h2);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .type-h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-display);
+    font-size: var(--type-h3);
+    line-height: 1.3;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .type-h4 {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-display);
+    font-size: var(--type-h4);
+    line-height: 1.4;
+  }
+
+  .type-body {
+    font-family: var(--font-body);
+    font-weight: var(--weight-body);
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-body);
+  }
+
+  .type-small {
+    font-family: var(--font-body);
+    font-size: var(--type-small);
+    line-height: 1.6;
+  }
+
+  .type-emphasis {
+    font-family: var(--font-body);
+    font-weight: var(--weight-emphasis);
+  }
+
+  .type-eyebrow {
+    font-family: var(--font-body);
+    font-size: var(--type-eyebrow);
+    font-weight: var(--weight-emphasis);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  .type-accent {
+    font-family: var(--font-signature);
+    font-weight: 400;
+  }
+
+  .type-signature {
+    font-family: var(--font-signature);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  /* Single source of truth for button and CTA label typography */
+  .btn-type {
+    font-family: var(--btn-font);
+    font-size: var(--btn-size);
+    font-weight: var(--btn-weight);
+    letter-spacing: var(--btn-tracking);
+    text-transform: uppercase;
+    line-height: 1.2;
   }
 }
 

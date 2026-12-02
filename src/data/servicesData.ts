@@ -3,10 +3,10 @@ import { ServiceCategory } from '../types';
 export const servicesData: ServiceCategory[] = [
   {
     id: 'hair',
-    title: 'Hair, Cuts & Restorative Treatments',
+    title: 'The Hair Studio',
     subtitle: 'Precision Cuts, Transformative Colour, Relaxing & World-Class Treatments',
-    description: 'Backed by training from the world’s leading academies—Vidal Sassoon, Toni & Guy, Keune, L’Oréal, and Wella—our master stylists craft bespoke cuts, vibrant tones, permanent rebonding, and nourishing scalp therapies.',
-    image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
+    description: 'Discover the art of beautiful hair through expert cuts, stunning colour, nourishing treatments and personalised styling. Every experience is thoughtfully designed to refresh, restore and bring out the best in your hair.',
+    image: '/images/hair_studio_wash.webp',
     items: [
       // 1. LADIES HAIR CUTS & SETS
       {
@@ -697,10 +697,10 @@ export const servicesData: ServiceCategory[] = [
   },
   {
     id: 'skin',
-    title: 'Skin Aesthetics & Facials',
+    title: 'Skin & Glow',
     subtitle: 'Sothys Paris, Jovees Herbal, Advanced Derma Care & Brow Artistry',
-    description: 'Partnered with French skincare institute Sothys Paris, Jovees Herbal, and clinical derma technology to reveal translucent, hydrated, and youthful radiance.',
-    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80',
+    description: 'Discover the art of beautiful skin through luxurious facials, nourishing treatments and advanced skincare. Combining expert care with trusted skincare brands, each experience is designed to refresh, restore and reveal your natural radiance.',
+    image: '/images/skin_glow_products.webp',
     items: [
       {
         id: 'skin-sothys-cleanup',
@@ -886,7 +886,7 @@ export const servicesData: ServiceCategory[] = [
     id: 'nails',
     title: 'The Nail Bar',
     subtitle: 'Manicures, Pedicures, Gelish & Hand/Foot Spa Rituals',
-    description: 'Immerse your hands and feet in our dedicated Nail Bar lounges with autoclave surgical sterilization, paraffin wax, and French gel finishes.',
+    description: 'Experience the perfect blend of relaxation and nail artistry. Enjoy soothing hand and foot rituals, nourishing treatments and beautifully polished finishes, all delivered with the highest standards of hygiene and care.',
     image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80',
     items: [
       {
@@ -952,10 +952,10 @@ export const servicesData: ServiceCategory[] = [
   },
   {
     id: 'waxing',
-    title: 'Waxing, Threading & Skin Bleaching',
+    title: 'The Wax Studio',
     subtitle: 'Hygienic Full Body Waxing, Precision Threading & Gentle Bleaching',
-    description: 'Strict salon hygiene protocols with strictly no double-dipping, single-use spatulas, soothing pre-wax oils, and delicate chamomile strip waxes.',
-    image: 'https://images.unsplash.com/photo-1512290900672-1f0233329f78?auto=format&fit=crop&w=1200&q=80',
+    description: 'From expert waxing to precise threading, enjoy a smooth, refreshing experience that leaves your skin feeling soft and beautifully cared for',
+    image: '/images/wax_studio_waxing.webp',
     items: [
       {
         id: 'waxing-threading',
@@ -1018,16 +1018,16 @@ export const servicesData: ServiceCategory[] = [
   },
   {
     id: 'body',
-    title: 'Spa Massages & Body Rituals',
+    title: 'The Wellness Touch',
     subtitle: 'Therapeutic Full Body Massages, Steam, Scrubs & Royal Day Spa',
     description: 'Unwind with Swedish, Balinese, and acupressure strokes, hydrothermal steam suites, organic Ceylon scrubs, and day spa retreats.',
-    image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/wellness_touch_room.webp',
     items: [
       {
         id: 'body-massages',
-        name: 'Therapeutic Spa Massages',
+        name: 'Therapeutic Spa Massage',
         category: 'body',
-        description: 'Expert strokes using warm aromatic botanical oils to melt deep muscle knots and soothe mental stress.',
+        description: 'Escape into a world of relaxation with soothing massages and indulgent body treatments. Let gentle touches, calming aromas and expert care ease away everyday stress and leave you feeling refreshed, restored and renewed.',
         duration: '45 - 90 mins',
         popular: true,
         features: [
@@ -1071,10 +1071,10 @@ export const servicesData: ServiceCategory[] = [
   },
   {
     id: 'makeup',
-    title: 'Makeup, Saree Draping & Dressings',
+    title: 'The Glam Studio',
     subtitle: 'Event Makeup, Saree Pleating, Hair Sets & Family Dressing',
-    description: 'Expert event and occasion makeup, immaculate Kandyan and Indian saree draping, lash extensions, and family event grooming.',
-    image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80',
+    description: 'Step into a world of beauty and elegance with personalised makeup and dressing experiences, designed to make every occasion feel special.',
+    image: '/images/glam_studio_makeup.webp',
     items: [
       {
         id: 'makeup-event',

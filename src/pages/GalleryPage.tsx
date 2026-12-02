@@ -17,11 +17,11 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenLightbox }) => {
           <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-white/80 font-semibold block mb-2">
             The Visual Archive
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-white mb-3 sm:mb-4 break-words">
+          <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl text-white mb-3 sm:mb-4 break-words">
             Editorial Gallery
           </h1>
           <p className="text-white/80 text-xs sm:text-base max-w-2xl mx-auto font-light leading-relaxed px-2">
-            Witness the elegance, haute hair architecture, and bridal artistry captured across our flagship salons and high-fashion runways.
+            A curated collection of beautiful moments, creative expression and timeless artistry. Explore the hairstyles, bridal looks and beauty experiences that reflect the world of Ramani Fernando.
           </p>
         </div>
       </section>

@@ -82,7 +82,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
           <span className="text-[9px] uppercase tracking-[0.25em] text-white/70 font-semibold block mb-0.5">
             Bespoke Salon Reservations
           </span>
-          <h2 className="font-serif text-xl sm:text-3xl font-normal text-white">
+          <h2 className="font-heading text-xl sm:text-3xl text-white">
             {confirmation ? 'Appointment Request Received' : 'Reserve Your Experience'}
           </h2>
           <p className="text-white/70 text-[11px] sm:text-xs mt-0.5">
@@ -102,10 +102,10 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               </div>
 
               <div>
-                <span className="text-xs uppercase tracking-widest text-charcoal font-semibold block mb-1">
+                <span className="text-xs uppercase tracking-widest text-black font-semibold block mb-1">
                   Reference #{confirmation.referenceNumber}
                 </span>
-                <h3 className="font-serif text-xl sm:text-2xl text-charcoal font-medium">
+                <h3 className="font-heading text-xl sm:text-2xl text-black">
                   We Have Received Your Request!
                 </h3>
                 <div className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 bg-amber-50 border border-amber-300 rounded-full text-amber-900 text-[11px] sm:text-xs">
@@ -116,29 +116,29 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
 
               <div className="bg-neutral-50 rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-black/10 text-left text-xs sm:text-sm space-y-2 max-w-lg mx-auto shadow-sm">
                 <div className="flex justify-between py-1 border-b border-black/5">
-                  <span className="text-charcoal/60">Guest Name</span>
-                  <span className="font-medium text-charcoal">{formData.fullName}</span>
+                  <span className="text-black">Guest Name</span>
+                  <span className="font-medium text-black">{formData.fullName}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-black/5">
-                  <span className="text-charcoal/60">Salon Branch</span>
-                  <span className="font-medium text-charcoal truncate ml-2">{selectedSalonObj.name} ({selectedSalonObj.city})</span>
+                  <span className="text-black">Salon Branch</span>
+                  <span className="font-medium text-black truncate ml-2">{selectedSalonObj.name} ({selectedSalonObj.city})</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-black/5">
-                  <span className="text-charcoal/60">Treatment</span>
-                  <span className="font-medium text-charcoal truncate ml-2">{formData.service}</span>
+                  <span className="text-black">Treatment</span>
+                  <span className="font-medium text-black truncate ml-2">{formData.service}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-black/5">
-                  <span className="text-charcoal/60">Date & Time</span>
-                  <span className="font-medium text-charcoal">{formData.preferredDate || 'Earliest Slot'} at {formData.preferredTime}</span>
+                  <span className="text-black">Date & Time</span>
+                  <span className="font-medium text-black">{formData.preferredDate || 'Earliest Slot'} at {formData.preferredTime}</span>
                 </div>
                 <div className="flex justify-between py-1">
-                  <span className="text-charcoal/60">Mobile</span>
-                  <span className="font-medium text-charcoal">{formData.mobileNumber}</span>
+                  <span className="text-black">Mobile</span>
+                  <span className="font-medium text-black">{formData.mobileNumber}</span>
                 </div>
               </div>
 
-              <p className="text-[11px] sm:text-xs text-charcoal/70 max-w-md mx-auto leading-relaxed px-1">
-                An appointment is <strong className="text-charcoal">only confirmed</strong> after our salon branch manager speaks directly with you to verify stylist scheduling. We will contact you within 30 minutes during opening hours.
+              <p className="text-[11px] sm:text-xs text-black max-w-md mx-auto leading-relaxed px-1">
+                An appointment is <strong className="text-black">only confirmed</strong> after our salon branch manager speaks directly with you to verify stylist scheduling. We will contact you within 30 minutes during opening hours.
               </p>
 
               {/* Fast WhatsApp Connect */}
@@ -168,10 +168,10 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               {/* Direct MioSalon Booking Button */}
               <div className="bg-neutral-50 border border-black/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
                 <div className="text-left">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-charcoal block">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-black block">
                     Instant Live Booking
                   </span>
-                  <p className="text-xs text-charcoal/80">
+                  <p className="text-xs text-black">
                     Book immediately with real-time slot selection on MioSalon.
                   </p>
                 </div>
@@ -188,8 +188,8 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               
               {/* Salon Selection */}
               <div>
-                <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-charcoal flex-shrink-0" />
+                <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-black mb-1 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-black flex-shrink-0" />
                   <span>Select Salon Branch *</span>
                 </label>
                 <select
@@ -197,7 +197,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                   value={formData.preferredSalon}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                 >
                   {locationsData.map((loc) => (
                     <option key={loc.id} value={loc.id}>
@@ -205,7 +205,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     </option>
                   ))}
                 </select>
-                <p className="text-[10px] text-charcoal/60 mt-1 italic">
+                <p className="text-[10px] text-black mt-1 italic">
                   Direct Line: {selectedSalonObj.phone[0]} | Hours: {selectedSalonObj.hours}
                 </p>
               </div>
@@ -213,7 +213,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               {/* Service Selection */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">
+                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-black mb-1">
                     Category *
                   </label>
                   <select
@@ -228,7 +228,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                         service: firstService,
                       }));
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   >
                     <option value="hair">Haute Hair & Cuts</option>
                     <option value="skin">Skin Aesthetics & Facials</option>
@@ -240,7 +240,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">
+                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-black mb-1">
                     Specific Treatment *
                   </label>
                   <select
@@ -248,7 +248,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     value={formData.service}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   >
                     {servicesData
                       .find((c) => c.id === formData.serviceCategory)
@@ -264,8 +264,8 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               {/* Date, Time & Number of Guests */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1 flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5 text-charcoal flex-shrink-0" />
+                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-black mb-1 flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5 text-black flex-shrink-0" />
                     <span>Preferred Date *</span>
                   </label>
                   <input
@@ -275,20 +275,20 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     onChange={handleInputChange}
                     required
                     min={new Date().toISOString().split('T')[0]}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1 flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-charcoal flex-shrink-0" />
+                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-black mb-1 flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-black flex-shrink-0" />
                     <span>Preferred Time *</span>
                   </label>
                   <select
                     name="preferredTime"
                     value={formData.preferredTime}
                     onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   >
                     <option value="09:00 AM">09:00 AM</option>
                     <option value="10:00 AM">10:00 AM</option>
@@ -302,14 +302,14 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">
+                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-black mb-1">
                     Guests *
                   </label>
                   <select
                     name="numberOfPeople"
                     value={formData.numberOfPeople}
                     onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   >
                     <option value={1}>1 Person</option>
                     <option value={2}>2 People</option>
@@ -322,7 +322,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               {/* Guest Details */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">
+                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-black mb-1">
                     Full Name *
                   </label>
                   <input
@@ -332,13 +332,13 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     value={formData.fullName}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1 flex items-center gap-1">
-                    <Phone className="w-3.5 h-3.5 text-charcoal flex-shrink-0" />
+                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-black mb-1 flex items-center gap-1">
+                    <Phone className="w-3.5 h-3.5 text-black flex-shrink-0" />
                     <span>Mobile (WhatsApp) *</span>
                   </label>
                   <input
@@ -348,14 +348,14 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     value={formData.mobileNumber}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">
+                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-black mb-1">
                     Email Address *
                   </label>
                   <input
@@ -365,19 +365,19 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">
+                  <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-black mb-1">
                     Stylist Preference
                   </label>
                   <select
                     name="stylistPreference"
                     value={formData.stylistPreference}
                     onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                   >
                     <option value="Any Senior Stylist">First Available Senior Stylist</option>
                     <option value="Master Stylist">Master Stylist</option>
@@ -389,7 +389,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
 
               {/* Additional Notes */}
               <div>
-                <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">
+                <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-black mb-1">
                   Additional Notes
                 </label>
                 <textarea
@@ -398,7 +398,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                   placeholder="e.g. Pre-wedding trial, or hair length details..."
                   value={formData.additionalNotes}
                   onChange={handleInputChange}
-                  className="w-full px-3.5 py-2 rounded-xl border border-neutral-300 bg-neutral-50 text-charcoal text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
+                  className="w-full px-3.5 py-2 rounded-xl border border-neutral-300 bg-neutral-50 text-black text-sm focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10"
                 />
               </div>
 
@@ -418,7 +418,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     </>
                   )}
                 </button>
-                <p className="text-[10px] text-charcoal/50 text-center mt-2">
+                <p className="text-[10px] text-black text-center mt-2">
                   * Appointments are confirmed upon phone or WhatsApp verification.
                 </p>
               </div>
